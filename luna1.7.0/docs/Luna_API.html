@@ -1,0 +1,4689 @@
+<!DOCTYPE html []>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Luna docs" />
+    <title>Luna v1.7.0 API 参考</title>
+    <style type="text/css">
+
+/* Avoid page breaks inside the most common attributes, especially for exports (i.e. PDF) */
+td, h1, h2, h3, h4, h5, p, ul, ol, li {
+    page-break-inside: avoid;
+}
+
+        </style>
+  </head>
+  <body>
+<p>﻿# Luna v1.7.0 API 参考</p>
+<h2>简介</h2>
+<p>Luna 是一个基于 Lua 5.5 的 StoneAge 游戏内存脚本引擎。通过 DLL 注入技术将 Lua 解释器嵌入游戏进程，在游戏内直接执行 Lua 代码，实现内存读写、自动化脚本等功能。</p>
+<p>脚本放在 <code>\script\</code></p>
+<hr>
+<h2>API 速查表</h2>
+<table>
+<thead>
+<tr>
+<th>函数/变量</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>module_base([name])</code></td>
+<td>获取模块基址</td>
+<td><code>base = module_base()</code></td>
+</tr>
+<tr>
+<td><code>peek(addr [, type])</code></td>
+<td>读取内存</td>
+<td><code>hp = peek(base + 0x1234, 'i32')</code></td>
+</tr>
+<tr>
+<td><code>poke(addr, value [, type])</code></td>
+<td>写入内存</td>
+<td><code>poke(base + 0x6789, 9999, 'i32')</code></td>
+</tr>
+<tr>
+<td><code>send(id, ...)</code></td>
+<td>发送封包</td>
+<td><code>send(48, 33)</code></td>
+</tr>
+<tr>
+<td><code>redirect(cmd)</code></td>
+<td>下一条人物战斗指令改用 cmd（一次性，15秒过期，<code>''</code>=清空）</td>
+<td><code>redirect('H\|12')</code></td>
+</tr>
+<tr>
+<td><code>redirect_pet(cmd)</code></td>
+<td>下一条宠物战斗指令改用 cmd（同上）</td>
+<td><code>redirect_pet('W\|0\|12')</code></td>
+</tr>
+<tr>
+<td><code>redirected()</code></td>
+<td>已实际改道发出的回合数（回合计数器）</td>
+<td><code>if redirected() &gt; 0</code></td>
+</tr>
+<tr>
+<td><code>sleep(ms)</code></td>
+<td>延迟毫秒</td>
+<td><code>sleep(1000)</code></td>
+</tr>
+<tr>
+<td><code>exit()</code></td>
+<td><strong>无条件结束脚本线程</strong>（含寻路），控制台提示 <code>[Luna] exit() 结束脚本</code></td>
+<td><code>exit()</code></td>
+</tr>
+<tr>
+<td><code>cls()</code></td>
+<td>清除屏幕消息</td>
+<td><code>cls()</code></td>
+</tr>
+<tr>
+<td><code>print(...)</code></td>
+<td>输出到游戏屏幕（单色）</td>
+<td><code>print('hp:', hp)</code></td>
+</tr>
+<tr>
+<td><code>cout(...)</code></td>
+<td>输出到游戏屏幕（随机色，支持表）</td>
+<td><code>cout('hp:', hp, unit)</code></td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>周围单位表（动态更新）</td>
+<td><code>unit[12045]</code> / <code>unit:find('医生')</code></td>
+</tr>
+<tr>
+<td><code>unit:find(name_or_id [,mapid])</code></td>
+<td>按名称模糊 / ID 精确查找单位；<code>mapid</code> 可选，只认该图的单位</td>
+<td><code>local u = unit:find('卡卡西', 2011)</code></td>
+</tr>
+<tr>
+<td><code>unit.n</code> / <code>#unit</code></td>
+<td>获取 unit 表单位总数（统一约定见 §9.3）</td>
+<td><code>cout(unit.n)</code> / <code>cout(#unit)</code></td>
+</tr>
+<tr>
+<td><code>npc</code></td>
+<td>固定 NPC 表（只读，持久化）</td>
+<td><code>npc[16056]</code></td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td>物品表（装备+背包，24格）</td>
+<td><code>item:find('弓')</code></td>
+</tr>
+<tr>
+<td><code>bag</code></td>
+<td>随身仓表（<code>bag.item</code> 60 格 / <code>bag.pet</code> 50 格）</td>
+<td><code>bag.item:find('弓')</code></td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>地图表（46C封包驱动）</td>
+<td><code>cout(map.id, map.width, map.x)</code></td>
+</tr>
+<tr>
+<td><code>recv_packet</code></td>
+<td>最新解码的收包数据字符串</td>
+<td><code>cout(recv_packet)</code></td>
+</tr>
+<tr>
+<td><code>readint(addr)</code></td>
+<td>读内存4字节整数</td>
+<td><code>val = readint(0x5676AC)</code></td>
+</tr>
+<tr>
+<td><code>readbyte(addr)</code></td>
+<td>读内存2字节有符号整数（同 SaSH <code>short</code>）</td>
+<td><code>v = readbyte(0x462E3D8)</code></td>
+</tr>
+<tr>
+<td><code>readstr(addr, len)</code></td>
+<td>读内存字符串，指定长度，GBK→UTF-8</td>
+<td><code>s = readstr(0x5676FD, 50)</code></td>
+</tr>
+<tr>
+<td><code>writeint(addr, val)</code></td>
+<td>写内存4字节整数</td>
+<td><code>writeint(0x1234, 999)</code></td>
+</tr>
+<tr>
+<td><code>writestr(addr, str)</code></td>
+<td>写内存字符串，UTF-8→GBK</td>
+<td><code>writestr(0x5676FD, '你好')</code></td>
+</tr>
+<tr>
+<td><code>gbk2utf8(str)</code></td>
+<td>GBK 字符串转 UTF-8</td>
+<td><code>u8 = gbk2utf8(gbk_str)</code></td>
+</tr>
+<tr>
+<td><code>utf82gbk(str)</code></td>
+<td>UTF-8 字符串转 GBK</td>
+<td><code>gbk = utf82gbk(u8_str)</code></td>
+</tr>
+<tr>
+<td><code>isdialog()</code></td>
+<td>判断是否有对话框打开</td>
+<td><code>if isdialog() then</code></td>
+</tr>
+<tr>
+<td><code>hasdlg()</code></td>
+<td>判断是否有对话框打开（同 isdialog）</td>
+<td><code>if hasdlg() then</code></td>
+</tr>
+<tr>
+<td><code>isdlg()</code></td>
+<td>判断是否有对话框打开（同 isdialog）</td>
+<td><code>if isdlg() then</code></td>
+</tr>
+<tr>
+<td><code>dialog</code></td>
+<td>对话框表（66包驱动）</td>
+<td><code>dialog.valid</code> / <code>dialog.id</code></td>
+</tr>
+<tr>
+<td><code>dialog:contains(text)</code></td>
+<td>对话框内容是否包含指定字符串（UTF-8）</td>
+<td><code>dialog:contains('确定')</code></td>
+</tr>
+<tr>
+<td><code>dialog:close()</code></td>
+<td>清空对话框表所有数据</td>
+<td><code>dialog:close()</code></td>
+</tr>
+<tr>
+<td><code>dialog[n]</code></td>
+<td>访问对话框第 n 行文本（从1开始）</td>
+<td><code>print(dialog[1])</code></td>
+</tr>
+<tr>
+<td><code>move(x, y)</code></td>
+<td>游戏内走路（写内存）</td>
+<td><code>move(100, 200)</code></td>
+</tr>
+<tr>
+<td><code>say(text, color)</code></td>
+<td>游戏内说话（发包35）</td>
+<td><code>say('你好', 5)</code></td>
+</tr>
+<tr>
+<td><code>timer()</code></td>
+<td>计时器，<code>.hour/.min/.sec/.ms/.str</code></td>
+<td><code>local t = timer(); print(t.str)</code></td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>清空 Luna 控制台窗口屏幕</td>
+<td><code>clear()</code></td>
+</tr>
+<tr>
+<td><code>log.info(...)</code> / <code>log.warn(...)</code> / <code>log.error(...)</code> / <code>log.debug(...)</code></td>
+<td><strong>彩色日志</strong>: 写 Luna 控制台, 每级一种颜色(错误=亮红, 警告=亮黄, 普通=亮青, 调试=亮白)。<strong>另转档到 editer 日志面板</strong>。见 §25</td>
+<td><code>log.error('找不到目标')</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>人物属性表（进图后建）</td>
+<td><code>cout(char.name, char.lv, char.x)</code></td>
+</tr>
+<tr>
+<td><code>pet</code></td>
+<td>宠物表（5 槽 <code>0..4</code>）</td>
+<td><code>cout(pet[0].name)</code></td>
+</tr>
+<tr>
+<td><code>petequip</code></td>
+<td>宠物装备表（<code>petequip[宠0-4][格0-6]</code>）</td>
+<td><code>cout(petequip[0][2].name)</code></td>
+</tr>
+<tr>
+<td><code>pequip(宠, 格9-23 | 名[, memo])</code></td>
+<td>给宠穿装备（按背包格或模糊名找物，发协议127）</td>
+<td><code>pequip(0, '不错的爪子')</code></td>
+</tr>
+<tr>
+<td><code>puequip(宠, 格0-6 | 名[, memo])</code></td>
+<td>脱宠装（按格号或模糊名，回空背包格，返回落到的背包格号）</td>
+<td><code>puequip(0, 2)</code></td>
+</tr>
+<tr>
+<td><code>getdaily([超时ms])</code></td>
+<td>向服务器要任务日志（发 121 等 120），成功整表重建 <code>daily</code>；默认等 1500ms</td>
+<td><code>if getdaily() then</code></td>
+</tr>
+<tr>
+<td><code>daily</code></td>
+<td>任务日志表（数组 <code>1..n</code>，<code>.n</code> 同 <code>#daily</code>），条目 <code>id</code>/<code>name</code>/<code>state</code>/<code>stateText</code></td>
+<td><code>cout(daily[1].name)</code></td>
+</tr>
+<tr>
+<td><code>daily:find(名字)</code></td>
+<td>按名字模糊找任务 → 条目或 <code>nil</code>；同名多条时任一已完成即按已完成</td>
+<td><code>local d = daily:find('水田')</code></td>
+</tr>
+<tr>
+<td><code>daily:state(名字)</code></td>
+<td>按名字模糊查状态 → <code>'已完成'</code>/<code>'进行中'</code>/<code>'无'</code>，没有该名 <code>nil</code></td>
+<td><code>cout(daily:state('托马任务'))</code></td>
+</tr>
+<tr>
+<td><code>magic</code></td>
+<td>已学会的魔法表</td>
+<td><code>magic:find('治疗')</code></td>
+</tr>
+<tr>
+<td><code>skill</code></td>
+<td>人物技能表</td>
+<td><code>skill:has(3)</code></td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>队伍表（5 槽 <code>0..4</code>）</td>
+<td><code>cout(team[0].name)</code></td>
+</tr>
+<tr>
+<td><code>chat</code></td>
+<td>聊天记录表（最近 50 条）</td>
+<td><code>chat:contains('组队')</code></td>
+</tr>
+<tr>
+<td><code>game</code></td>
+<td>会话状态表</td>
+<td><code>if game.state == 'play' then</code></td>
+</tr>
+<tr>
+<td><code>WORLD()</code> / <code>GAME()</code></td>
+<td>读状态地址原始值（备用）</td>
+<td><code>cout(WORLD(), GAME())</code></td>
+</tr>
+<tr>
+<td><code>TIME()</code></td>
+<td>在线时长字符串 <code>H:时_M:分_S:秒</code>（退登归0重计）</td>
+<td><code>print(TIME())</code></td>
+</tr>
+<tr>
+<td><code>isbattle()</code> / <code>isnormal()</code></td>
+<td>是否战斗中（互为取反）</td>
+<td><code>if isbattle() then</code></td>
+</tr>
+<tr>
+<td><code>battle</code></td>
+<td>战场数据表（20位+敌我+回合，每个 BC 刷新）</td>
+<td><code>battle.enemies[1].hpp</code></td>
+</tr>
+<tr>
+<td><code>path.find(tx, ty)</code></td>
+<td>A* 寻路（当前坐标 -&gt; 目标），返回路点表；失败 <code>nil, err</code></td>
+<td><code>local p = path.find(80, 80)</code></td>
+</tr>
+<tr>
+<td><code>path.info()</code></td>
+<td>当前图寻路信息（尺寸/路格/连通/缓存来源）</td>
+<td><code>cout(path.info().road)</code></td>
+</tr>
+<tr>
+<td><code>path.gen([floor])</code></td>
+<td>强制重生成该图 <code>.luna</code> 缓存（改配置不重启用）</td>
+<td><code>path.gen()</code></td>
+</tr>
+<tr>
+<td><code>path.walk(tx, ty [,steplen=5 [,step_delay=30 [,timeout=60000 [,cb]]]])</code></td>
+<td>走路执行器：自动节奏/等战斗/过传点，跑完 <code>cb(ok, why)</code>，后三参可省；<strong>跨多图的长途用 <code>path.map</code></strong></td>
+<td><code>path.walk(80,80)</code></td>
+</tr>
+<tr>
+<td><code>path.map(mapid [, x, y] [, steplen [, step_delay]] [, cb])</code></td>
+<td><strong>跨图长途</strong>：最少过图规划，自动逐段过图；可用第4/5位数字临时指定步长/步延迟，末位函数为回调；详见 §40.4b</td>
+<td><code>path.map(1013,14,18,3,60)</code></td>
+</tr>
+<tr>
+<td><code>path.opt([step [, delay]])</code></td>
+<td>设<strong>全局默认</strong>步长/步延迟（<code>path.map</code> / <code>path.walk</code> 省略对应参数时使用）；详见 §40.4c</td>
+<td><code>path.opt(8, 50)</code></td>
+</tr>
+</tbody>
+</table>
+<p>| <code>path.team(name, dist)</code> | 自动组队：按名字模糊找到对方，寻路站到紧贴对方 | <code>path.team('老四', 8)</code> |</p>
+<p>| <code>path.npc(x, y, name [,mapid])</code> | 寻路去 (x,y)，途中遍历 unit 只查 name+mapid，见到就停下并走到它面前触发对话；<code>path.stop()</code> 可中止 | <code>path.npc(90, 90, '询问', 2011)</code> |
+| <code>goto_npc(name [,mapid] [,time])</code> | <strong>全局函数（不在path下）</strong>：查 unit 表找到目标就走到它面前并转向+查看(触发对话)；不受 path.stop 影响 | <code>goto_npc('猛犸快递', 2011)</code> |</p>
+<p>| <code>path.say(tx, ty [,dir] [,text])</code> | 寻路到 (x,y)，可选转向 dir(0-7) 并发 35 号包说话 | <code>path.say(15, 13, 4, '你好!')</code> |
+| <code>path.state()</code> | 走路状态：<code>'idle'</code>/<code>'walk'</code>/<code>'route'</code>（跨图推进中）/<code>'paused'</code> | <code>cout(path.state())</code> |
+| <code>path.down(mapid [, cb])</code> | 预生成寻路缓存：<strong>无条件重算</strong>并覆盖 <code>.luna</code>；单图同步；<code>-1</code> 全量异步 <code>cb(ok, msg)</code> | <code>path.down(-1, cb)</code> |
+| <code>path.stop()</code> | 手动停止当前寻路：立即终态，cb 收 <code>false,'手动停止'</code> | <code>path.stop()</code> |
+| <code>path.ispass(x, y)</code> | 当前图某格是否可通行：返回 <code>'pass'/'fail'</code> + 地表号 sG + 物件号 sO（排障用，§40.8） | <code>path.ispass(80, 80)</code> |
+| <code>set(关键字, 值...)</code> | 直写 assa 战斗设置控件（全程不开窗），返回回读校验结果。详见 <code>Set_API.html</code> | <code>set('战斗物品补气', 30)</code> |
+| <code>saveset(路径)</code> | 保存 assa 全部设置为 .SET 文件（默认 <code>set\</code> 目录）。详见 <code>Set_API.html</code> | <code>saveset('我的配置.SET')</code> |
+| <code>loadset(路径)</code> | 从 .SET 文件读回 assa 设置（整体覆盖）。详见 <code>Set_API.html</code> | <code>loadset('我的配置.SET')</code> |
+| <code>print /lua:文件名</code> | <strong>asc 端触发</strong>：启动 <code>&lt;工具根&gt;\script\文件名.lua</code>（同款管道语义，忙则提示，详见 §42） | <code>print /lua:go_out</code> |
+| <code>print /luac:代码</code> | <strong>asc 端触发</strong>：直接执行一段 lua 片段（仅空闲时；逗号要写 <code>;</code>，详见 §42.1） | <code>print /luac:send(38;2)</code> |
+| <code>doasc(代码串)</code> | 让 assa 执行一段 asc 代码（多行，UTF-8 自动转 GBK），返回 <code>true</code> 或 <code>false,原因</code>（详见 §43） | <code>doasc('print 你好')</code> |
+| <code>runasc(脚本名)</code> | 让 assa 执行 <code>&lt;assa根&gt;\脚本\名.asc</code>（名字可带/不带 <code>.asc</code>），返回 <code>true</code> 或 <code>false,原因</code>（详见 §43） | <code>runasc('run_lua')</code> |
+| <code>dlg(文本 [,按钮 [,类型 [,超时ms]]])</code> | 游戏内造对话框（数据自动进 <code>@[对话.N]</code>）；带第4参=阻塞等点击：点到返回表，超时 <code>nil</code>（详见 §44） | <code>dlg('第一行', 'OK\|CANCEL', 0)</code> |
+| <code>close()</code> | 销毁当前对话框，返回 <code>true[,路径]</code> 或 <code>false,原因</code>（详见 §44） | <code>close()</code> |
+| <code>btn(按钮或行号 [,dialogid [,unitid]])</code> | 点击对话框按钮并自动关窗（自定义窗只关不发包），返回 <code>true[,路径]</code> 或 <code>false,原因</code>（详见 §44） | <code>btn('确定')</code> / <code>btn('#输入内容')</code> |</p>
+<h3>数据类型速查</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>字节</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i32</code></td>
+<td>4</td>
+<td>有符号32位整数（默认）</td>
+</tr>
+<tr>
+<td><code>u32</code></td>
+<td>4</td>
+<td>无符号32位整数</td>
+</tr>
+<tr>
+<td><code>i16</code></td>
+<td>2</td>
+<td>有符号16位整数</td>
+</tr>
+<tr>
+<td><code>u16</code></td>
+<td>2</td>
+<td>无符号16位整数</td>
+</tr>
+<tr>
+<td><code>i8</code></td>
+<td>1</td>
+<td>有符号8位整数</td>
+</tr>
+<tr>
+<td><code>u8</code></td>
+<td>1</td>
+<td>无符号8位整数</td>
+</tr>
+<tr>
+<td><code>f32</code> / <code>float</code></td>
+<td>4</td>
+<td>32位浮点数</td>
+</tr>
+<tr>
+<td><code>str</code> / <code>string</code></td>
+<td>*</td>
+<td>以 <code>\0</code> 结尾的字符串</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>API 详细说明</h2>
+<h3>1. <code>module_base([name])</code></h3>
+<p>获取指定模块的基地址。32 位游戏中基址是 4 字节整数。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>否</td>
+<td>模块名，如 <code>'kernel32.dll'</code>。省略则返回游戏主程序基址</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>number</code> — 模块基地址</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 获取游戏主模块基址
+local base = module_base()
+print('基址: ' .. string.format('0x%X', base))
+
+-- 获取指定 DLL 基址
+local kernel = module_base('kernel32.dll')
+</code></pre>
+<hr>
+<h3>2. <code>peek(addr [, type])</code></h3>
+<p>从指定内存地址读取数据。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>addr</td>
+<td>number</td>
+<td>是</td>
+<td>内存地址，十六进制需加 <code>0x</code> 前缀</td>
+</tr>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>否</td>
+<td>数据类型，默认 <code>'i32'</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>number</code> 或 <code>string</code> — 读取到的值</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local base = module_base()
+
+-- 读整数（默认 i32）
+local hp = peek(base + 0x62BE98)
+
+-- 读其他类型
+local x  = peek(base + 0x2000, 'f32')       -- 浮点坐标
+local id = peek(base + 0x3000, 'u16')       -- 无符号短整
+local flag = peek(base + 0x4000, 'u8')      -- 字节标志
+
+-- 读字符串（遇到 \0 结束）
+local name = peek(base + 0x62BEF8, 'str')
+</code></pre>
+<hr>
+<h3>3. <code>poke(addr, value [, type])</code></h3>
+<p>向指定内存地址写入数据。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>addr</td>
+<td>number</td>
+<td>是</td>
+<td>内存地址</td>
+</tr>
+<tr>
+<td>value</td>
+<td>number/string</td>
+<td>是</td>
+<td>要写入的值</td>
+</tr>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>否</td>
+<td>数据类型，默认 <code>'i32'</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>boolean</code> — 成功返回 <code>true</code></p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local base = module_base()
+
+-- 写整数
+poke(base + 0x62BE98, 9999, 'i32')
+
+-- 写浮点
+poke(base + 0x2000, 123.5, 'f32')
+
+-- 写字符串
+poke(base + 0x62BEF8, '新名字', 'str')
+</code></pre>
+<hr>
+<h3>4. <code>send(id, ...)</code></h3>
+<p>向游戏服务器发送封包。签名与 SaSH 的 <code>CLuaSystem::send(funId, variadic_args)</code> 一致 —— <strong>没有类型串</strong>，每个参数按自己的 Lua 类型现场判定（SaSH <code>autil.h:119 util_SendArgs</code> 同款逻辑）。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>number</td>
+<td>是</td>
+<td>封包编号</td>
+</tr>
+<tr>
+<td>...</td>
+<td>*</td>
+<td>是</td>
+<td>字段值，按出现顺序依次编码，个数不限</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>boolean</code> — 成功返回 <code>true</code></p>
+<p><strong>编码规则（C 侧 <code>l_send</code>，逐个参数判定）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数 Lua 类型</th>
+<th>编码成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>integer</td>
+<td>整数字段（游戏 <code>mkint</code> @ <code>0x0048D1F0</code>）</td>
+</tr>
+<tr>
+<td>string</td>
+<td>字符串字段（游戏 <code>mkstring</code> @ <code>0x0048D2F0</code>），<strong>整串是合法 UTF-8 时先自动 UTF-8 → GBK</strong>（见下）</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>整数 <code>1</code> / <code>0</code></td>
+</tr>
+<tr>
+<td>其它（nil / table / function）</td>
+<td><strong>直接跳过，不占字段位</strong></td>
+</tr>
+</tbody>
+</table>
+<p>所有字段编完之后，末尾再追加一个整数校验和，一起交给 <code>sendmesg(0, id, buf)</code> 发出。</p>
+<p><strong>字符串自动转码（UTF-8 → GBK）：</strong></p>
+<p>游戏线上封包是 GBK，而脚本侧统一是 UTF-8（<code>readstr</code>、<code>poke(..., 'str')</code>、收包解码给 Lua 的字段全是这套约定），所以 <code>send</code> 对每个字符串字段先判一遍再决定转不转：</p>
+<table>
+<thead>
+<tr>
+<th>传进来的串</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纯 ASCII（<code>'C'</code>、<code>'gcgc'</code>、<code>'S|P'</code>）</td>
+<td>原样发，字节不变（GBK 兼容 ASCII）</td>
+</tr>
+<tr>
+<td>合法 UTF-8（含中文）</td>
+<td><strong>自动 UTF-8 → GBK</strong> 后再编进包</td>
+</tr>
+<tr>
+<td>不是合法 UTF-8（已经 <code>utf82gbk()</code> 过的 GBK 串、从内存 <code>peek</code> 出来的原始 GBK 字节）</td>
+<td>原样发，<strong>不会二次转码</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>以前必须手写 <code>send(35, map.x, map.y, utf82gbk('P|你好!'), rnd, 3)</code>，现在直接 <code>send(35, map.x, map.y, 'P|你好!', rnd, 3)</code> 即可；老的 <code>utf82gbk(...)</code> 写法照样兼容，不用改。</p>
+</blockquote>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 关闭窗口(48): 单个 int
+send(48, 33)
+
+-- 银行操作(94): 单个字符串
+send(94, 'S|P')
+
+-- 对话封包(67): x, y, 对话框id, npc id, 0, 字符串
+send(67, char.x, char.y, char.dlgid, char.npcid, 0, 'C')
+
+-- 改名(62): 中文直接传，send 里自动转 GBK
+send(62, '小火龙')
+</code></pre>
+<blockquote>
+<p><strong>注意：</strong>
+1. <strong>不要传类型串。</strong> <code>send(65, 'ic', 1, 'hi')</code> 里的 <code>'ic'</code> 不是类型串，它会被当成一个普通字符串字段编进包里，包格式直接就错了。
+2. <strong>数值必须是整数。</strong> Lua 里 <code>1.5</code> 不是 integer，<code>lua_isinteger</code> 不认，会掉进字符串分支被编成 <code>"1.5"</code>。
+3. 发送前请确认封包 ID 和字段格式正确，错误的封包可能导致掉线或封号。
+4. <strong>只在 <code>send</code> 里转码。</strong> <code>say</code> / <code>path.say</code> / <code>dlg</code> / <code>btn</code> 走的是另一条发包路径，它们内部已经各自转过码，互不影响。</p>
+</blockquote>
+<hr>
+<h3>4.1. <code>redirect(cmd)</code> / <code>redirect_pet(cmd)</code> / <code>redirected()</code></h3>
+<p>把 assa 每回合自动发出的协议 14 战斗指令（人物 <code>H|</code>/<code>J|</code>、宠物 <code>W|</code>）换成自己的再放行；
+也可以完全交给引擎，自动执行 <code>script\battle\battle_char.lua</code> + <code>script\battle\battle_pet.lua</code> 决定出招。</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>redirect(cmd)</code></td>
+<td>string / nil / <code>''</code></td>
+<td>下一条<strong>人物</strong>指令换成 cmd；<code>nil</code> 或 <code>''</code> = 清槽放行</td>
+</tr>
+<tr>
+<td><code>redirect_pet(cmd)</code></td>
+<td>同上</td>
+<td>下一条<strong>宠物</strong>指令换成 cmd</td>
+</tr>
+<tr>
+<td><code>redirected()</code></td>
+<td>无</td>
+<td>已实际改道发出的回合数（人物包每打出一次 +1，可当回合计数器）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>行为：</strong></p>
+<ul>
+<li><strong>两个独立槽</strong>（人物/宠物），各自一次性消费，互不干扰；没给指令的回合原样放行 assa 的包。</li>
+<li><strong>15 秒过期</strong>：设了但 15 秒内没等到战斗包就作废，防止跨场/卡住时用旧指令打已死目标。</li>
+<li><strong>只接管白名单内的指令</strong>：<code>luna.ini</code> <code>[battle] take=H,J,W</code>（默认）。逃跑 <code>E|</code>、技能 <code>P|</code>、
+  物品 <code>I|</code>、捕捉 <code>T|</code> 等<strong>永不接管</strong>，assa 的状态机不被打断。</li>
+<li><strong>总开关</strong>：<code>[checkbox] battle</code>（UI「战斗托管」）=0 时完全放行（<code>redirect()</code> 也不生效），
+  手改 ini 半秒内热生效。</li>
+<li>重建整条包用<strong>游戏自己的</strong> <code>mkstring</code>(<code>0x0048D2F0</code>) / <code>mkint</code>(<code>0x0048D1F0</code>)，长度不限；
+  <code>[send_dec]</code> 里应看到 <code>'你的指令';N</code>，<code>N</code> = 指令字符数（校验和 = 指令长度）。</li>
+</ul>
+<h4>引擎自动回调（推荐）</h4>
+<p>引擎在<strong>每个回合开始</strong>（收到服务器 <code>BC</code> 包 = 本回合战斗数据刚刷新完）自动执行一次：</p>
+<pre><code>script\battle\battle_char.lua   → 人物槽
+script\battle\battle_pet.lua    → 宠物槽
+</code></pre>
+<ul>
+<li>路径<strong>写死不可配置</strong>；文件不存在 = 不接管（放行 assa，安全默认）。</li>
+<li><strong>返回值决定这一回合发什么</strong>：<code>string</code> = 发它 · <code>nil</code> = 清槽放行 assa 原包 · 其它类型 = 槽保持不动。</li>
+<li><strong>每回合重读文件</strong> → 改完保存下一回合生效；<strong>第一回合就能接管</strong>（回调在 assa 发包前就绪），
+  每回合正好执行一次。</li>
+<li>执行时全局 <code>battle</code> 表<strong>已是本回合最新数据</strong>（BC 解析完才触发），直接读它选目标。</li>
+<li>文件里 <strong><code>sleep()</code> 无效</strong>（立即返回，控制台打一次提示）；死循环由 200ms 看门狗掐断。</li>
+<li>与 <code>redirect()</code> 写<strong>同一个槽</strong>：后写者生效（回调每个 BC 覆盖一次）。</li>
+</ul>
+<p><strong>目标索引</strong>（十六进制字面值，详见 <code>docs\战场位置表.md</code>）：
+<code>0-4</code> 我方人物后排 · <code>5-9</code> 我方宠物前排 · <code>A-E</code> 敌方人物后排 · <code>F-13</code> 敌方宠物前排
+· <code>14</code> 我方全体 · <code>15</code> 敌方全体 · <code>16</code> 全场。
+列序为 <strong>中 → 左1 → 右1 → 左2 → 右2</strong>（<code>F</code>=<code>10</code>=<code>11</code>=<code>12</code>=<code>13</code> 即敌方前排 中/左1/右1/左2/右2）。</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- script\battle\battle_char.lua: 挑敌方血量百分比最低的打(残血收割), 没敌人就放行
+local low, pos
+for _, u in ipairs(battle.enemies) do
+    if u.valid and u.hpp &lt; (low or 100) then
+        low, pos = u.hpp, u.pos
+    end
+end
+return pos and ('H|' .. pos) or nil
+</code></pre>
+<pre><code class="language-lua">-- 任意脚本里手动改道(下一回合生效)
+redirect('H|12')
+redirect_pet('W|0|12')
+print('打过 ', redirected(), ' 个回合')
+</code></pre>
+<blockquote>
+<p>日志验收（需开 UI「战斗调试」）：
+<code>[battle] BC units: 6 field: 0 pos: 0, 5</code>
+<code>[B_CMD] #1-2 Char: 'H|11' -&gt; 'H|10'  Pet: 'W|0|11' -&gt; 'W|0|10'</code>（<code>#局-回合</code>）
+<code>[B_CMD] pass 'E' (take=H,J,W)</code>（不在白名单 → 放行）</p>
+</blockquote>
+<hr>
+<h3>5. <code>sleep(ms)</code></h3>
+<p>暂停脚本执行指定毫秒数。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ms</td>
+<td>number</td>
+<td>是</td>
+<td>暂停时长，单位毫秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">print('开始')
+sleep(1000)  -- 等1秒
+print('1秒后')
+sleep(500)   -- 再等0.5秒
+print('完毕')
+</code></pre>
+<hr>
+<h3>6. <code>cls()</code></h3>
+<p>清除游戏屏幕上的所有消息。实际效果为打印 20 行空行将旧内容顶出可视区域。</p>
+<p><strong>参数：</strong> 无</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">print('旧消息')
+sleep(1000)
+cls()
+print('旧消息已被清除')
+</code></pre>
+<hr>
+<h3>7. <code>print(...)</code></h3>
+<p>向游戏屏幕输出文本，支持多个参数（string/number/boolean/nil 等全类型），自动用制表符分隔。</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">print('角色:', name, '血量:', hp)
+print(100 + 200)
+</code></pre>
+<blockquote>
+<p><strong>编码说明：</strong> <code>luna_cmd.txt</code> 需保存为 UTF-8 编码。引擎内部自动将 UTF-8 转为游戏所需的 GBK 编码再输出。</p>
+</blockquote>
+<hr>
+<h3>8. <code>cout(...)</code></h3>
+<p>向游戏屏幕输出文本，每次调用使用随机颜色，便于区分不同次输出。支持多参数，表类型自动展开打印。</p>
+<p><strong>参数：</strong> 任意数量、任意类型的值</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">cout('血量:', hp)
+cout(unit)           -- 展开打印整个 unit 表
+cout('name:', name, 'lv:', lv)
+</code></pre>
+<p><strong>与 <code>print</code> 的区别：</strong>
+- <code>print</code> 固定使用同一颜色（白色），输出简洁。
+- <code>cout</code> 每次调用随机颜色，适合在调试时快速区分不同输出；支持表展开打印。</p>
+<hr>
+<h3>8.1 <code>dbg</code> 表 — 脚本里动态调整 DbgView 过滤</h3>
+<p><code>luna.ini</code> 的 <code>[dbg]</code> 段是"文件配置"，改成脚本里的即时配置用这个表。规则只在本次进程有效，重启游戏回到 ini 的设置。</p>
+<p>只影响 <strong>DbgView 那一份</strong>，控制台和日志文件照旧。</p>
+<table>
+<thead>
+<tr>
+<th>调用</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dbg.inc(41, 43)</code></td>
+<td>追加收发包白名单：只有这些协议号进 DbgView</td>
+</tr>
+<tr>
+<td><code>dbg.exc(43)</code></td>
+<td>追加收发包黑名单：这些协议号不进 DbgView（优先级高于白名单）</td>
+</tr>
+<tr>
+<td><code>dbg.mute('vp-shim')</code></td>
+<td>追加关键词静音：含该关键词的行不进 DbgView（不分大小写）</td>
+</tr>
+<tr>
+<td><code>dbg.list()</code></td>
+<td>返回当前生效的 <code>{only={...}, skip={...}, include={...}, exclude={...}, mute={...}}</code></td>
+</tr>
+<tr>
+<td><code>dbg.reset()</code></td>
+<td>清掉脚本加的规则，重新按 <code>luna.ini</code> 加载</td>
+</tr>
+</tbody>
+</table>
+<p>平铺写法 <code>dbginc(41)</code> / <code>dbgexc(43)</code> 与 <code>dbg.inc</code> / <code>dbg.exc</code> 等价。</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">dbg.inc(41, 43)          -- 之后只把 41/43 的收发包发到 DbgView
+dbg.exc(43)              -- 43 以后也不发了（黑名单优先）
+dbg.mute('vp-shim', '[dump]')   -- DbgView 里不再出现这两类行
+local r = dbg.list()
+cout('only:', r.only)    -- 打印当前白名单
+dbg.reset()              -- 回到 ini 配置
+</code></pre>
+<blockquote>
+<p>白名单语义：只要 <code>only</code> 非空（ini 或脚本任一份），就只放行列出的协议号；<code>dbg.reset()</code> 后恢复 ini 的 <code>only</code>。</p>
+<p><code>[dbg] include=</code> 是行文本白名单（包含法）：luna 的全部输出都统一带 <code>[Luna]</code> 前缀（如 <code>[Luna][con]</code>、<code>[Luna][cout]</code>），所以 <code>include=[Luna]</code> 就是"只看我们自己的"，别的进程的噪音一条都进不来；脚本的 <code>print</code>/<code>cout</code>/<code>con</code>/<code>log</code> 都会自动抄一份到 DbgView（前缀分别为 <code>[print]</code>/<code>[cout]</code> 等），只想看脚本输出就写 <code>include=[print]</code>。留空 = 全部显示。</p>
+<p><code>[dbg] exclude=</code> 是行文本黑名单，优先级高于 include：白名单里已经包含的行，再命中 exclude 关键词也会被丢掉。用于压掉周期性刷屏（默认 <code>exclude=vp-shim</code> 关掉 veh 的计数行）。</p>
+<p>关键词上限：ini 的 <code>[dbg] include=</code> 与脚本 <code>dbg.mute()</code> 各 16 个（互不占用），每个关键词最长 95 字节；子串匹配、不分大小写，不支持 <code>*</code> 通配符。</p>
+</blockquote>
+<hr>
+<h3>9. <code>unit</code> 表</h3>
+<p><code>unit</code> 是一个全局 Lua 表，实时记录玩家周围所有可见单位（玩家、NPC、宠物等）。由引擎根据收包自动维护，无需手动操作。</p>
+<h4>9.1 按 ID 访问</h4>
+<pre><code class="language-lua">local u = unit[12045]
+if u then
+    cout(u.name, u.x, u.y, u.lv)
+end
+</code></pre>
+<blockquote>
+<p><strong>自己那条是实时的</strong>：<code>unit[char.id]</code> 的 <code>x/y/mapid/dir</code> 每次读取都取自人物内存（与 <code>char.x/y/map</code> 恒等），走动后立刻更新。其余单位由收包驱动（服务端只广播别人的移动），读到的坐标有半步级延迟属正常。</p>
+</blockquote>
+<h4>9.2 <code>unit:find(name_or_id [,mapid])</code> — 查找单位</h4>
+<p>按名称模糊匹配或按 ID 精确匹配查找单位。找到返回子表，未找到返回 <code>nil</code>。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name_or_id</td>
+<td>string/number</td>
+<td>是</td>
+<td>单位名称（模糊匹配）或单位 ID（精确匹配）</td>
+</tr>
+<tr>
+<td>mapid</td>
+<td>number</td>
+<td>否</td>
+<td>只认盖章图号等于该值的单位（同名多实例跨图区分，如各村的"猛犸快递"）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>匹配字段</strong>：字符串匹配时 <strong><code>name</code>（显示名）和 <code>fname</code>（自由名/副名）两个字段都查</strong>，任一模糊命中即返回该单位。<code>fname</code> 可用于区分<strong>同主名不同副名</strong>的单位。</p>
+<blockquote>
+<p>2026-10-25 前只查 <code>name</code>，与 <code>path.npc</code> 内部查找（本来就是两个字段都查）判据不一致，已对齐。
+2026-10-31 加可选 <code>mapid</code> 过滤参（<code>unit.mapid</code> 为 46C 换图盖章）。</p>
+</blockquote>
+<p><strong>返回值：</strong> <code>table</code> 或 <code>nil</code> — 找到的单位子表，未找到返回 <code>nil</code></p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 按名称模糊查找
+local npc = unit:find('医生')
+if npc then
+    cout('找到:', npc.name, '坐标:', npc.x, npc.y)
+end
+
+-- 按名称模糊查找，安全访问字段
+local u = unit:find('邪修')
+if u then
+    cout(u.name)       -- 打印名称
+end
+
+-- 按 ID 精确查找
+local u2 = unit:find(12045)
+</code></pre>
+<h4>9.3 <code>unit.n</code> / <code>#unit</code> — 获取单位总数</h4>
+<blockquote>
+<p><strong>统一约定（所有列表型表通用）</strong>：<code>unit</code> <code>item</code> <code>bag.item</code> <code>bag.pet</code> <code>pet</code> <code>team</code> <code>skill</code>
+<code>magic</code> <code>chat</code> <code>pet[n].skill</code> <code>dialog</code> —— <strong><code>表.n</code> 与 <code>#表</code> 都返回数字，且两者恒等</strong>。
+<strong>不存在 <code>表:n()</code> 的写法</strong>：<code>n</code> 是字段不是函数，写成 <code>unit:n()</code> 会报
+<code>attempt to call a number value (field 'n')</code>。</p>
+<p>实现上：<code>n</code> 本来就是数字字段的表挂 <code>__len = len_from_n</code>（直接读 <code>t.n</code>）；
+<code>n</code> 要靠计数函数算的表（<code>unit</code> / <code>item</code> / <code>bag.*</code> / <code>pet</code>）挂
+<code>__index</code> 分支命中 <code>"n"</code>，调的正是 <code>__len</code> 用的那个计数函数 —— 同源，不可能不同步。</p>
+</blockquote>
+<p>返回当前 <code>unit</code> 表中单位的总数量，可用 <code>for</code> / <code>pairs</code> 遍历。</p>
+<pre><code class="language-lua">cout('周围单位数量:', unit.n)
+cout('#unit =', #unit)       -- 等价写法
+
+-- 遍历所有单位
+for id, u in pairs(unit) do
+    cout(u.name, u.x, u.y)
+end
+</code></pre>
+<h4>9.4 单位子表字段</h4>
+<p>每个单位子表包含以下字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>number</td>
+<td>单位类型（1=NPC, 2=物品 等）</td>
+</tr>
+<tr>
+<td><code>subtype</code></td>
+<td>number</td>
+<td>子类型（NPC 内部细分）</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>number</td>
+<td>单位唯一 ID（十进制）</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>number</td>
+<td>X 坐标</td>
+</tr>
+<tr>
+<td><code>y</code></td>
+<td>number</td>
+<td>Y 坐标</td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td>number</td>
+<td>朝向 <code>0..7</code>（41/42 号包给）</td>
+</tr>
+<tr>
+<td><code>act</code></td>
+<td>number</td>
+<td>动作（0=站 1=走 2=攻击 … 20=战斗 31=传送，42 号包给）</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>number</td>
+<td>模型编号</td>
+</tr>
+<tr>
+<td><code>lv</code></td>
+<td>number</td>
+<td>等级</td>
+</tr>
+<tr>
+<td><code>namecolor</code></td>
+<td>number</td>
+<td>名字颜色</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>单位名称（UTF-8 编码）</td>
+</tr>
+<tr>
+<td><code>fname</code></td>
+<td>string</td>
+<td>自由名称/称号</td>
+</tr>
+<tr>
+<td><code>walkable</code></td>
+<td>boolean</td>
+<td>是否可穿越（true=可穿过）</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td>高度</td>
+</tr>
+<tr>
+<td><code>charnamecolor</code></td>
+<td>number</td>
+<td>角色名字颜色</td>
+</tr>
+<tr>
+<td><code>fmname</code></td>
+<td>string</td>
+<td>家族名称</td>
+</tr>
+<tr>
+<td><code>petname</code></td>
+<td>string</td>
+<td>宠物名称</td>
+</tr>
+<tr>
+<td><code>petlevel</code></td>
+<td>number</td>
+<td>宠物等级</td>
+</tr>
+<tr>
+<td><code>mapid</code></td>
+<td>number</td>
+<td>该单位所属<strong>图号</strong>（进图/换图时由 46C 号包定；见下）</td>
+</tr>
+<tr>
+<td><code>isplayer</code></td>
+<td>boolean</td>
+<td>是否玩家（<code>type==1 and subtype==1</code>，派生字段）</td>
+</tr>
+<tr>
+<td><code>opt1</code> <code>opt2</code> <code>opt3</code></td>
+<td>number</td>
+<td><strong>最近一条 42 号包</strong>的后三段参数；该包没带就是 <code>-1</code></td>
+</tr>
+<tr>
+<td><code>fc</code></td>
+<td>number</td>
+<td><strong>该单位 41 号包实际字段数</strong>（当前游戏 = <code>21</code>）</td>
+</tr>
+<tr>
+<td><code>profclass</code> <code>proflv</code> <code>profexp</code> <code>herofloor</code></td>
+<td>number</td>
+<td>41 号包第 17~20 段（职业/职业等级/职业经验/英雄层）<strong>原样留档</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong><code>opt1..3</code> 是什么</strong>：42 号包（CA）每段是 <code>id|x|y|act|dir|opt1|opt2|opt3</code>，后三段可选。
+动作的目标/参数就在这三段里（比如打谁）。旧版只取到 <code>dir</code>，三段全丢。现在原样留着，
+含义按动作而定，同一单位的 <code>opt1</code> 每次收到新的 42 包就更新。</p>
+<p><strong><code>fc</code> 与 <code>profclass..herofloor</code> 为什么恒为 0</strong>：实测（2026-10-31，4 个样本）他人的 41 号包
+第 17~20 段全部是 <code>0</code>，只有<strong>自己</strong>那条带真值——而自己那条的真值早已写进 <code>char.skillclass</code>
+/ <code>char.skilllv</code> / <code>char.skillexp</code> / <code>char.herofloor</code>。这里保留是因为它几乎零成本，且
+<code>fc</code> 是<strong>协议变更哨兵</strong>：哪天游戏给 41 号包加段，<code>fc</code> 会先变成 22 以上，脚本和日志立刻能看到。</p>
+</blockquote>
+<h4>9.5 数据来源</h4>
+<ul>
+<li><strong>41 号包</strong>：填充/更新单位信息（进入视野时触发）。每个单位带 <code>mapid</code> = 收到该包时的当前图号。</li>
+<li><strong>42 号包</strong>：刷新单位 <code>x</code>/<code>y</code>/<code>dir</code>/<code>act</code> + <code>opt1</code>/<code>opt2</code>/<code>opt3</code>（视野内移动/动作时触发，多条逗号分隔，逐条处理）。</li>
+<li><strong>43 号包</strong>：删除单位（离开视野时触发）。</li>
+<li><strong>46 号包（<code>C</code> 前缀，人物转移/换图）</strong>：更新当前图号 <code>mapid</code>。之后到达的 41 号包，其单位就打上这个新图号。</li>
+<li><strong>81 号包（退登）</strong>：清空整个 <code>unit</code> 表。</li>
+</ul>
+<blockquote>
+<p><strong><code>mapid</code> 怎么用</strong>：<code>unit</code> 表<strong>换图不清空</strong>（只有退登才清），所以旧图的单位会一直留在表里，靠 <code>mapid</code> 区分。要"当前图的单位"就过滤 <code>u.mapid == char.map</code>；也能跨图查任意图的单位（<code>u.mapid == 2011</code>）。单位 id 全局唯一，键不变。</p>
+<p>示例——只遍历当前图的单位：
+<code>lua
+for id, u in pairs(unit) do
+    if type(u) == 'table' and u.mapid == char.map then
+        -- 一定是当前图的单位
+    end
+end</code></p>
+</blockquote>
+<p>所有操作由引擎自动完成，Lua 脚本只需读取即可。</p>
+<hr>
+<h3>10. <code>npc</code> 表</h3>
+<p><code>npc</code> 是一个全局 Lua 表，记录游戏中遇到的所有固定 NPC 信息（商店 NPC、任务 NPC 等，不包括玩家角色）。数据持久化到 <code>lib\npc.json</code> 文件，下次启动自动加载。</p>
+<blockquote>
+<p><strong>注意：</strong> <code>npc</code> 表仅由引擎自动维护，不暴露修改方法给 Lua 脚本。Lua 端只能读取。</p>
+</blockquote>
+<h4>10.1 按 ID 访问</h4>
+<pre><code class="language-lua">local n = npc[16056]
+if n then
+    cout('NPC:', n.name, '模型:', n.model)
+end
+</code></pre>
+<h4>10.2 NPC 子表字段</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>number</td>
+<td>NPC 唯一 ID</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>NPC 名称（UTF-8 编码）</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>number</td>
+<td>模型编号</td>
+</tr>
+<tr>
+<td><code>subtype</code></td>
+<td>number</td>
+<td>子类型</td>
+</tr>
+</tbody>
+</table>
+<h4>10.3 数据持久化</h4>
+<ul>
+<li>NPC 数据保存在 <code>lib\npc.json</code>，JSONL 格式每行一条记录。</li>
+<li>遇到新 NPC 时自动追加记录，下次启动自动加载。</li>
+</ul>
+<hr>
+<h3>11. <code>item</code> 表</h3>
+<p><code>item</code> 是一个全局 Lua 表，实时记录角色身上的装备（0-8 格）和背包物品（9-23 格）共 24 个槽位。由引擎在登录后从游戏内存读取并自动维护。</p>
+<h4>11.1 按索引访问</h4>
+<pre><code class="language-lua">-- 查看第0格装备
+local eq = item[0]
+if eq and eq.valid then
+    cout('装备:', eq.name, '损伤:', eq.damage)
+end
+
+-- 查看第9格背包物品
+local bag = item[9]
+if bag and bag.valid then
+    cout('背包:', bag.name, '堆叠:', bag.stack)
+end
+</code></pre>
+<h4>11.2 <code>item:find(name [, memo])</code> — 查找物品</h4>
+<p>按名称和/或说明模糊匹配查找物品。找到返回子表，未找到返回 <code>nil</code>。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name</td>
+<td>string/nil</td>
+<td>否</td>
+<td>物品名称（模糊匹配），nil 表示不按名称过滤</td>
+</tr>
+<tr>
+<td>memo</td>
+<td>string/nil</td>
+<td>否</td>
+<td>物品说明（模糊匹配），nil 表示不按说明过滤</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>table</code> 或 <code>nil</code> — 找到的物品子表</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 只按名称查找
+local t = item:find('弓')
+if t then cout('找到:', t.name) end
+
+-- 按名称 + 说明查找
+local t2 = item:find('石', '合成')
+if t2 then cout('找到:', t2.name, t2.memo) end
+
+-- 只按说明查找（name 传 nil）
+local t3 = item:find(nil, '滋润')
+if t3 then cout('找到:', t3.name) end
+</code></pre>
+<h4>11.3 <code>item.n</code> / <code>#item</code> — 获取有效物品数</h4>
+<p>返回当前有效物品的数量。</p>
+<pre><code class="language-lua">cout('物品数量:', item.n)
+cout('#item =', #item)       -- 等价写法
+
+-- 遍历所有物品(传统写法: 空格可能是 nil 或 valid=false 的空表, 逐格判)
+for i = 0, 23 do
+    local t = item[i]
+    if t and t.valid then
+        cout(i, t.name, t.stack)
+    end
+end
+
+-- 推荐写法: pairs(item) 只吐有效格, 空格自动跳过
+for i, t in pairs(item) do
+    cout(i, t.name, t.stack)
+end
+</code></pre>
+<blockquote>
+<p><strong><code>pairs</code> 契约</strong>（<code>item</code> / <code>pet</code> / <code>bag.item</code> / <code>bag.pet</code> 四张列表表统一）：
+<code>pairs(t)</code> 只产出 <code>valid=true</code> 的格子，key = 槽位号，value = 格子表；
+口径与 <code>#t</code> / <code>t.n</code>（只计有效格）一致，遍历次数 = <code>#t</code>。</p>
+</blockquote>
+<h4>11.4 物品子表字段</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>valid</code></td>
+<td>number</td>
+<td>是否有效（1=有物品，无则 nil）</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>道具名称</td>
+</tr>
+<tr>
+<td><code>memo</code></td>
+<td>string</td>
+<td>物品说明</td>
+</tr>
+<tr>
+<td><code>damage</code></td>
+<td>number</td>
+<td>损伤百分比数值（如 80 表示 80%）</td>
+</tr>
+<tr>
+<td><code>stack</code></td>
+<td>number</td>
+<td>堆叠数量</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td>number</td>
+<td>1=装备栏，0=背包</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>number</td>
+<td>所在槽位索引（0-23）</td>
+</tr>
+</tbody>
+</table>
+<h4>11.5 数据来源</h4>
+<p><code>item</code> 表在登录后纯内存读取，引擎在收到登录成功包后初始化读取，后续随收包自动刷新。</p>
+<hr>
+<h3>12. <code>recv_packet</code> 全局变量</h3>
+<p><code>recv_packet</code> 是一个全局字符串变量，存储最新一条已解码的收包数据。</p>
+<p><strong>数据格式：</strong> <code>funcid;field1;field2;...;checksum</code></p>
+<pre><code class="language-lua">cout(recv_packet)
+-- 输出示例: &quot;41;1;13;22l;66;92;6;16984;1;0;皮肤注入系统;;1;1;0;;;0;0;0;0;0;58&quot;
+</code></pre>
+<p>每次收到新包时自动更新，可用于脚本中判断当前收到的包内容。</p>
+<hr>
+<h3>13. <code>readint(addr)</code></h3>
+<p>读取内存地址的 4 字节有符号整数。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>addr</td>
+<td>number</td>
+<td>是</td>
+<td>内存地址</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>number</code> — 读取到的整数值</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local base = module_base()
+local val = readint(base + 0x5676AC)
+print('值:', val)
+
+-- 也可以直接读游戏绝对地址（配合 utils 地址）
+local has_dialog = readint(0x5676AC)
+print('有对话框:', has_dialog)
+</code></pre>
+<p><strong><code>readbyte(addr)</code></strong> — 读 2 字节有符号整数（-32768 ~ 32767）。</p>
+<p>取值宽度对齐 SaSH 的 <code>mem::read&lt;short&gt;</code>（<code>ride</code>/<code>battle</code> 这类字段就是这么读的）。
+读到 <code>0xFFFF</code> 返回 <strong>-1</strong>，读到 <code>0x0000</code> 返回 <strong>0</strong>。地址为 0 或 nil 时返回 <code>nil</code>。</p>
+<pre><code class="language-lua">local ride = readbyte(0x462E3D8)   -- -1 = 没骑, 0 = 骑宠槽1
+print('骑乘:', ride)
+</code></pre>
+<blockquote>
+<p>只要 1 个字节用 <code>peek(addr, 'b')</code>；要 4 个字节用 <code>readint(addr)</code>。</p>
+</blockquote>
+<hr>
+<h3>14. <code>readstr(addr, len)</code></h3>
+<p>从内存读取指定长度的字符串，自动将游戏 GBK 编码转为 Lua 使用的 UTF-8。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>addr</td>
+<td>number</td>
+<td>是</td>
+<td>内存地址</td>
+</tr>
+<tr>
+<td>len</td>
+<td>number</td>
+<td>是</td>
+<td>最大读取字节数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>string</code> — UTF-8 编码的字符串</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 读取固定50字节的对话框文本
+local line = readstr(0x5676FD, 50)
+print(line)
+</code></pre>
+<hr>
+<h3>15. <code>writeint(addr, val)</code></h3>
+<p>向内存地址写入 4 字节整数。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>addr</td>
+<td>number</td>
+<td>是</td>
+<td>内存地址</td>
+</tr>
+<tr>
+<td>val</td>
+<td>number</td>
+<td>是</td>
+<td>要写入的整数值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>boolean</code> — 成功返回 <code>true</code></p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local base = module_base()
+writeint(base + 0x1234, 9999)
+</code></pre>
+<hr>
+<h3>16. <code>writestr(addr, str)</code></h3>
+<p>向内存写入字符串，自动将 UTF-8 转为游戏使用的 GBK 编码。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>addr</td>
+<td>number</td>
+<td>是</td>
+<td>内存地址</td>
+</tr>
+<tr>
+<td>str</td>
+<td>string</td>
+<td>是</td>
+<td>要写入的 UTF-8 字符串</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>boolean</code> — 成功返回 <code>true</code></p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 写入 GBK 字符串到内存
+writestr(0x5676FD, '你好世界')
+</code></pre>
+<hr>
+<h3>17. <code>gbk2utf8(str)</code></h3>
+<p>将 GBK 编码字符串转换为 UTF-8。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>str</td>
+<td>string</td>
+<td>是</td>
+<td>GBK 编码的字符串</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>string</code> — UTF-8 编码字符串</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 把从内存读取的原始 GBK 数据手动转码
+local raw = peek(0x5676FD, 'str')
+local u8 = gbk2utf8(raw)
+print(u8)
+</code></pre>
+<hr>
+<h3>18. <code>utf82gbk(str)</code></h3>
+<p>将 UTF-8 编码字符串转换为 GBK。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>str</td>
+<td>string</td>
+<td>是</td>
+<td>UTF-8 编码的字符串</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>string</code> — GBK 编码字符串</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 把 Lua 字符串转成 GBK 后再写入内存
+local gbk = utf82gbk('你好')
+writestr(0x5676FD, gbk)
+</code></pre>
+<hr>
+<h3>19. <code>isdialog()</code> / <code>hasdlg()</code> / <code>isdlg()</code></h3>
+<p>判断游戏当前是否有对话框打开。三个函数功能完全相同，都是读取内存地址判断对话框状态。</p>
+<p><strong>返回值：</strong> <code>boolean</code> — 有对话框返回 <code>true</code>，无对话框返回 <code>false</code></p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">if isdialog() then
+    print('对话框已打开 - 使用 isdialog')
+end
+
+if hasdlg() then
+    print('对话框已打开 - 使用 hasdlg')
+end
+
+if isdlg() then
+    print('对话框已打开 - 使用 isdlg')
+end
+
+-- dialog.valid 的值与这些函数一致
+if dialog.valid then
+    print('对话框已打开 - 使用 dialog.valid')
+end
+</code></pre>
+<hr>
+<h3>20. <code>dialog</code> 表</h3>
+<p>对话框表，由 66 号协议包驱动更新。当服务器发送 66 包（对话框数据）时，引擎自动解析并填充此表；无 66 包时表项为空且 <code>valid=false</code>。</p>
+<h4>20.1 字段和方法列表</h4>
+<table>
+<thead>
+<tr>
+<th>字段/方法</th>
+<th>说明</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dialog.valid</code></td>
+<td>是否有对话框（等同 <code>isdialog()</code>）</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code>dialog.type</code></td>
+<td>窗口类型（来自 66 包 windowtype 字段）</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code>dialog.id</code></td>
+<td>对话框 ID（来自 66 包 seqno 字段）</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code>dialog.npc</code></td>
+<td>对话框所属 NPC 的 ID（来自 66 包 objindex 字段）</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code>dialog.btn</code></td>
+<td>按钮类型（来自 66 包 buttontype 字段）</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code>dialog.n</code></td>
+<td>对话框文本行数（最大 50 行）</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code>dialog.data</code></td>
+<td>对话框所有文本拼接为一个字符串（UTF-8 编码）</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>dialog[n]</code></td>
+<td>第 n 行文本（从 1 开始，超出范围返回空字符串）</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>dialog:contains(text)</code></td>
+<td>判断对话框内容是否包含指定字符串（UTF-8 编码匹配）</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code>dialog:close()</code></td>
+<td>清空对话框表所有数据和状态</td>
+<td>void</td>
+</tr>
+<tr>
+<td><code>dialog:isdlg()</code></td>
+<td>判断是否有对话框（等同于 <code>dialog.valid</code>）</td>
+<td>boolean</td>
+</tr>
+<tr>
+<td><code>dialog:isdialog()</code></td>
+<td>判断是否有对话框（等同于 <code>dialog.valid</code>）</td>
+<td>boolean</td>
+</tr>
+</tbody>
+</table>
+<h4>20.2 数据来源</h4>
+<ul>
+<li><strong>66 号包（LSSPROTO_WN_RECV）</strong>：服务器发送对话框数据时触发，引擎自动：</li>
+<li>清空旧的 <code>dialog</code> 表数据</li>
+<li>解析 66 包字段（分号分隔）：<code>windowtype;buttontype;seqno;objindex;data...</code></li>
+<li>提取 <code>type</code>（windowtype）、<code>btn</code>（buttontype）、<code>id</code>（seqno）、<code>npc</code>（objindex）</li>
+<li>按换行符分割文本数据填充 <code>dialog[1]</code> ~ <code>dialog[n]</code></li>
+<li>拼接所有行为 <code>dialog.data</code></li>
+<li>设置 <code>valid=true</code></li>
+</ul>
+<blockquote>
+<p><strong>进图建表不再清空 dialog（2026-10-31 修）</strong></p>
+<p>登录公告（"上一次离线时间 / 服务器公告"）就是一条 66 号包，它比进图建表<strong>早约 0.6 秒</strong>到。
+旧行为是进图时 <code>l_dialog_init()</code> 把 dialog 无差别清空，于是屏幕上那个公告框还画着、
+<code>dialog.data</code> 却已经是空串（实测 <code>log\dlg_trace.txt</code>：<code>[ok] lines=6</code> 之后 593ms 紧跟一条
+<code>init-CLEARED</code>）。</p>
+<p>现在只有<strong>退登（81 号包）</strong>才清空；进图建表发现 dialog 表已存在就原样保留。
+建表只发生在登录后第一次收到 37 号包时，换图不会触发，所以不存在"旧图对话框残留"的问题。</p>
+</blockquote>
+<h4>20.3 使用示例</h4>
+<p><strong>基本用法：</strong></p>
+<pre><code class="language-lua">if dialog.valid then
+    cout('对话框ID:', dialog.id, 'NPC:', dialog.npc)
+    cout('按钮类型:', dialog.btn, '行数:', dialog.n)
+
+    -- 遍历每一行（从 1 开始）
+    for i = 1, dialog.n do
+        cout('第' .. i .. '行:', dialog[i])
+    end
+
+    -- 检查内容是否包含指定字符串（UTF-8 编码匹配）
+    if dialog:contains('确定') then
+        cout('找到&quot;确定&quot;文本')
+    end
+
+    -- 判断对话框状态的多种方式（结果相同）
+    if dialog:isdlg() then
+        cout('对话框仍打开（通过 dialog:isdlg）')
+    end
+    if dialog:isdialog() then
+        cout('对话框仍打开（通过 dialog:isdialog）')
+    end
+    if isdlg() then
+        cout('对话框仍打开（通过全局函数 isdlg）')
+    end
+    if hasdlg() then
+        cout('对话框仍打开（通过全局函数 hasdlg）')
+    end
+
+    -- 关闭/清空对话框数据
+    dialog:close()
+    cout('对话框数据已清空, valid=', dialog.valid)  -- 输出 false
+else
+    print('当前没有对话框')
+end
+</code></pre>
+<p><strong>实际应用场景：</strong></p>
+<pre><code class="language-lua">-- 等待对话框出现并处理
+function wait_dialog(timeout)
+    local start = os.time()
+    while os.time() - start &lt; timeout do
+        if dialog.valid then
+            return true
+        end
+        sleep(100)
+    end
+    return false
+end
+
+-- 使用示例
+if wait_dialog(5) then
+    cout('对话框出现!')
+    cout('NPC ID:', dialog.npc)
+    cout('内容:', dialog.data)
+
+    -- 根据内容做不同处理
+    if dialog:contains('商店') then
+        cout('这是商店对话框')
+    elseif dialog:contains('任务') then
+        cout('这是任务对话框')
+    end
+
+    -- 处理完毕后清空
+    dialog:close()
+else
+    print('等待超时，未出现对话框')
+end
+</code></pre>
+<h4>20.4 注意事项</h4>
+<ol>
+<li><strong>索引从 1 开始</strong>：<code>dialog[1]</code> 是第一行，<code>dialog[2]</code> 是第二行，以此类推。</li>
+<li><strong>最大行数限制</strong>：表项最多存储 50 行（<code>DIALOG_MAXLINE</code>），超出部分被截断。</li>
+<li><strong>66 包驱动</strong>：只有收到 66 号协议包时才会更新表数据，不是内存实时读取。表内容会一直保留，直到下一条 66 包覆盖或退登清空（<strong>进图不清</strong>，见 §20.2 的说明）。
+   <code>dialog.valid</code> 是例外——它直接读游戏内存的"当前有无对话框"，所以可能出现 <code>valid=false</code> 但 <code>data</code> 里还留着上一个框内容的时刻（框已关、表未刷新）。判断"现在能不能点"用 <code>valid</code>，读文字用 <code>data</code>。</li>
+<li><strong>编码统一</strong>：<code>dialog.data</code> 和 <code>dialog[n]</code> 都是 UTF-8 编码，Lua 脚本可直接用中文字符串比较。</li>
+<li><strong>线程安全</strong>：表更新操作使用锁机制，多线程环境下数据一致性有保障。</li>
+<li><strong><code>contains()</code> 性能</strong>：内部使用 <code>strstr</code> 在 <code>data</code> 字符串中查找，对于长文本效率较高。</li>
+<li><strong><code>close()</code> 仅清空表</strong>：不会关闭游戏内的对话框，只是清空 Lua 端的数据缓存。</li>
+</ol>
+<hr>
+<h3>21. <code>move(x, y)</code></h3>
+<p>游戏内走路，通过写内存实现。写入 3 个地址后人物立即向目标坐标移动。</p>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x</td>
+<td>number</td>
+<td>是</td>
+<td>目标 X 坐标</td>
+</tr>
+<tr>
+<td>y</td>
+<td>number</td>
+<td>是</td>
+<td>目标 Y 坐标</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>boolean</code> — 成功返回 <code>true</code></p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 走到坐标 (100, 200)
+move(100, 200)
+
+-- 配合当前坐标使用
+local t = timer()
+move(char.x + 10, char.y)
+print('移动耗时:', t.str)
+</code></pre>
+<blockquote>
+<p><strong>注意：</strong> 地址硬编码在 <code>luna_api.h</code> 顶部（<code>LUNA_ADDR_MOVE_X</code> / <code>LUNA_ADDR_MOVE_Y</code> / <code>LUNA_ADDR_MOVE_GO</code>），换版本 exe 只改那一处。</p>
+</blockquote>
+<hr>
+<h3>22. <code>say(text, color)</code></h3>
+<p>游戏内说话，直接发送 35 号封包。人物坐标自动从全局 <code>char</code> 表读取。</p>
+<blockquote>
+<p><strong>字符串处理：</strong> 发送前自动做 <strong>UTF-8 → GBK 转码</strong>（中文必须转，否则游戏内乱码），并加上前缀 <strong><code>P|</code></strong>。例如 <code>say('你好')</code> 实际发送的是 <code>P|你好</code>（GBK 字节）。</p>
+</blockquote>
+<p><strong>参数：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>text</td>
+<td>string</td>
+<td>否</td>
+<td>要说的话，默认 <code>'say'</code></td>
+</tr>
+<tr>
+<td>color</td>
+<td>number</td>
+<td>否</td>
+<td>文字颜色，<strong>不传则随机 0-9</strong>；传了就用传入值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值：</strong> <code>boolean</code> — 成功返回 <code>true</code></p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">say('你好世界')          -- 颜色随机 0-9
+say('有人吗', 1)         -- 指定颜色 1
+say()                    -- 不传则发 'say', 颜色随机
+</code></pre>
+<blockquote>
+<p><strong>注意：</strong> 需要先进图（<code>char</code> 表建好）才能取到人物坐标，否则报错。</p>
+</blockquote>
+<hr>
+<h3>23. <code>timer()</code></h3>
+<p>计时器，返回一个带字段的表。时间源为 <code>GetTickCount64()</code>（毫秒级）。</p>
+<p><strong>返回值：</strong> <code>table</code> — 计时器对象</p>
+<p><strong>字段：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hour</code></td>
+<td>number</td>
+<td>用过的小时数（累计）</td>
+</tr>
+<tr>
+<td><code>min</code></td>
+<td>number</td>
+<td>用过的分钟数（累计）</td>
+</tr>
+<tr>
+<td><code>sec</code></td>
+<td>number</td>
+<td>用过的秒数（累计）</td>
+</tr>
+<tr>
+<td><code>ms</code></td>
+<td>number</td>
+<td>用过的总毫秒数（累计，整数）</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td>string</td>
+<td>格式化字符串，如 <code>3小时5分钟7秒钟</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local t = timer()
+sleep(1000)
+print(t.hour, t.min, t.sec, t.ms)   -- 0  0  1  1000
+print(t.str)                         -- 0小时0分钟1秒钟
+</code></pre>
+<hr>
+<h3>24. <code>map</code> 表</h3>
+<p>全局地图表，由 <strong>46C 收包</strong>（<code>C&lt;地图编号&gt;|&lt;宽&gt;|&lt;高&gt;|&lt;X&gt;|&lt;Y&gt;</code>）与登录包图名驱动，引擎自动维护，脚本只读。挂载即预建，任何时候字段都不会是 <code>nil</code>；退登自动归零。</p>
+<p><strong>字段：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>number</td>
+<td>地图编号</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>number</td>
+<td>地图宽度</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td>地图高度</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>number</td>
+<td>角色 X 坐标</td>
+</tr>
+<tr>
+<td><code>y</code></td>
+<td>number</td>
+<td>角色 Y 坐标</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>地图名（登录包解析，未到则为 <code>""</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 打印当前地图信息
+cout('地图:', map.id, map.name, '尺寸:', map.width .. 'x' .. map.height)
+cout('坐标:', map.x, map.y)
+
+-- 判断是否换了图
+local last = nil
+while true do
+    if map.id ~= last then
+        last = map.id
+        cout('进入地图', map.id, map.name)
+    end
+    sleep(500)
+end
+</code></pre>
+<p><strong>注意：</strong> <code>char.map</code> / <code>char.x</code> / <code>char.y</code> / <code>char.mapname</code> 仍与 <code>map</code> 表同步维护，两者数据同源（同一处代码写入），脚本用哪个都行。</p>
+<hr>
+<h3>25. <code>clear()</code></h3>
+<p>清空 <strong>Luna 控制台窗口</strong>（<code>cout()</code> 的输出目标）的屏幕内容，光标归位。无参数、无返回值。</p>
+<p>与 <code>cls()</code> 的区别：</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>清的是哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cls()</code></td>
+<td>游戏内聊天/显示区（写游戏自身缓冲，并顺带清空 <code>chat</code> 表）</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>Luna 控制台窗口本身（<code>FillConsoleOutputCharacter</code>）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">clear()
+cout('=== 新一轮 ===')
+</code></pre>
+<hr>
+<h3>26. <code>char</code> 表</h3>
+<p>人物属性表。进图后由 37 号包触发建表。字段分三类：<strong>实时字段</strong>（<code>__index</code> 现读内存，表里根本不存）、<strong>状态字段</strong>（登录期 <code>P</code> 包写入，游戏内增量也靠它更新）、<strong>派生字段</strong>（由状态字段算）。脚本只读。</p>
+<p><code>P</code> 包有两种形式，引擎都按 SaSH 的原始顺序解析：<strong>全量</strong> <code>P1|…</code>（登录 / 大幅刷新）与<strong>增量掩码包</strong>（按位只带变化的字段）。</p>
+<p><strong>实时字段</strong> —— 走 <code>__index</code>，每次访问现读内存，不看表里存的值：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>char.x</code> / <code>char.y</code></td>
+<td>number</td>
+<td>角色 X / Y 坐标</td>
+</tr>
+<tr>
+<td><code>char.dir</code></td>
+<td>number</td>
+<td>朝向 <code>0..7</code>（内部原始值按 <code>(raw + 5) % 8</code> 折算）</td>
+</tr>
+<tr>
+<td><code>char.map</code></td>
+<td>number</td>
+<td>当前地图编号</td>
+</tr>
+<tr>
+<td><code>char.mapname</code></td>
+<td>string</td>
+<td>当前地图名（GBK → UTF-8）</td>
+</tr>
+<tr>
+<td><code>char.ride</code></td>
+<td>number</td>
+<td>骑宠槽，<strong>原样 <code>0..4</code>，没骑是 <code>-1</code></strong>（不 +1）。原名 <code>ridepetno</code> 已改名</td>
+</tr>
+<tr>
+<td><code>char.battle</code></td>
+<td>number</td>
+<td>战斗宠槽 <code>0..4</code>，无战斗宠为 <code>-1</code>（越界自动归 <code>-1</code>，同 SaSH）</td>
+</tr>
+<tr>
+<td><code>char.id</code></td>
+<td>number</td>
+<td>人物ID。<strong>在线期间不变，重新上线会变</strong>（与 SaSH 的 <code>D</code> 包 id 同语义）</td>
+</tr>
+<tr>
+<td><code>char.fame</code></td>
+<td>number</td>
+<td>声望</td>
+</tr>
+<tr>
+<td><code>char.skup</code></td>
+<td>number</td>
+<td>剩余升级点</td>
+</tr>
+<tr>
+<td><code>char.dlgid</code></td>
+<td>number</td>
+<td>当前对话框 id，无对话框为 <code>-1</code></td>
+</tr>
+<tr>
+<td><code>char.npcid</code></td>
+<td>number</td>
+<td>对话框关联的 NPC id，无为 <code>-1</code></td>
+</tr>
+<tr>
+<td><code>char.status</code></td>
+<td>number</td>
+<td>角色状态字（<code>kOffsetCharStatus</code>，原样返回）</td>
+</tr>
+<tr>
+<td><code>char.mailpet</code></td>
+<td>number</td>
+<td>邮寄宠槽 <code>0..4</code>，无为 <code>-1</code>（越界自动归 <code>-1</code>，同 SaSH）</td>
+</tr>
+</tbody>
+</table>
+<p>这些键<strong>不作为实键存进表</strong>，退登时也会被删掉，所以读到的一定是当前内存值。</p>
+<p><strong>状态字段</strong> —— 建表时从状态包填入：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hp</code> / <code>maxhp</code></td>
+<td>当前 / 上限生命</td>
+<td><code>mp</code> / <code>maxmp</code></td>
+<td>当前 / 上限法力</td>
+</tr>
+<tr>
+<td><code>vit</code> / <code>str</code> / <code>tgh</code> / <code>dex</code></td>
+<td>体力 / 力量 / 坚韧 / 敏捷</td>
+<td><code>exp</code> / <code>maxexp</code></td>
+<td>当前经验 / 升级所需</td>
+</tr>
+<tr>
+<td><code>lv</code></td>
+<td>等级</td>
+<td><code>atk</code> / <code>def</code> / <code>agi</code></td>
+<td>攻 / 防 / 敏</td>
+</tr>
+<tr>
+<td><code>chasma</code></td>
+<td>魅力</td>
+<td><code>luck</code></td>
+<td>幸运</td>
+</tr>
+<tr>
+<td><code>earth</code> / <code>water</code> / <code>fire</code> / <code>wind</code></td>
+<td>四属性</td>
+<td><code>gold</code></td>
+<td>金钱</td>
+</tr>
+<tr>
+<td><code>titleno</code></td>
+<td>称号</td>
+<td><code>dp</code></td>
+<td>DP</td>
+</tr>
+<tr>
+<td><code>reborn</code></td>
+<td>转生数</td>
+<td><code>learnride</code></td>
+<td>骑乘习得</td>
+</tr>
+<tr>
+<td><code>basegrano</code></td>
+<td>基础图号</td>
+<td><code>skywalker</code></td>
+<td>天使志</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>角色名（UTF-8）</td>
+<td><code>fname</code></td>
+<td>全名（UTF-8）</td>
+</tr>
+<tr>
+<td><code>lowsride</code></td>
+<td>骑宠等级（S 包 <code>X</code> 前缀，与 P 包 t29 同值）</td>
+<td><code>birth</code></td>
+<td>出生地村名（P 包 t33 序号 → 名字，UTF-8；<strong>实测恒空，见下</strong>）</td>
+</tr>
+<tr>
+<td><code>family</code></td>
+<td>家族名（S 包 <code>F</code> 前缀）</td>
+<td><code>fmleader</code></td>
+<td>是否家族长</td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td>当前频道</td>
+<td><code>quickchannel</code></td>
+<td>快捷频道（加频道成功时同步）</td>
+</tr>
+<tr>
+<td><code>fmsprite</code></td>
+<td>家族精灵</td>
+<td><code>big4fm</code></td>
+<td>四大首领</td>
+</tr>
+<tr>
+<td><code>modelid</code></td>
+<td>造型 id（C 包）</td>
+<td><code>namecolor</code></td>
+<td>名字颜色（C 包，取 <code>charnamecolor</code>）</td>
+</tr>
+<tr>
+<td><code>skillclass</code></td>
+<td>职业类别（C 包）</td>
+<td><code>skilllv</code></td>
+<td>职业等级</td>
+</tr>
+<tr>
+<td><code>skillexp</code></td>
+<td>职业经验（C 包）</td>
+<td><code>herofloor</code></td>
+<td>英雄楼层（C 包）</td>
+</tr>
+<tr>
+<td><code>ridename</code></td>
+<td>骑宠名（C 包，UTF-8）</td>
+<td><code>ridelv</code></td>
+<td>骑宠等级（C 包）</td>
+</tr>
+<tr>
+<td><code>point</code></td>
+<td>剩余加点（SKUP 包）</td>
+<td><code>etc</code></td>
+<td>开关标志位（FS 包）</td>
+</tr>
+<tr>
+<td><code>ftype</code></td>
+<td>新名声类别（S2 包）</td>
+<td><code>newfame</code></td>
+<td>新名声值（S2 包）</td>
+</tr>
+<tr>
+<td><code>tradestate</code></td>
+<td>交易状态 <code>0/1/2</code>（TD 包，无交易为 <code>0</code>）</td>
+<td><code>maxload</code></td>
+<td>背包容量上限（按转生算，单调不减）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong><code>birth</code>（出生地）恒为 <code>""</code></strong>：字段保留（对应 SaSH <code>pc.chusheng</code>），但实测本服务器的全量 P 包只发到 token32（<code>pfc=32</code>），t33 根本不存在 —— SaSH 自己读出来也是空串。地址与索引都按 SaSH 搬的，包里没这个字段，只能空着。</p>
+<p><strong>C 包那 8 个字段的时序</strong>（<code>modelid</code> / <code>namecolor</code> / <code>skillclass</code> / <code>skilllv</code> / <code>skillexp</code> / <code>herofloor</code> / <code>ridename</code> / <code>ridelv</code>）：只在「自己那一格」的 41 号包到达时写。登录瞬间 <code>OFF_CHAR_ID</code> 还是 0（探针实测 <code>self_id=0</code>），那几包会被跳过，<strong>所以刚登录读到的是 0，换一次图才刷新成真值</strong>。</p>
+</blockquote>
+<pre><code class="language-lua">cout(char.name, 'LV' .. char.lv, char.mapname, char.x .. ',' .. char.y)
+
+-- 换图检测
+if char.map ~= last_map then
+    last_map = char.map
+    cout('进入地图', char.map, char.mapname)
+end
+</code></pre>
+<p><strong>注意：</strong> <code>char.x</code> / <code>char.y</code> 由 <code>__index</code> 每次现读内存，永远是当前坐标；封包也往表里写过 <code>x</code> / <code>y</code>，但实时字段优先级更高，读到的一定是内存值。</p>
+<p><strong>本轮没搬的字段（对齐 SaSH 时发现的，记一下免得以后重复查）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skillpoint</code></td>
+<td>SaSH <code>tcpserver.cpp:13798/13800</code> 把 <code>profession_skill_point</code> 读成了 token20，和 <code>profession_exp</code> 撞号（18..23 只有 6 个槽，压根没给它留位）。搬过来只会得到一个恒等于 <code>skillexp</code> 的假值，<strong>待抓包确认真实字段序再补</strong>。</td>
+</tr>
+<tr>
+<td><code>charnamecolor</code></td>
+<td>SaSH 的 <code>pcNameColor</code> 全项目只有声明和绑定，<strong>从未被赋值</strong>（<code>tcpserver.cpp:13858</code> 是覆盖写 <code>namecolor</code>，不是 <code>pcNameColor</code>）。SaSH 读出来恒为 0。</td>
+</tr>
+<tr>
+<td><code>proname</code></td>
+<td><code>profession_class_name</code> 同样<strong>只有声明 + 两个 getter，零赋值</strong>，SaSH 读出来恒为空串。</td>
+</tr>
+<tr>
+<td><code>bankgold</code> / <code>faceid</code> / <code>gmname</code> / <code>chatroomnum</code> / <code>hash</code> / <code>streetvendor</code> / <code>theatermode</code> / <code>scenertno</code> / <code>dancestate</code></td>
+<td>同上，SaSH 只有字段声明或 <code>clua.cpp</code> 绑定，全项目零赋值。</td>
+</tr>
+<tr>
+<td><code>standbypet</code></td>
+<td>SaSH 从内存 <code>0x4E1074</code> 直读，我方地址未验证过，<strong>先跳过</strong>。</td>
+</tr>
+<tr>
+<td><code>battleid</code> / <code>side</code> / <code>ishelp</code></td>
+<td>战斗包（B 包）实现，<strong>以后补</strong>。</td>
+</tr>
+<tr>
+<td><code>maxload</code> 的腰带加成</td>
+<td>要读装备 <code>memo</code> 再跑正则（<code>tcpserver.cpp:1929-1939</code>），本项目没这条链路；<strong>当前只算转生基数，装了腰带会比游戏里的真实值小</strong>。</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3>27. <code>pet</code> 表</h3>
+<p>宠物表，固定 <strong>5 槽</strong>，下标 <code>0..4</code>。登录期由 <code>K&lt;n&gt;|</code> 段建表，游戏内 <code>K&lt;n&gt;</code> 段实时更新。空槽<strong>就地重置、不换表对象</strong>，所以脚本缓存的 <code>local p0 = pet[0]</code> 始终有效。</p>
+<p><strong>槽字段：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index</code></td>
+<td>number</td>
+<td>槽号 <code>0..4</code></td>
+</tr>
+<tr>
+<td><code>valid</code></td>
+<td>boolean</td>
+<td>该槽是否有宠物</td>
+</tr>
+<tr>
+<td><code>name</code> / <code>fname</code></td>
+<td>string</td>
+<td>宠物名（UTF-8）</td>
+</tr>
+<tr>
+<td><code>hp</code> / <code>maxhp</code> / <code>mp</code> / <code>maxmp</code></td>
+<td>number</td>
+<td>当前 / 上限生命、法力</td>
+</tr>
+<tr>
+<td><code>level</code> / <code>exp</code> / <code>maxexp</code></td>
+<td>number</td>
+<td>等级 / 经验 / 升级所需</td>
+</tr>
+<tr>
+<td><code>atk</code> / <code>def</code> / <code>agi</code> / <code>ai</code></td>
+<td>number</td>
+<td>攻 / 防 / 敏 / AI</td>
+</tr>
+<tr>
+<td><code>earth</code> / <code>water</code> / <code>fire</code> / <code>wind</code></td>
+<td>number</td>
+<td>四属性，<strong>四项之和恒为 100</strong></td>
+</tr>
+<tr>
+<td><code>grano</code></td>
+<td>number</td>
+<td>形象号</td>
+</tr>
+<tr>
+<td><code>maxskill</code> / <code>chnameflag</code> / <code>trn</code></td>
+<td>number</td>
+<td>技能上限 / 改名标志 / 转生</td>
+</tr>
+<tr>
+<td><code>fusion</code></td>
+<td>number</td>
+<td>合体等级（可选字段，非纯数字不写）</td>
+</tr>
+<tr>
+<td><code>rideflg</code></td>
+<td>number</td>
+<td>是否可骑</td>
+</tr>
+<tr>
+<td><code>pet.n</code> / <code>#pet</code></td>
+<td>有效宠物数（<code>valid</code> 为真的槽），两者恒等</td>
+<td><code>cout(pet.n)</code> / <code>cout(#pet)</code></td>
+</tr>
+<tr>
+<td><code>pairs(pet)</code></td>
+<td>只遍历有效宠物槽（<code>__pairs</code>）</td>
+<td><code>for i, p in pairs(pet) do ... end</code></td>
+</tr>
+<tr>
+<td><code>skill</code></td>
+<td>table</td>
+<td>该宠技能子表，见下</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>pet[n].skill</code> 子表：</strong></p>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skill.n</code> / <code>#skill</code></td>
+<td>技能数（两者恒等）</td>
+</tr>
+<tr>
+<td><code>skill:has(skillid)</code></td>
+<td>是否有该 ID 的技能 → boolean</td>
+</tr>
+<tr>
+<td><code>skill:find(name)</code></td>
+<td>按名字模糊找 → 子表或 <code>nil</code></td>
+</tr>
+<tr>
+<td><code>skill[1..n]</code></td>
+<td>子表：<code>skillid</code>、<code>field</code>、<code>target</code>、<code>name</code>、<code>memo</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">if pet[0].valid then
+    cout(pet[0].name, 'LV' .. pet[0].level, pet[0].hp .. '/' .. pet[0].maxhp)
+    if pet[0].skill and pet[0].skill:has(17) then
+        cout('  有技能 17')
+    end
+end
+</code></pre>
+<hr>
+<h3>27.1 <code>petequip</code> 表 / <code>pequip()</code> / <code>puequip()</code></h3>
+<p>宠物装备表，双层结构 <strong><code>petequip[宠 0..4][格 0..6]</code></strong>。数据源是 46 号 S 包的 <code>B&lt;n&gt;</code> 段（段名是 <code>B</code> + 宠物序号，<strong>后面直接就是第一个字段，没有 <code>|</code> 分隔符</strong>）：登录时随全量包建表，游戏里给宠穿/脱装备时随增量包实时更新。格序固定：<strong>0 头 / 1 牙 / 2 爪 / 3 胸 / 4 背 / 5 翅 / 6 脚</strong>（7 格）。没有宠物的槽其装备子表为空（<code>#petequip[宠]</code> 为 0）。退登后表被重置为空，进图重新建表。</p>
+<p><strong>访问方式：</strong></p>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>petequip[p]</code></td>
+<td>第 p 只宠的装备子表（p = 0..4）</td>
+</tr>
+<tr>
+<td><code>petequip[p][s]</code></td>
+<td>第 s 格装备子表（s = 0..6），空格 <code>valid=false</code></td>
+</tr>
+<tr>
+<td><code>petequip[p].n</code> / <code>#petequip[p]</code></td>
+<td>该宠有效装备数（两者恒等）</td>
+</tr>
+<tr>
+<td><code>petequip[p]:find(name [, memo])</code></td>
+<td>按名字模糊找装备 → 子表或 <code>nil</code>；<code>?</code> 前缀精确匹配（同 item 表约定）</td>
+</tr>
+<tr>
+<td><code>pairs(petequip[p])</code></td>
+<td>只遍历有效装备格（<code>__pairs</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>装备子表字段：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>valid</code></td>
+<td>该格是否有装备</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>装备格号 0..6</td>
+</tr>
+<tr>
+<td><code>name</code> / <code>memo</code></td>
+<td>名称 / 说明（UTF-8）</td>
+</tr>
+<tr>
+<td><code>damage</code></td>
+<td>耐久百分比（已剥 <code>%</code>，数字）</td>
+</tr>
+<tr>
+<td><code>stack</code></td>
+<td>叠放数（装备恒为 1）</td>
+</tr>
+<tr>
+<td><code>color</code> / <code>modelid</code> / <code>level</code> / <code>type</code></td>
+<td>颜色 / 模型号 / 等级 / 物品类型</td>
+</tr>
+</tbody>
+</table>
+<p><strong>穿装 / 脱装：</strong></p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pequip(宠, 格9-23)</code></td>
+<td>按背包格号直接穿（该格必须有效，否则返回 <code>false</code>）。装备格由服务端按物品类型决定（<code>to=-1</code>）。成功返回 <code>true</code></td>
+</tr>
+<tr>
+<td><code>pequip(宠, 名字 [, memo])</code></td>
+<td>从背包（<code>item</code> 表 9..23 格）按名字<strong>模糊</strong>找装备（给了 <code>memo</code> 就再按效果串匹配），给该宠穿上。成功返回 <code>true</code>，找不到返回 <code>false</code></td>
+</tr>
+<tr>
+<td><code>puequip(宠, 格0-6)</code></td>
+<td>脱该宠指定格的装备，自动放回空背包格。<strong>成功返回装备落到的背包格号（9..23）</strong>，背包满/发包失败返回 <code>false</code></td>
+</tr>
+<tr>
+<td><code>puequip(宠, 名字 [, memo])</code></td>
+<td>按名字<strong>模糊</strong>找该宠身上的装备（给了 <code>memo</code> 就再按效果串匹配），找到就脱。返回值同上</td>
+</tr>
+</tbody>
+</table>
+<p>模糊匹配规则：先按原字节 <code>strstr</code> 子串匹配，不命中再按 GBK 版本匹配（兼容脚本 UTF-8、表内 GBK 两种情况）。</p>
+<pre><code class="language-lua">-- 打印宠 0 全部装备
+for s, e in pairs(petequip[0]) do
+    cout(s, e.name, '耐久' .. e.damage .. '%')
+end
+-- 宠 2 有没有爪类装备
+local claw = petequip[2]:find('爪')
+if claw then cout('找到了:', claw.name) end
+-- 穿装 / 脱装（格号或模糊名都行）
+if pequip(0, '不错的爪子') then cout('穿好了') end
+cout(pequip(0, 13))                -- 按背包格 13 穿
+local b = puequip(0, 2)            -- 按格号脱 -> 返回落到的背包格号
+cout('脱到背包格', b, item[b] and item[b].name)
+cout(puequip(0, '爪子'))            -- 按名字脱
+</code></pre>
+<hr>
+<h3>28. <code>magic</code> 表</h3>
+<p>已学会的魔法表，登录期由 <code>J&lt;n&gt;|</code> 段建表，最多 <strong>9 条</strong>，按 <code>magic[0]</code> 起的数字下标访问。</p>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>magic.n</code> / <code>#magic</code></td>
+<td>魔法条数（两者恒等）</td>
+</tr>
+<tr>
+<td><code>magic:has(index)</code></td>
+<td>是否有该槽魔法 → boolean（比对子表 <code>index</code>）</td>
+</tr>
+<tr>
+<td><code>magic:find(name)</code></td>
+<td>按名字模糊找 → 子表或 <code>nil</code></td>
+</tr>
+<tr>
+<td><code>magic[i]</code></td>
+<td>子表，见下</td>
+</tr>
+</tbody>
+</table>
+<p><strong>子表字段：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index</code></td>
+<td>槽号</td>
+</tr>
+<tr>
+<td><code>mp</code></td>
+<td>消耗法力</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td>施法字段</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>目标类型（原值对 100 取模）</td>
+</tr>
+<tr>
+<td><code>deadtargetflag</code></td>
+<td>能否对尸体施放（原值 ≥100 时为 1）</td>
+</tr>
+<tr>
+<td><code>name</code> / <code>memo</code></td>
+<td>名称 / 说明（UTF-8）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3>29. <code>skill</code> 表</h3>
+<p>人物技能表（登录期 <code>S</code> 段），每 9 个字段一条。</p>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skill.n</code> / <code>#skill</code></td>
+<td>技能条数（两者恒等）</td>
+</tr>
+<tr>
+<td><code>skill:has(skillid)</code></td>
+<td>是否有该技能 → boolean（比对子表 <code>skillid</code>）</td>
+</tr>
+<tr>
+<td><code>skill:find(name)</code></td>
+<td>按名字模糊找 → 子表或 <code>nil</code></td>
+</tr>
+<tr>
+<td><code>skill[i]</code></td>
+<td>子表，见下</td>
+</tr>
+</tbody>
+</table>
+<p><strong>子表字段：</strong> <code>skillid</code>、<code>target</code>、<code>kind</code>、<code>icon</code>、<code>costmp</code>、<code>level</code>、<code>name</code>、<code>memo</code></p>
+<pre><code class="language-lua">if skill:has(3) then cout('会技能 3') end
+
+local s = skill:find('连击')
+if s then cout(s.name, 'LV' .. s.level, '耗魔' .. s.costmp) end
+</code></pre>
+<hr>
+<h3>30. <code>team</code> 表</h3>
+<p>队伍表（登录期 <code>N&lt;n&gt;|</code> 段），<strong>5 槽</strong> 下标 <code>0..4</code>，没组队时 <code>team.n == 0</code>。</p>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>team.n</code> / <code>#team</code></td>
+<td>队伍人数（两者恒等）</td>
+</tr>
+<tr>
+<td><code>team:has(id)</code></td>
+<td>是否有该角色 → boolean（比对子表 <code>id</code>）</td>
+</tr>
+<tr>
+<td><code>team:find(name)</code></td>
+<td>按名字模糊找 → 子表或 <code>nil</code></td>
+</tr>
+<tr>
+<td><code>team[i]</code></td>
+<td>子表，见下</td>
+</tr>
+</tbody>
+</table>
+<p><strong>子表字段：</strong> <code>index</code>（槽号）、<code>id</code>、<code>level</code>、<code>maxhp</code>、<code>hp</code>、<code>mp</code>、<code>name</code></p>
+<pre><code class="language-lua">for i = 0, team.n - 1 do
+    local m = team[i]
+    if m then cout(m.name, m.level, m.hp .. '/' .. m.maxhp) end
+end
+</code></pre>
+<hr>
+<h3>31. <code>chat</code> 表</h3>
+<p>聊天记录表，<strong>36 号包</strong>驱动的环形缓冲，最多 <strong>50 条</strong>；<code>chat[1]</code> 永远是最新一条。<code>cls()</code> 会连带清空。</p>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chat.n</code> / <code>#chat</code></td>
+<td>当前条数（≤50），两者恒等</td>
+</tr>
+<tr>
+<td><code>chat[i]</code></td>
+<td>第 i 条文本（UTF-8），越界返回 <code>nil</code></td>
+</tr>
+<tr>
+<td><code>chat:contains(text)</code></td>
+<td>是否有任一条包含该串 → boolean</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">while true do
+    if chat:contains('邀请你加入队伍') then
+        say('好的')
+    end
+    sleep(300)
+end
+</code></pre>
+<hr>
+<h3>32. <code>game</code> 表</h3>
+<p>会话状态表，让脚本知道现在停在哪一步。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>game.state</code></td>
+<td>string</td>
+<td><code>"login"</code> = 账密界面；<code>"svr"</code> = 选线路界面；<code>"char"</code> = 选人物界面；<code>"play"</code> = 已进图（含战斗）</td>
+</tr>
+</tbody>
+</table>
+<p>状态以游戏内存（GAME/WORLD）为准，约 1 秒防抖后自动对齐，退登/换号即使收不到 37 号包也会自己恢复：</p>
+<table>
+<thead>
+<tr>
+<th><code>game.state</code></th>
+<th>界面</th>
+<th>GAME,WORLD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"login"</code></td>
+<td>账密登录界面</td>
+<td>2,1</td>
+</tr>
+<tr>
+<td><code>"svr"</code></td>
+<td>选线路界面</td>
+<td>3,2</td>
+</tr>
+<tr>
+<td><code>"char"</code></td>
+<td>选人物界面</td>
+<td>11,3</td>
+</tr>
+<tr>
+<td><code>"play"</code></td>
+<td>游戏内（地图 / 战斗）</td>
+<td>3,9 / 3,10</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">if game.state == 'play' then
+    -- 进图了才动手
+end
+</code></pre>
+<blockquote>
+<p>画面 / 战斗状态<strong>不在 <code>game</code> 表里</strong>，走 §34 的 <code>isbattle()</code> / <code>isnormal()</code>。
+<code>game</code> 表挂过 <code>status</code> 实时字段，已按要求撤掉。</p>
+</blockquote>
+<hr>
+<h3>33. <code>WORLD()</code> / <code>GAME()</code></h3>
+<p>读两个状态地址的<strong>原始值，不做任何状态解释</strong>（备用，<code>isbattle()</code> 不依赖它们）。</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>地址</th>
+<th>来源</th>
+<th>返回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WORLD()</code></td>
+<td><code>0x4630DD8</code></td>
+<td>SaSH <code>kOffsetWorldStatus 0x4230DD8</code> +0x400000</td>
+<td>number</td>
+</tr>
+<tr>
+<td><code>GAME()</code></td>
+<td><code>0x4630DF0</code></td>
+<td>SaSH <code>kOffsetGameStatus 0x4230DF0</code> +0x400000</td>
+<td>number</td>
+</tr>
+</tbody>
+</table>
+<p>每次调用现读内存 4 字节，无参数。</p>
+<p>SaSH 侧注释（仅供参考，实测本服对不上战斗，故 <code>isbattle()</code> 不用这两个）：</p>
+<ul>
+<li><code>WORLD</code>：<code>9 平時 10 戰鬥 &lt;8 非登入</code></li>
+<li><code>GAME</code>：<code>平時一般是 3 戰鬥中選擇面板 4 戰鬥動作 5 或 6</code></li>
+</ul>
+<p>本服实测取值（探针 + 跨进程复核）：镇内 <code>WORLD()=9</code>、<code>GAME()=3</code>。</p>
+<pre><code class="language-lua">cout('world=', WORLD(), ' game=', GAME())
+</code></pre>
+<blockquote>
+<p>和 SaSH 自己的 Lua 同名（<code>clua.cpp</code> 的全局 <code>WORLD()</code> / <code>GAME()</code>）。</p>
+</blockquote>
+<hr>
+<h3>34. <code>isbattle()</code> / <code>isnormal()</code></h3>
+<p>判断现在是不是战斗中。<strong>两个互为取反</strong>，恒满足 <code>isbattle() == not isnormal()</code>。</p>
+<blockquote>
+<p><strong>改名说明</strong>：本节旧名 <code>battle()</code> 已改为 <strong><code>isbattle()</code></strong>。
+<code>battle</code> 这个名字让给了<strong>战场数据表</strong>（<code>battle.me</code> / <code>battle.enemies</code> /
+<code>battle.round</code> / <code>battle[0..19]</code> …，见 <code>docs\Battle_API.md</code>）。
+约定：<strong>状态判断用 <code>isbattle()</code>，数据表用 <code>battle</code></strong>。
+旧名 <code>normal()</code> 已改为 <strong><code>isnormal()</code></strong>（统一 <code>is*</code> 判定命名，<strong>不留别名</strong>，
+模块/旧脚本里的 <code>normal()</code> 由使用者自行改）。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isbattle()</code></td>
+<td>boolean</td>
+<td><code>true</code> = 战斗中，<code>false</code> = 平时</td>
+</tr>
+<tr>
+<td><code>isnormal()</code></td>
+<td>boolean</td>
+<td><code>true</code> = 平时，<code>false</code> = 战斗中</td>
+</tr>
+</tbody>
+</table>
+<p>底层读两个战斗标志地址（<code>int</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>标志</th>
+<th>地址</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AUTO 自动战斗</td>
+<td><code>0x4582A30</code></td>
+<td><code>1</code> = 自动战斗，<code>0</code> = 平时</td>
+</tr>
+<tr>
+<td>QUICK 快速战斗</td>
+<td><code>0x45829AC</code></td>
+<td><code>1</code> = 快速战斗，<code>0</code> = 平时（SaSH <code>kOffsetBattleStatus 0x41829AC</code>）</td>
+</tr>
+</tbody>
+</table>
+<pre><code>isbattle() = AUTO ~= 0  or   QUICK ~= 0    -- 任一非 0 即战斗中
+isnormal() = AUTO == 0  and  QUICK == 0     -- 同为 0 即平时
+</code></pre>
+<p>两个地址都不落在返回值里，只用来算上面这个布尔值；<code>WORLD()</code> / <code>GAME()</code> 不参与判定。</p>
+<p><strong>实测通过</strong>：镇内 <code>AUTO=0 QUICK=0</code> → <code>isbattle()=false</code>、<code>isnormal()=true</code>；战斗中翻转正确。</p>
+<pre><code class="language-lua">if isbattle() then
+    -- 战斗中
+end
+
+utils:wait(function() return isnormal() end)
+</code></pre>
+<blockquote>
+<p>与 <code>script\mod\utils.lua</code> 里已有的 <code>iffight()</code> / <code>ifnormal()</code> 判定一致
+（那边读 <code>0x45829AC</code> + <code>0x4560258</code>，本 API 统一用 <code>0x4582A30</code> + <code>0x45829AC</code>）。</p>
+</blockquote>
+<hr>
+<h3>35. <code>TIME()</code></h3>
+<p>在线完整时长：进图上线那一刻起算，退登清 0（下线期间恒 0，再次进图重新起算）。</p>
+<p><strong>返回</strong>（string）：<code>H:时_M:分_S:秒</code>，如在线 1 小时 23 分 45 秒 → <code>H:1_M:23_S:45</code>。</p>
+<pre><code class="language-lua">cout('在线 ', TIME())    -- 在线  H:0_M:12_S:34
+</code></pre>
+<hr>
+<h3>36. <code>battle</code> 全局表（战场数据）</h3>
+<p>服务器每个回合下发 <code>BC</code> 包 → 引擎<strong>全量重建</strong>这张表：20 个位置先清空再填，死掉/离场的
+单位自动从 <code>allies</code>/<code>enemies</code> 消失。触发引擎回调（4.1）时表已是<strong>本回合最新</strong>。</p>
+<p><strong>表在 VM 启动即预建</strong>（同 <code>map</code> 表先例）—— 战斗外也随时可读顶层字段（<code>battle.round</code>/<code>battle.match</code> 正常返回，单位数组此时为 <code>nil</code>），不会 <code>attempt to index a nil value</code>。</p>
+<p><strong>顶层字段：</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>来源</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>battle[0..19]</code></td>
+<td>table/nil</td>
+<td>BC</td>
+<td>按位置直取单位，空位 = <code>nil</code>（<code>battle[10]</code> = 10 号位那家伙）</td>
+</tr>
+<tr>
+<td><code>battle.round</code></td>
+<td>int</td>
+<td>引擎</td>
+<td>回合数，<strong>1 基</strong>，与日志 <code>#局-回合</code> 第二个数字完全一致；<strong>BC 到就刷新</strong> → 回调（4.1）里读到的就是<strong>本回合</strong>，换局自动归 1</td>
+</tr>
+<tr>
+<td><code>battle.match</code></td>
+<td>int</td>
+<td>引擎</td>
+<td>局数，<strong>1 基</strong>；进战斗第一个 B 包 <code>+1</code>、EO 复位、退登清 0（服务器不给，引擎自己数）</td>
+</tr>
+<tr>
+<td><code>battle.field</code></td>
+<td>int</td>
+<td>BC</td>
+<td>战场属性：0无 1地 2水 3火 4风（属性克制用）</td>
+</tr>
+<tr>
+<td><code>battle.me</code></td>
+<td>int</td>
+<td>BP</td>
+<td>自己的位置号 0-19（组队时 = 1 那种）</td>
+</tr>
+<tr>
+<td><code>battle.mp</code></td>
+<td>int</td>
+<td>BP</td>
+<td>气力</td>
+</tr>
+<tr>
+<td><code>battle.bpflag</code></td>
+<td>int</td>
+<td>BP</td>
+<td>偷袭标志</td>
+</tr>
+<tr>
+<td><code>battle.animflag</code></td>
+<td>int</td>
+<td>BA</td>
+<td>完成位 bitmap：bit_n = pos n 本回合已出手（raw 值，一般看 <code>ready</code>）</td>
+</tr>
+<tr>
+<td><code>battle.roundtime</code></td>
+<td>int</td>
+<td>BP</td>
+<td>上回合 BP 到本回合 BP 的间隔毫秒（首个回合没有）</td>
+</tr>
+<tr>
+<td><code>battle.inbattle</code></td>
+<td>bool</td>
+<td>任一 B 包</td>
+<td>在战斗中，B 包置 1；<strong>收到 <code>EO</code>（协议8，退出战斗）后 ≤200ms 清 0</strong>（20261008 起）。引擎预建为 <code>false</code>，战斗外读到的是 <code>false</code> 不是 <code>nil</code>。判离场仍更推荐 <code>isbattle()</code>（内存真值零延迟）</td>
+</tr>
+<tr>
+<td><code>battle.alliemin/max</code> <code>enemymin/max</code></td>
+<td>int</td>
+<td>BP</td>
+<td>敌我位置范围：<code>me&lt;10</code> → 我 0-9 / 敌 10-19，否则互换</td>
+</tr>
+<tr>
+<td><code>battle.allies</code></td>
+<td>array(1基)</td>
+<td>BC</td>
+<td>我方在场单位列表</td>
+</tr>
+<tr>
+<td><code>battle.enemies</code></td>
+<td>array(1基)</td>
+<td>BC</td>
+<td>敌方在场单位列表（成员与 <code>battle[pos]</code> 是<strong>同一张表</strong>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>单位字段 <code>battle[pos]</code>：</strong></p>
+<ul>
+<li><strong>身份</strong>：<code>pos</code>位置号 · <code>name</code>名字（转义已还原） · <code>freename</code>称号 · <code>modelid</code>模型(=0 空位)
+  · <code>level</code>等级 · <code>player</code>是否玩家角色</li>
+<li><strong>血量</strong>：<code>hp</code> / <code>maxhp</code>（死亡强制 <code>hp=0</code>） · <code>hpp</code> = <code>hp*100/maxhp</code>（排序收割用）
+  · <code>valid</code> = <code>modelid&gt;0 &amp;&amp; maxhp&gt;0 &amp;&amp; level&gt;0 &amp;&amp; !hide &amp;&amp; !dead</code>（<strong>能选为目标的判据</strong>）</li>
+<li><strong>状态</strong>（<code>status</code> 位图拆出）：<code>dead</code>(bit1) · <code>hide</code>(bit9) · <code>isnew</code>(bit0) · <code>player</code>(bit2)
+  · <code>poison</code>(bit3) · <code>paralysis</code>(bit4) · <code>sleep</code>(bit5) · <code>stone</code>(bit6) · <code>drunk</code>(bit7) · <code>confuse</code>(bit8)
+  · <code>status</code> 本身保留原始位图</li>
+<li><strong>骑宠</strong>（骑宠<strong>不占位置</strong>）：<code>rideflag</code> · <code>ridename</code> · <code>ridelv</code> ·
+  <code>ridehp</code> / <code>ridemaxhp</code> / <code>ridehpp</code></li>
+<li><strong>回合</strong>：<code>ready</code> = 本回合已出手（BC 全清 0，BA 按完成位置且 hp&gt;0 置 1）</li>
+</ul>
+<pre><code class="language-lua">-- 残血收割(battle_char.lua 标准写法)
+local low
+for _, u in ipairs(battle.enemies) do
+    if u.valid and (not low or u.hpp &lt; low.hpp) then low = u end
+end
+if low then return 'H|' .. low.pos end
+return nil
+</code></pre>
+<hr>
+<h3>37. 控制台日志与开关</h3>
+<p>六个开关各管一摊，想看哪摊开哪个（<code>luna.ini</code> <code>[checkbox]</code> 段，UI 复选框同步）：</p>
+<table>
+<thead>
+<tr>
+<th>ini 键</th>
+<th>UI 名</th>
+<th>管什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recv</code></td>
+<td>（assa 原框 ID47）</td>
+<td><code>[recv_dec ...]</code> 收包解码行</td>
+</tr>
+<tr>
+<td><code>send</code></td>
+<td>（assa 原框 ID48）</td>
+<td><code>[send_dec ...]</code> 发包解码行</td>
+</tr>
+<tr>
+<td><code>console</code></td>
+<td>调试输出</td>
+<td>控制台窗口（总闸，关了什么都不显示）</td>
+</tr>
+<tr>
+<td><code>battle</code></td>
+<td>战斗托管</td>
+<td>战斗指令接管总闸（4.1 的引擎回调/redirect）</td>
+</tr>
+<tr>
+<td><code>alt</code></td>
+<td><strong>战斗调试</strong></td>
+<td><code>[B_CMD]</code> / <code>[battle]</code> 调试行</td>
+</tr>
+</tbody>
+</table>
+<p><strong>提示规则（统一）</strong>：启动时 ini 已勾 → 跟启动批次打一次 <code>ON</code>；运行中勾/去勾 → <strong>即时</strong>
+打一次（点击事件路径）；状态没变不打。启动就没勾的不打 <code>OFF</code>。</p>
+<pre><code>[Luna] recv ON: receive decode logs shown
+[B_CMD] switch ON: char.lua + pet.lua take over
+[B_CMD] debug ON: B_CMD logs shown
+</code></pre>
+<p><strong><code>[B_CMD]</code> / <code>[battle]</code> 行（受「战斗调试」控制）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>行</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[battle] BC units: 6 field: 0 pos: 0, 5</code></td>
+<td>每个 BC 一行：全场单位数 · 战场属性 · <strong>自己+自己宠的位置</strong></td>
+</tr>
+<tr>
+<td><code>[B_CMD] #1-2 Char: 'H\|11' -&gt; 'H\|10'  Pet: 'W\|0\|11' -&gt; 'W\|0\|10'</code></td>
+<td>改道配对行，<code>#局-回合</code>，原指令 -&gt; 新指令</td>
+</tr>
+<tr>
+<td><code>[B_CMD] pass '&lt;指令&gt;' (&lt;原因&gt;)</code></td>
+<td>放行原因：<code>switch off</code> 未勾托管 · <code>take=..</code> 不在白名单 · <code>human, none, no cmd</code> 槽空（<code>expired</code>=过期） · <code>same, lua</code> 槽与原包相同</td>
+</tr>
+<tr>
+<td><code>[B_CMD] build FAIL '&lt;新&gt;' pass '&lt;原&gt;'</code></td>
+<td>改道编码失败 → 退回原指令放行（不发错包）</td>
+</tr>
+<tr>
+<td><code>[B_CMD] sleep() ignored inside battle files</code></td>
+<td>战斗文件里调了 sleep（一次性提示）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>局数/回合</strong>：局数进图起计、每开打一局 +1、EO/退登清 0；回合每局从 1 起（换局归 0、
+BC 到 +1，再用 <code>BA</code> 带来的服务器 0 基值校准），日志里拼成 <code>#局-回合</code>，
+Lua 侧即 <code>battle.match</code> / <code>battle.round</code>。</p>
+<h3>38. <code>bag</code> 表（随身仓）</h3>
+<p><code>bag</code> 是随身仓的全局表，根表下只有两个子表，<strong>格数不同</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>格数</th>
+<th>数据源</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bag.item</code></td>
+<td>60（<code>0..59</code>）</td>
+<td><code>46;V</code> 整包同步 + <code>301</code> 单格</td>
+<td>仓内物品</td>
+</tr>
+<tr>
+<td><code>bag.pet</code></td>
+<td>50（<code>0..49</code>）</td>
+<td><code>46;H</code> / <code>46;L</code> 登录同步 + <code>307</code> 单格</td>
+<td>仓内宠物</td>
+</tr>
+</tbody>
+</table>
+<p>构造方式与 <code>item</code> 表<strong>完全一致</strong>：数组 + metatable（<code>find</code> / <code>n</code> / <code>__len</code> / <code>__pairs</code>）、
+每格一个子表、<strong>空格子就地重置而不是删键</strong>（脚本缓存的 <code>local b8 = bag.item[8]</code>
+不会变成空壳）。格子按需创建，空仓时 <code>bag.item[k]</code> 是 <code>nil</code>，照 <code>item</code> 的写法判空即可；
+遍历直接 <code>for i, b in pairs(bag.item) do ... end</code>，只出有效格。</p>
+<h4>38.1 字段（<code>bag.item</code> = V 记录的 9 格）</h4>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>物品名，空 = 空格</td>
+</tr>
+<tr>
+<td><code>name2</code></td>
+<td>string</td>
+<td>副名称（实测恒空）</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>number</td>
+<td>颜色（实测恒 <code>0</code>）</td>
+</tr>
+<tr>
+<td><code>memo</code></td>
+<td>string</td>
+<td>属性说明，如 <code>防+44? 敏-11?</code></td>
+</tr>
+<tr>
+<td><code>modelid</code></td>
+<td>number</td>
+<td>图形 ID（如 <code>22550</code>、<code>60574</code>）</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td>number</td>
+<td><code>0</code> / <code>2</code></td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>number</td>
+<td><code>0</code> / <code>8</code> / <code>1</code></td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>number</td>
+<td><code>0</code>、<code>65</code>、<code>80</code>、<code>100</code>、<code>120</code></td>
+</tr>
+<tr>
+<td><code>sendflag</code></td>
+<td>number</td>
+<td><code>1</code> / <code>3</code> / <code>5</code> / <code>7</code></td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>number</td>
+<td>格子号 <code>0..59</code>（结构字段，跟格子走）</td>
+</tr>
+<tr>
+<td><code>valid</code></td>
+<td>boolean</td>
+<td>该格是否有东西</td>
+</tr>
+</tbody>
+</table>
+<p>字段命名沿用 WGCODE <code>netproc.cpp case 'I'</code> 的前 9 格，依据 <code>log\parse_46VHL.md</code>
++ 本服实包。</p>
+<h4>38.2 字段（<code>bag.pet</code> = <code>H</code> 记录的 23 格）</h4>
+<p><code>H&lt;idx&gt;</code> 的 <code>idx</code> <strong>紧贴 <code>H</code></strong>（实包 <code>#46: H0|1|100296|43|...</code>），<code>pkt_handle_status</code>
+剥掉 <code>H</code> 和 <code>idx</code> 之后再 <code>split_item_fields</code>，所以 <code>pf[0]</code> 就是 <code>kubun</code>。</p>
+<table>
+<thead>
+<tr>
+<th>格</th>
+<th>字段</th>
+<th>格</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>kubun</code>（<code>1</code> 全量 / <code>0</code> 空位）</td>
+<td>12</td>
+<td><code>ai</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>grano</code></td>
+<td>13..16</td>
+<td><code>earth</code> <code>water</code> <code>fire</code> <code>wind</code></td>
+</tr>
+<tr>
+<td>2 / 3</td>
+<td><code>hp</code> / <code>maxhp</code></td>
+<td>17</td>
+<td><code>maxskill</code></td>
+</tr>
+<tr>
+<td>4 / 5</td>
+<td><code>mp</code> / <code>maxmp</code></td>
+<td>18</td>
+<td><code>changenameflag</code></td>
+</tr>
+<tr>
+<td>6 / 7</td>
+<td><code>exp</code> / <code>maxexp</code></td>
+<td>19</td>
+<td><code>trn</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>level</code></td>
+<td>20</td>
+<td><code>name</code></td>
+</tr>
+<tr>
+<td>9 / 10 / 11</td>
+<td><code>atk</code> / <code>def</code> / <code>quick</code></td>
+<td>21</td>
+<td><code>freename</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>比 <code>K</code>（宠物实时状态）少一格 <code>fusion</code></strong>：<code>K</code> 的 <code>name</code> 在第 21 格，<code>H</code> 在第 20 格。
+本服实包逐格核过 —— <code>H0</code> 的 <code>豆银银</code> 落在 20，<code>H4</code> 的 <code>玛蕾菲雅</code> 落在 20、
+<code>1397/248/249/197</code> 落在 21。</p>
+</blockquote>
+<p>各字段的类型与说明（<strong>协议格号见上表</strong>，下表是脚本侧看到的样子）：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>宠物名，如 <code>豆银银</code>、<code>玛蕾菲雅</code>；空 = 空位</td>
+</tr>
+<tr>
+<td><code>freename</code></td>
+<td>string</td>
+<td>自定义昵称（多为空；实测 <code>玛蕾菲雅</code> 是 <code>1397/248/249/197</code>）</td>
+</tr>
+<tr>
+<td><code>grano</code></td>
+<td>number</td>
+<td>图形 ID（如 <code>100296</code>、<code>100454</code>）</td>
+</tr>
+<tr>
+<td><code>kubun</code></td>
+<td>number</td>
+<td>协议 kubun：<code>1</code> = 有宠，<code>0</code> = 空位</td>
+</tr>
+<tr>
+<td><code>hp</code> / <code>maxhp</code></td>
+<td>number</td>
+<td>当前 / 上限 HP</td>
+</tr>
+<tr>
+<td><code>mp</code> / <code>maxmp</code></td>
+<td>number</td>
+<td>当前 / 上限 MP</td>
+</tr>
+<tr>
+<td><code>exp</code> / <code>maxexp</code></td>
+<td>number</td>
+<td>经验 / 升级所需</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>number</td>
+<td>等级</td>
+</tr>
+<tr>
+<td><code>atk</code> / <code>def</code> / <code>quick</code></td>
+<td>number</td>
+<td>攻击 / 防御 / 敏捷</td>
+</tr>
+<tr>
+<td><code>ai</code></td>
+<td>number</td>
+<td>AI 值</td>
+</tr>
+<tr>
+<td><code>earth</code> / <code>water</code> / <code>fire</code> / <code>wind</code></td>
+<td>number</td>
+<td>地 / 水 / 火 / 风四属性</td>
+</tr>
+<tr>
+<td><code>maxskill</code></td>
+<td>number</td>
+<td>技能格数</td>
+</tr>
+<tr>
+<td><code>changenameflag</code></td>
+<td>number</td>
+<td>是否可改名（<code>0</code> / <code>1</code>）</td>
+</tr>
+<tr>
+<td><code>trn</code></td>
+<td>number</td>
+<td>转生次数</td>
+</tr>
+<tr>
+<td><code>skills</code></td>
+<td>table</td>
+<td>技能组 <code>0..6</code>，见下表</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>number</td>
+<td>格子号 <code>0..49</code>（结构字段，跟格子走）</td>
+</tr>
+<tr>
+<td><code>valid</code></td>
+<td>boolean</td>
+<td>该位是否真有宠物</td>
+</tr>
+</tbody>
+</table>
+<p><code>skills[k]</code>（<code>k = 0..6</code>，7 组，每组 5 格，<code>L&lt;idx&gt;</code> 的 <code>idx</code> 同样紧贴 <code>L</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>格</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>g*5 + 0</code></td>
+<td><code>skillid</code>（<code>1</code> 攻击 / <code>2</code> 防御 / <code>200</code> 加工 / <code>201</code> 料理）</td>
+</tr>
+<tr>
+<td><code>g*5 + 1</code></td>
+<td><code>field</code></td>
+</tr>
+<tr>
+<td><code>g*5 + 2</code></td>
+<td><code>target</code></td>
+</tr>
+<tr>
+<td><code>g*5 + 3</code></td>
+<td><code>name</code>（空 = 这一组无效）</td>
+</tr>
+<tr>
+<td><code>g*5 + 4</code></td>
+<td><code>memo</code></td>
+</tr>
+</tbody>
+</table>
+<p>实包：<code>L0|1|1|6|攻击|通常攻击|2|1|5|防御|通常防御|200|2|0|加工|合成素材制作道具|…</code>
+（服务端同样截尾，所以要右补空）。</p>
+<h4>38.3 协议</h4>
+<ul>
+<li><strong><code>46;V</code></strong>：整包同步，只在登录 / 换图下发一次，<code>60 x 9 = 540</code> 段。
+  <strong><code>V</code> 紧贴首字段、中间没有分隔符</strong>（实包是 <code>#46: V合成背甲 1||0|...</code>），
+  解析必须先砍掉首字符再按 <code>|</code> 切，字段 0 才是 name；记录对齐 = <code>9*r</code>。
+  服务端截掉的尾部空段按空槽清掉（整包本来就是全量）。</li>
+<li><strong><code>301</code></strong>：单格增量，<code>&lt;槽位号&gt;|</code> + 9 格，与 V 记录逐格同构。
+  <code>存入</code> 填、<code>取出</code> 字段全空即清空。本服已实证：
+  <code>301;8|天空的叁连贝||0|贝壳的成分 10|24181|0|0|0|3</code> / <code>301;11|||||||||</code>。
+  （<code>log\parse_46VHL.md</code> 里"301 = V 的单格增量，<strong>推断，未证实</strong>"这条现在有实锤了。）</li>
+<li><strong><code>46;H&lt;idx&gt;</code></strong>：<code>idx 0..49</code>。登录时逐只全量下发；<strong>存入宠物时只重发被改的那一格</strong>
+  （本服实包：存入棕雷龙 → <code>#117 H2|1|100351|1380|1380|0|0|412115|1442322|101|286|305|89|</code>
+  <code>100|90|10|0|0|4|1|0|棕雷龙||</code>，紧挨着 <code>#118</code> 的 <code>L2|…</code>）。
+  <code>kubun=0</code>（实包 <code>H3|0|</code> 只有 2 段）→ 该位没宠，就地清空（含 <code>skills</code>）。
+  观察到的 kubun 只有 <code>0</code> / <code>1</code>，按 <code>!= 1</code> 就清空处理（<code>log\parse_46VHL.md</code> 标注 H 仅全量同步）。</li>
+<li><strong><code>46;L&lt;idx&gt;</code></strong>：紧跟对应 <code>H</code>，<strong>只在该位有宠时才发</strong>（空位没有 <code>L3</code>），存入时一起重发。
+  实包 <code>#118 L2|1|1|6|攻击|通常攻击|2|1|5|防御|通常防御|3|1|6|破除防御|对采取防敌人攻击可能|</code>
+  <code>51|1|6|背水之战2|防御力-15%　　攻击力+70%|…</code> = 4 组有效 + 3 组空。
+  该位的 <code>bag.pet[idx]</code> 可能还没建（L 先于 H 的情况），所以 <code>L</code> 走
+  <code>bagpet_ensure()</code> get-or-create。</li>
+<li><strong><code>307</code></strong>：宠物<strong>取出</strong>单格。实包
+  <code>[recv_dec funcID #117] #307: 2;||||||||;10</code>
+  —— <code>decoded = "307;2;||||||||;10"</code>，<strong>payload 自带 <code>;</code></strong>，
+  <code>pkt_payload()</code> 会腰斩成 <code>"2"</code>，所以按 <code>item_update_from_22</code> 的做法取
+  <strong>首尾 <code>;</code> 之间的整段</strong>（<code>strchr</code> + <code>strrchr</code>），再拆 <code>&lt;idx&gt;;&lt;字段串&gt;</code>。
+  <code>||||||||</code> = 8 根竖线 = 9 个空字段，全空 → 清空该位。
+  <strong>存入不走 <code>307</code></strong>（存入的权威数据就是上面那对 <code>46;H</code> / <code>46;L</code>），
+  非空的 <code>307</code> 属于没预料到的形态，只打
+  <code>[bag] 307 non-empty slot=N nf=M</code> 哨兵日志、<strong>不写表</strong>。</li>
+<li><strong><code>300</code> 不进 bag</strong>：那是背包的 U 视图（<code>name | name2 | 16 个 0</code>），与 <code>22</code> 同 idx
+  成对下发（实测 654/654），背包侧由 <code>item</code> 负责（<code>22</code> / <code>24</code>）。
+  实包：<code>22;15|合成背甲 1|...;72</code> 紧跟 <code>300;15|合成背甲 1|DEF+2 QUICK+1 HP+1|0|...;64</code>
+  —— 同 idx 同物，写进 bag 会把背包物品复制进 0..23 格。</li>
+<li><strong>退登</strong>：<code>luna_tables_reset()</code> 把 <code>item</code> 60 格 / <code>pet</code> 50 格就地清成默认值，不删键。</li>
+</ul>
+<h4>38.4 示例</h4>
+<pre><code class="language-lua">cout('仓内物品:', bag.item.n, ' / ', #bag.item)
+cout('仓内宠物:', bag.pet.n, ' / ', #bag.pet)
+
+local it = bag.item:find('合成铠')
+if it then cout(it.index, it.name, it.memo, it.modelid) end
+
+for k = 0, 59 do
+    local b = bag.item[k]
+    if b and b.valid then cout(k, b.name, b.memo) end
+end
+
+local p = bag.pet[0]
+if p and p.valid then
+    cout(p.name, 'Lv', p.level, 'HP', p.hp .. '/' .. p.maxhp)
+    for s = 0, 6 do
+        local sk = p.skills and p.skills[s]
+        if sk and sk.valid then cout('  ', s, sk.name, sk.memo) end
+    end
+end
+
+local pet = bag.pet:find('玛蕾菲雅')
+if pet then cout(pet.index, pet.name, pet.freename) end
+</code></pre>
+<blockquote>
+<p><code>bag</code> 与 <code>item</code> 是<strong>两个互不重叠的容器</strong>：<code>item[0..23]</code> = 装备（0-8）+ 背包（9-23），
+<code>bag.item[0..59]</code> = 随身仓物品、<code>bag.pet[0..49]</code> = 随身仓宠物。
+实现：<code>packet_hook.c</code> <code>MAX_BAG</code> = 60 / <code>MAX_BAGPET</code> = 50；
+item 侧 <code>bag_slot_defaults</code> / <code>bag_fill_from_rec</code> / <code>bag_set_slot</code> /
+<code>bag_update_from_vseg</code> / <code>bag_update_from_301</code>；
+pet 侧 <code>bagpet_slot_defaults</code> / <code>bagpet_skill_fill</code> / <code>bagpet_fill_from_h</code> /
+<code>bagpet_ensure</code> / <code>bagpet_update_from_hseg</code> / <code>bagpet_update_from_lseg</code> /
+<code>bagpet_update_from_307</code>；
+<code>find</code>/<code>n</code> 各挂一套（<code>l_bag_find</code>/<code>l_bag_count</code>、<code>l_bagpet_find</code>/<code>l_bagpet_count</code>，
+底层共用 <code>tbl_find_impl</code> / <code>tbl_count_impl</code>），注册于 <code>npc_unit_init()</code>。</p>
+</blockquote>
+<h3>39. 收包协议速查（<code>recv_dec</code> 包对照）</h3>
+<p>控制台 <code>recv</code> 框里 <code>[recv_dec 协议名 #序号] #协议号: 内容</code>，是服务端发来、引擎解码后的封包原文。
+本节只列<strong>对我们有用</strong>的收包。协议名对照表 <code>packet_hook.c</code> <code>proto_name_lookup()</code>；
+分发入口 <code>dispatch_recv()</code>（按协议号走 case），另有 <code>scan_tables_from_packet()</code> 对<strong>每一条</strong>收包的
+payload 扫段（<code>K0..K4</code>/<code>W0..W4</code>/<code>N0..N4</code>/<code>J&lt;n&gt;</code>/<code>S|</code>/<code>I</code>），命中即更新 <code>pet</code>/<code>team</code>/<code>magic</code>/<code>skill</code>/<code>item</code> 表。</p>
+<h4>39.1 协议总表</h4>
+<table>
+<thead>
+<tr>
+<th>协议号</th>
+<th>名字</th>
+<th>含义</th>
+<th>引擎处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>XYD</td>
+<td>自己的落位/朝向校正</td>
+<td>仅打日志（39.2）</td>
+</tr>
+<tr>
+<td>15</td>
+<td>B</td>
+<td>战斗 BP/BC/BA</td>
+<td><code>battle</code> 表（§36）</td>
+</tr>
+<tr>
+<td>22</td>
+<td>I</td>
+<td>道具栏变化（拾取/丢弃/买卖/装备）</td>
+<td><code>item</code> 表</td>
+</tr>
+<tr>
+<td>24</td>
+<td>SI</td>
+<td>背包内交换/移动两格</td>
+<td><code>item</code> 表</td>
+</tr>
+<tr>
+<td>36</td>
+<td>TK</td>
+<td>聊天/台词</td>
+<td><code>chat</code> 表（§31）</td>
+</tr>
+<tr>
+<td>37</td>
+<td>MC</td>
+<td>地图数据/换图</td>
+<td><code>map</code> 表 + 上线判定（39.5）</td>
+</tr>
+<tr>
+<td>41</td>
+<td>C</td>
+<td>视野内角色介绍（名片）</td>
+<td><code>unit</code>/<code>npc</code> 表 + 回写 <code>char</code>（39.3）</td>
+</tr>
+<tr>
+<td>42</td>
+<td>CA</td>
+<td>视野内角色动作/移动增量</td>
+<td>刷新 <code>unit</code> 的 x/y/dir/act（39.4）</td>
+</tr>
+<tr>
+<td>43</td>
+<td>CD</td>
+<td>角色离开视野</td>
+<td>从 <code>unit</code> 删除（39.4）</td>
+</tr>
+<tr>
+<td>46</td>
+<td>S</td>
+<td>状态总包（P/C/X/F/V/H/L 段）</td>
+<td><code>char</code>/<code>map</code>/<code>bag</code> 等（§38.3、39.6）</td>
+</tr>
+<tr>
+<td>49</td>
+<td>FS</td>
+<td>开关标志</td>
+<td><code>char.etc</code></td>
+</tr>
+<tr>
+<td>63</td>
+<td>SKUP</td>
+<td>加技能点</td>
+<td><code>char.point</code></td>
+</tr>
+<tr>
+<td>66</td>
+<td>WN</td>
+<td>对话框</td>
+<td><code>dialog</code> 表（§20）</td>
+</tr>
+<tr>
+<td>88</td>
+<td>ECHO</td>
+<td>心跳回显</td>
+<td>仅打日志（39.7）</td>
+</tr>
+<tr>
+<td>92</td>
+<td>TD</td>
+<td>交易状态</td>
+<td><code>char.tradestate</code></td>
+</tr>
+<tr>
+<td>93</td>
+<td>FM</td>
+<td>加入频道</td>
+<td><code>char.channel</code> / <code>quickchannel</code></td>
+</tr>
+<tr>
+<td>125</td>
+<td>S2</td>
+<td>新名声</td>
+<td><code>char.ftype</code> / <code>newfame</code></td>
+</tr>
+<tr>
+<td>301</td>
+<td>—</td>
+<td>随身仓单格物品增量</td>
+<td><code>bag.item</code>（§38.3）</td>
+</tr>
+<tr>
+<td>307</td>
+<td>—</td>
+<td>随身仓宠物取出</td>
+<td><code>bag.pet</code>（§38.3）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>分隔与校验规则：字段用 <code>;</code> 分隔，<strong>末段是校验和</strong>（各整数字段之和 + 末尾字符串的字节长度，
+字符串按 GBK 字节算）。例 <code>XYD #2: 12;6;0;18</code> 里 <code>18 = 12+6+0</code>；
+<code>MC #37</code> 里 <code>73149 = 30301+0+18+24+19+10440+32337+0 + strlen("地下1楼\z0" 的 GBK 10 字节)</code>。</p>
+</blockquote>
+<h4>39.2 XYD #2：落位校正</h4>
+<pre><code>XYD #2: 12;6;0;18
+        x  y  dir 校验
+</code></pre>
+<p><code>lssproto_XYD_send(fd,x,y,dir)</code>（服务端 <code>lssproto_serv.c:2398</code>）。什么时候来：战斗结束
+（<code>battle.c:1492</code>）、走路坐标被服务器纠正时（<code>char_walk.c:588/1923</code>），内容就是"你实际站到 (x,y)、
+朝向 dir"。引擎目前<strong>只打日志不落表</strong>——需要战后落点时直接读这条即可。</p>
+<h4>39.3 C #41：视野内角色介绍</h4>
+<p>视野里出现一个角色就发一条（服务端 <code>char_walk.c:1161</code> <code>lssproto_C_send</code>，内容由
+<code>CHAR_makeObjectCStringNew</code> 拼出，<code>char.c:4778</code>，<code>|</code> 分隔 21 段）：</p>
+<pre><code>C #41: 1|1|54x|12|6|0|101021|160|8|zxc05|队长|1|1|0|族名|宠名|宠级|...
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>段</th>
+<th>字段</th>
+<th>段</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>type（1=角色）</td>
+<td>10</td>
+<td>称号 fname</td>
+</tr>
+<tr>
+<td>1</td>
+<td>subtype（1=玩家，其它=NPC）</td>
+<td>11</td>
+<td>walkable</td>
+</tr>
+<tr>
+<td>2</td>
+<td>id（62 进制 objindex）</td>
+<td>12</td>
+<td>height</td>
+</tr>
+<tr>
+<td>3</td>
+<td>x</td>
+<td>13</td>
+<td>charnamecolor</td>
+</tr>
+<tr>
+<td>4</td>
+<td>y</td>
+<td>14</td>
+<td>族名 fmname</td>
+</tr>
+<tr>
+<td>5</td>
+<td>dir</td>
+<td>15</td>
+<td>骑宠名 petname</td>
+</tr>
+<tr>
+<td>6</td>
+<td>modelid</td>
+<td>16</td>
+<td>骑宠等级 petlevel</td>
+</tr>
+<tr>
+<td>7</td>
+<td>lv</td>
+<td>17-20</td>
+<td>职业 class/level/exp、herofloor</td>
+</tr>
+<tr>
+<td>8</td>
+<td>namecolor</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>名字 name</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>引擎动作：</p>
+<ul>
+<li>新建/刷新 <code>unit[id]</code>（§9 的字段就是从这条来的）；</li>
+<li><code>id == 自己</code> 时回写 <code>char</code>：<code>modelid</code>/<code>namecolor</code>/<code>ridename</code>/<code>ridelv</code>/<code>skillclass</code>/<code>skilllv</code>/<code>skillexp</code>/<code>herofloor</code>；</li>
+<li><code>type=1 且 subtype≠1</code>（NPC）记入 <code>npc</code> 表并持久化（§10）。</li>
+</ul>
+<h4>39.4 CA #42 / CD #43：视野内动作与离开</h4>
+<p><strong>CA</strong> = 角色动作/移动增量，多条<strong>逗号分隔</strong>，每条：</p>
+<pre><code>CA #42: 54x|12|6|20|0|-1|-1|0
+        id  x  y act dir opt1 opt2 opt3
+</code></pre>
+<p>前 5 段固定（服务端 <code>CHAR_makeCADefaultString</code>，<code>char_event.c:60</code>），后 1~3 段 opt 可选
+（<code>CAOPT1</code>/<code>CAOPT3</code> 变体）。<code>act</code> 是动作枚举（服务端 <code>char_base.h</code> <code>CHAR_ACTION</code>：
+0=站 1=走 2=攻击 … 20=战斗 31=传送），<code>dir</code> 才是朝向 0..7。</p>
+<p><strong>CD</strong> = 离开视野的角色 id 列表（62 进制、逗号分隔），引擎逐个 <code>unit[id] = nil</code> 删除。</p>
+<p>引擎（CA 分支 <code>npc_unit_process</code> funcid==42，<code>packet_hook.c</code>）<strong>逐条</strong>处理逗号分隔的记录，
+写 <code>unit</code> 的 <code>x</code>/<code>y</code>/<code>dir</code>/<code>act</code>：<code>dir</code> 取第 5 段（0..7），<code>act</code> 取第 4 段（动作枚举）。
+后 3 段 opt 也一并存进 <code>unit[id].opt1/opt2/opt3</code>（缺段记 <code>-1</code>），语义随 <code>act</code> 而变。</p>
+<blockquote>
+<p>20261008 修过两处旧毛病：① 把第 4 段 <code>act</code> 当成了 <code>dir</code>（实测写进去 20）；
+② 多条逗号分隔只解析首条（C/CD 都是循环，只有 CA 不是）。回滚件 <code>backup\20261008_082935_ca_pre\</code>。</p>
+</blockquote>
+<h4>39.5 MC #37：地图数据</h4>
+<pre><code>MC #37: 30301;0;18;24;19;10440;32337;0;地下1楼\z0;73149
+        fl  x1 y1 x2 y2 tile objsum eventsum 地图名 校验
+</code></pre>
+<p><code>lssproto_MC_send</code>（<code>lssproto_serv.c:2671</code>）。<code>fl</code> = 地图编号（→ <code>map.id</code>），中间几段是坐标范围与
+三组校验和，最后的字符串是地图名（带 <code>\z0</code> 转义尾巴，→ <code>map.name</code>，§24）。引擎 <code>pkt_handle_login()</code>
+用它解析 <code>g_map_id</code>/<code>g_map_name</code>；登录时收到 37 还会置上线标志并触发 <code>char</code>/<code>pet</code> 初始化。
+46 的 <code>C</code> 段同样更新 <code>map</code>（<code>map_id|宽|高|x|y</code>）。</p>
+<h4>39.6 46 状态包与 62 进制位图（P/K 段）</h4>
+<p>46 是状态总包，payload 由「段字母 + 段体」拼成，引擎按首字母分流（§38.3 讲了 V/H/L + 301/307）：</p>
+<ul>
+<li><code>P</code> = 自己的状态整包 → <code>char</code> 表；<code>C</code> = 地图；<code>X</code> = 骑乘（lowsride）；<code>F</code> = 家族；</li>
+<li>另一批段不是由 46 case 处理，而是 <code>scan_tables_from_packet()</code> 在<strong>任意包</strong>里扫：
+  <code>K0..K4</code> 宠物、<code>W0..W4</code> 宠物技能、<code>N0..N4</code> 队伍、<code>J&lt;n&gt;</code> 装备位精灵、<code>S|</code> 技能、<code>I</code> 道具。</li>
+</ul>
+<p><strong>位图</strong>：登录时 P/K 段发全量（首段 = 1 / kubun），战斗后只发<strong>变化字段</strong>，首段换成
+"本包带了哪些字段"的位图，按 <strong>62 进制</strong>编码（服务端 <code>cnv10to62</code>，字符集 <code>0-9a-zA-Z</code>，<code>util.c:1514</code>）：</p>
+<ul>
+<li><strong>P 段</strong>：位定义 <code>char_base.h:1703</code>（bit1=HP、bit3=MP、bit9=EXP、bit15=魅力、bit23=决斗点、bit27=骑宠…）；
+  解码 <code>char_write_pfields()</code>：首段=1 → 33 段全量，否则按 <code>g_pf_pmask[bit]</code> 的字段序挨个取值。</li>
+<li><strong>K 段</strong>：位定义 <code>char_base.h:1749</code>，解码 <code>pet_k_bitmap()</code> / <code>pet_k_field()</code>（<code>packet_hook.c:2761/2778</code>）：
+  bit1=grano(图形) 2=hp 3=maxhp 4=mp 5=maxmp 6=exp 7=maxexp 8=level 9=atk 10=def 11=agi 12=ai
+  13..16=地水火风 18=chnameflag；bit17/19/20（slot/name/userpetname）不在数值表里，跳过但<strong>占位保对齐</strong>。</li>
+<li><strong>空槽只认明文 <code>0</code></strong>（服务端 <code>K%d|0|</code>，<code>char.c:7779</code>）。<code>atoi()</code> 会把 <code>xZa</code> 这类位图算成 0，
+  曾被当成空槽、战后把宠物数据整段清掉 —— 已修（20261008，<code>pet_update_from_kseg</code>，回滚件 <code>backup\20261008_065942\</code>）。</li>
+</ul>
+<p>实测两例（62 进制 → 位 → 字段）：<code>xZa</code> → HP/MP/EXP/ATK/DEF/速度/AI/地水火风；
+<code>P9MKy6</code> → HP/MP/EXP/魅力/地水火风/决斗点/骑宠。</p>
+<h4>39.7 ECHO #88：心跳回显</h4>
+<p>客户端空闲 30 秒发 <code>"hoge"</code>（<code>netmain.cpp:367</code>），服务端原样回显（<code>callfromcli.c:613</code>）：</p>
+<pre><code>ECHO #88: hoge;4      -- 正常
+ECHO #88: ????;4      -- 只是显示问题
+</code></pre>
+<p><code>;4</code> 是校验和 = <code>strlen("hoge")</code> = 4，说明包本身没坏。<code>????</code> 是 <code>decode_field_best()</code>
+对这条 4 字节短字段偶发选错 swap 规则、解出非 GBK 字节，控制台 GBK→UTF-8 转码时把无效字节替成 <code>?</code>。
+<strong>纯显示问题，不影响任何功能</strong>；要坐实可以开 recv 原始 hex 抓一条 <code>????</code> 对照。</p>
+<hr>
+<h3>40. <code>path</code> 表（寻路）</h3>
+<blockquote>
+<p><strong>详细版</strong>（每个 API 的参数/返回值/示例/报错全展开）：<code>docs\Path_API.md</code>。
+本节是速查版。</p>
+</blockquote>
+<p>A<em> 寻路（<code>luna_path.c</code>）。地图源 = 游戏目录 <code>map\&lt;图id&gt;.dat</code>（只读），按 SaSH
+分类规则转成可走网格，缓存为 <code>&lt;工具根&gt;\map\&lt;服名&gt;\&lt;图id&gt;.luna</code>。</em><em>服名 =
+客户端目录名</em><em>（saso / sagy…，不同服自动隔离互不覆盖）。分类规则配置在
+<code>lib\mapdata.lua</code>（手工维护，含地形 ID 表 + ROCKEX 大障碍组 + </em><em>BRIDGE
+桥表</em>*：水地表上只有桥物件可走，草/音乐等其余水上物件一律判障碍——平地
+物件行为不变）。改 <code>mapdata.lua</code> 后配置 crc 变化，所有 <code>.luna</code> 自动失效
+重新生成，无需手动清缓存。挡路 NPC 另记 <code>lib\npc_block.txt</code>（每行
+<code>图号,x,y,model</code>，游戏里用 unit 表查 <code>u.x/u.y/u.model</code> 照填；寻路当
+障碍绕开、ispass 同步判 fail，保存后下次寻路自动生效，NPC 走了删行即可）。</p>
+<h4>40.1 <code>path.find(tx, ty)</code></h4>
+<p>从<strong>当前角色坐标</strong>寻路到 <code>(tx, ty)</code>，同步返回路点表（首点 = 当前位置，
+逐点相邻、斜走不切角、纯道路通行）。单次耗时通常 &lt;1ms，上限 200ms。</p>
+<ul>
+<li><strong>目标是传点/楼梯格</strong>：以该格为终点（不会中途踩传点换图；换图是第二期
+  <code>path.walk</code> 的事，客户端走 EV 流程全自动，脚本只等 <code>floor</code> 变化）</li>
+<li><strong>目标是障碍</strong>：自动就近落点（半径 ≤10 格，返回的末点即实际落点）</li>
+<li><strong>目标在异岛 / 传点进不去</strong>：连通分量预检，秒回失败不空转</li>
+</ul>
+<pre><code class="language-lua">local p, err = path.find(80, 80)
+if p then
+    cout('点数:', #p, '终点:', p[#p].x, p[#p].y)
+else
+    cout('寻路失败:', err)
+end
+</code></pre>
+<p>失败返回 <code>nil, err</code>（err 为中文说明）：</p>
+<table>
+<thead>
+<tr>
+<th>err</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>坐标不在地图范围内</code></td>
+<td>tx/ty 超出图边界</td>
+</tr>
+<tr>
+<td><code>角色坐标不在地图范围内(还没进图?)</code></td>
+<td>没进图 / 坐标异常</td>
+</tr>
+<tr>
+<td><code>当前位置与目标不连通</code></td>
+<td>异岛，或传点没有可达的道路邻格</td>
+</tr>
+<tr>
+<td><code>目标附近没有可达落点</code></td>
+<td>障碍目标 10 格内没有任何路</td>
+</tr>
+<tr>
+<td><code>地图数据源缺失: ...</code></td>
+<td>该图 .dat 和 .luna 缓存都没有</td>
+</tr>
+<tr>
+<td><code>地图配置加载失败: ...</code></td>
+<td>mapdata.lua 语法错 / 缺 ROAD 表</td>
+</tr>
+<tr>
+<td><code>寻路超时(200ms上限)</code></td>
+<td>极端大图，正常遇不到</td>
+</tr>
+</tbody>
+</table>
+<h4>40.2 <code>path.info()</code></h4>
+<p>当前图的寻路缓存信息（未加载则现算），失败 <code>nil, err</code>。</p>
+<pre><code class="language-lua">local i = path.info()
+cout(i.floor, i.w .. 'x' .. i.h, 'road=' .. i.road, 'from=' .. i.from)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>floor</code></td>
+<td>图 id</td>
+</tr>
+<tr>
+<td><code>w</code> / <code>h</code></td>
+<td>图宽高</td>
+</tr>
+<tr>
+<td><code>road</code></td>
+<td>可走格数</td>
+</tr>
+<tr>
+<td><code>warp</code></td>
+<td>传点/楼梯格数（只作终点）</td>
+</tr>
+<tr>
+<td><code>comps</code></td>
+<td>连通分量是否有效（false = 图过大降级，异岛预检失效但寻路照常）</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td><code>'luna'</code> = 读缓存 / <code>'dat'</code> = 刚现算</td>
+</tr>
+<tr>
+<td><code>cfgcrc</code></td>
+<td>mapdata.lua 内容 crc32（与缓存头一致 = 配置没变）</td>
+</tr>
+<tr>
+<td><code>rockex</code></td>
+<td>ROCKEX 大障碍组数（当前 79）</td>
+</tr>
+</tbody>
+</table>
+<h4>40.3 <code>path.gen([floor])</code></h4>
+<p>强制从 <code>.dat</code> 重新分类并重写 <code>.luna</code>（缺省当前图），成功 <code>true</code>，失败
+<code>nil, err</code>。改完 <code>mapdata.lua</code> 想<strong>不重启</strong>对当前图生效就调它；其余图
+不用管 —— 缓存头带配置 crc 和源 <code>.dat</code> 的大小/时间戳，任一变化进图时
+自动重算（源或配置坏了会兜底用旧缓存，不致断路）。</p>
+<pre><code class="language-lua">if path.gen() then cout('已重生成') end
+</code></pre>
+<h4>40.4 <code>path.walk(tx, ty [, steplen [, step_delay [, timeout [, cb]]]])</code></h4>
+<p>事件驱动的走路执行器：自动控制节奏、自动等战斗结束、自动过传点跨图，
+跑完走 <code>cb</code>。返回 <code>true</code> 立即返回（走路在后台推进）；参数/起点问题同步
+返回 <code>nil, err</code>（<strong>不会触发 cb</strong>）。<strong>后三参无参就用默认、有参就按传入</strong>；
+跳过中间某个参数传 <code>nil</code> 即可。<code>cb</code> 放末位——<strong>第 5 位直接传函数也认</strong>
+（此时 timeout 取默认）。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tx, ty</code></td>
+<td>终点坐标（跨图时 = 最终目标，过图后重新规划）</td>
+</tr>
+<tr>
+<td><code>steplen</code></td>
+<td>步长 1-16，<strong>默认 5</strong>：单次 move 沿直线段最多走几格（撞障自动缩小重规划）</td>
+</tr>
+<tr>
+<td><code>step_delay</code></td>
+<td>步延迟 0-60000 ms，<strong>默认 30</strong>：推进节奏（实际下限 10ms）</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>总超时毫秒，<strong>默认 60000</strong>，0=不限。<strong>战斗挂起时冻结计时</strong>，换图等待计入</td>
+</tr>
+<tr>
+<td><code>cb</code></td>
+<td>完成回调 <code>cb(ok, why)</code>，可省略</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">path.walk(80, 80)                            -- 全默认: 步长5 / 步延30ms / 超时60s
+path.walk(80, 80, 3, 60)                     -- 有参按传入, timeout 仍默认 60s
+path.walk(80, 80, 3, 60, function(ok, why)   -- 末位函数=cb, timeout 默认
+    cout('walk 结束:', ok, why)
+end)
+</code></pre>
+<p><code>cb</code> 的 <code>why</code>（<code>ok=true</code> 时到达 / <code>ok=false</code> 时失败）：</p>
+<table>
+<thead>
+<tr>
+<th>why</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>到达</code></td>
+<td>站上目标格</td>
+</tr>
+<tr>
+<td><code>换图到达</code></td>
+<td>终点是传点：走到后成功换图，<strong>换图即完成</strong></td>
+</tr>
+<tr>
+<td><code>超时</code></td>
+<td>活跃时间超过 timeout（战斗挂起期不计）</td>
+</tr>
+<tr>
+<td><code>卡住不动</code></td>
+<td>1.5 秒不动连续 8 次（被永久挡住）</td>
+</tr>
+<tr>
+<td><code>当前位置与目标不连通</code></td>
+<td>起点连通分量到不了目标，且无传点可中转（或已达 8 图换图上限）</td>
+</tr>
+<tr>
+<td><code>换图失败</code></td>
+<td>踩上传点 5 秒内没传送成功（终点传点没传成 / 中转该换没换成，均失败）</td>
+</tr>
+<tr>
+<td><code>下线中断</code></td>
+<td>走路中退登 / 回到登录界面</td>
+</tr>
+<tr>
+<td><code>手动停止</code></td>
+<td>调了 <code>path.stop()</code> 主动停止</td>
+</tr>
+</tbody>
+</table>
+<p>同步失败 err：</p>
+<table>
+<thead>
+<tr>
+<th>err</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>步长须1-16</code></td>
+<td>steplen 越界</td>
+</tr>
+<tr>
+<td><code>步延迟须0-60000毫秒</code></td>
+<td>step_delay 越界</td>
+</tr>
+<tr>
+<td><code>已有寻路在进行</code></td>
+<td>上一次 walk 没结束（用 <code>path.state()</code> 查）</td>
+</tr>
+<tr>
+<td>其余</td>
+<td>同 40.1 起点规划失败表</td>
+</tr>
+</tbody>
+</table>
+<p>内部机制（全自动，脚本不用管）：</p>
+<ul>
+<li><strong>无轮询</strong>：单拍定时器链推进，每拍持锁重读坐标、重新 A*、走一步；
+  与脚本共用 Lua 锁，绝不和脚本互相卡</li>
+<li><strong>自动等战斗</strong>：战斗开始自动挂起（<code>paused</code>），结束（EO 事件）快速恢复</li>
+<li><strong>自动避障</strong>：每轮重规划，卡死 1.5s×8 次判定；步进沿路径直线段延伸
+  拐弯即止，永不切角</li>
+<li><strong>自动过传点</strong>：踩上传点等客户端换图，1s 没动静补发 EV 包（客户端没触发时兜底 event=3），最多 4 次；
+  换图后同坐标续找目标，目标不通则 4 连通 BFS 找最近可达传点中转
+  （最多 8 图，visited 防绕环；<strong>横跨多图的长途跑图请用 <code>path.map</code>，全局规划不迷路</strong>）。
+  <strong>终点本身是传点：换图成功即到达
+  （<code>换图到达</code>），踩上 5 秒没传成 = <code>换图失败</code></strong></li>
+</ul>
+<h4>40.4b <code>path.map(mapid [, x, y] [, steplen [, step_delay]] [, cb])</code> —— 跨图长途</h4>
+<p><code>walk</code> 的主职是同图寻路（跨图只是附带）；要<strong>横跨多张图</strong>跑去目标图，用 <code>path.map</code>。
+按<strong>传送边表</strong>做<strong>最少过图规划</strong>（BFS，先走验证边；网络版优先服务器下发的内存边表，
+兜底磁盘 <code>cross_warp.lua</code>，本机 <code>warp_learn.txt</code> 实测边覆盖，详见 §0 前置概念），
+然后逐段自动执行：走到本图传点格 → 等换图 → 核对落图 → 下一段。战斗挂起、卡死重试、
+EV 补发等 walk 的自动行为全部继承。详细版见 <code>Path_API.md</code> §2b。</p>
+<pre><code class="language-lua">path.map(1013,14,18,3)                 -- 步长 3，延迟取默认
+path.map(1013,14,18,3,60)              -- 步长 3，延迟 60ms
+path.map(1013,14,18,3,60,cb)           -- 同上，加回调
+path.map(1013,14,18,cb)                -- 旧回调写法
+path.map(1013,nil,nil,3,60,cb)         -- 只到图，也指定步长/步延迟
+path.map(1013,nil,nil,nil,60,cb)       -- 只到图，步长取默认，指定步延迟和回调
+path.map(1013,cb)                      -- 只到图，回调，步长/步延迟取默认
+</code></pre>
+<p>第 4 位数字 = 步长（1-16），第 5 位数字 = 步延迟（0-60000ms），函数 = 回调。
+旧的 <code>path.map(mapid,cb)</code>、<code>path.map(mapid,x,y,cb)</code> 不变；新回调也可在第 5/6 位。
+省略数字或传 <code>nil</code> / <code>0</code> 时取 <code>path.opt</code>，显式参数只影响本次。</p>
+<p><strong>只有坐标 <code>(0,0)</code> 整体表示不指定坐标</strong>；<code>(0,18)</code>、<code>(14,0)</code> 都是真实有效坐标。步长 <code>0</code>、步延迟 <code>0</code> 才表示该项取默认。</p>
+<pre><code class="language-lua">path.map(1013,0,0,3)           -- 只到图，步长 3
+path.map(1013,0,0,0,60)        -- 只到图，步长取默认，延迟 60ms
+path.map(1013,0,18,3)          -- 到真实坐标 (0,18)，步长 3
+path.map(1013,14,0,3)          -- 到真实坐标 (14,0)，步长 3
+path.map(1013,14,18,0,0)       -- 到 (14,18)，步长/延迟取默认
+</code></pre>
+<p><strong>坐标只给一个会报错</strong>：<code>path.map(1013,14)</code> 返回 <code>nil,"x,y 要么都给要么都不给"</code>，不启动。</p>
+<pre><code class="language-lua">path.map(1013,nil,nil,3)         -- 只到图，步长 3
+path.map(1013,nil,nil,nil,60)    -- 只到图，步长取默认，延迟 60ms
+</code></pre>
+<p><strong>屏上输出</strong>（游戏画面 + 控制台日志双路，仅 path.map 有）：</p>
+<ul>
+<li>规划成功：<code>跨图寻路,路线规划完成</code> + 图链，如 <code>2002 -&gt; 2000 -&gt; 100 -&gt; 1000 -&gt; 1013</code></li>
+<li>落到计划外的图就地重算：<code>跨图路线重算</code> + 新图链</li>
+<li>失败：红色一行 <code>[path.map] 原因 | 提示: ...</code>（如 <code>跨图不通: 图A 无传送链路到 图B</code>
+  → 提示"可能需过NPC/任务门, 或 cross_warp 缺边"）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>已启动，后台推进（<code>path.state()</code> 期间返回 <code>'route'</code>）</td>
+</tr>
+<tr>
+<td><code>nil, err</code></td>
+<td>同步失败：<code>图号非法</code> / <code>缺 x,y 或 y 非法</code> / <code>已有寻路在进行</code> / <code>跨图不通: 图A 无传送链路到 图B</code> / <code>跨图边表未加载</code> 等</td>
+</tr>
+</tbody>
+</table>
+<p>运行期失败走 <code>cb(false, why)</code>，<code>why</code> = <code>跨图不通:...</code> / <code>跨图段不可达:...</code> /
+<code>跨图路线超过 N 段</code> / <code>换图失败</code> / <code>超时</code>（默认 5 分钟）/ <code>卡住不动</code> / <code>下线中断</code>。</p>
+<h4>40.4c <code>path.opt([step [, delay]])</code> —— 全局默认步长/步延迟</h4>
+<p><code>path.map</code> 省略第 4/5 位数字、<code>path.walk</code> 省略第 3/4 位数字时，都取这里的<strong>全局默认值</strong>；
+显式参数永远优先且只影响当次。<code>walkpos</code> 面板发起的跨图寻路未逐项指定时也同样使用此默认值。</p>
+<pre><code class="language-lua">path.opt(8, 50)                 -- 步长8格 / 步延迟50ms
+path.opt(8)                     -- 只改步长, 延迟保持原值
+path.opt({step=8, delay=50})    -- 表形式, 等价
+path.opt()                      -- 恢复内置默认 5 / 30
+local ok, st, dl = path.opt(3, 60)   -- 成功返回 true, 当前步长, 当前延迟
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true, step, delay</code></td>
+<td>设置成功，回读当前值</td>
+</tr>
+<tr>
+<td><code>nil, err</code></td>
+<td><code>步长须1-16</code> / <code>步延迟须0-60000毫秒</code></td>
+</tr>
+</tbody>
+</table>
+<p>不入 ini、不落盘，进程内有效；<code>luna.exe</code> 重启后回到默认。延迟实际下限由走路拍距 <code>LW_TICK_MIN</code>(10ms) 兜住。</p>
+<h4>40.5 <code>path.state()</code></h4>
+<p>走路状态查询：<code>'idle'</code>（空闲）/ <code>'walk'</code>（走着）/ <code>'route'</code>（<code>path.map</code> 跨图推进中）/
+<code>'paused'</code>（战斗挂起）。与 <code>path.down</code> 的生成任务无关（生成任务进行中重复调 <code>path.down</code> 会报忙）。</p>
+<pre><code class="language-lua">cout(path.state())   -- 'walk'
+</code></pre>
+<h4>40.6 <code>path.down(mapid [, cb])</code></h4>
+<p>预生成寻路缓存 <code>.luna</code>（保存到 <code>map\&lt;服名&gt;\</code>，进图免现算）。</p>
+<pre><code class="language-lua">path.down(1000)                          -- 单图: 同步 true / nil, err
+path.down(-1, function(ok, msg)          -- 全量: 立即返回 true, 跑完回调
+    cout('全量生成:', ok, msg)           -- msg = 'N 张生成, M 失败'
+end)
+</code></pre>
+<ul>
+<li><strong>单图</strong>（<code>mapid &gt; 0</code>）：<strong>无条件重算</strong>——丢弃内存缓存+按 <code>.dat</code> 现算+覆盖写
+  <code>.luna</code>，同步完成（幂等），<strong>不调 cb</strong>；失败 <code>nil, err</code>。
+  改过 <code>lib\mapdata.lua</code> 名单或 <code>MAPBLOCK</code> 段后，<code>path.down(图号)</code> 即生效</li>
+<li><strong>全量</strong>（<code>-1</code>）：异步分片（每拍 1 张<strong>无条件重算</strong>，持锁亚毫秒不堵收包），1500 张
+  几秒跑完；<code>cb(ok, msg)</code>，<code>ok = (失败数 == 0)</code>（<strong>0 字节空占位图自动跳过</strong>，
+  不计失败）</li>
+<li>忙时（全量进行中）：<code>nil, '已有生成任务在进行'</code></li>
+<li>图号非法：<code>nil, '图号须为正数, 或 -1 生成全部'</code></li>
+</ul>
+<p>测试脚本：<code>script\path_test.lua</code>（进图运行，覆盖 info/find 四种目标/gen，
+末尾带 walk/state 实测段）。</p>
+<h4>40.7 <code>path.stop()</code></h4>
+<p>手动停止当前寻路：立即终态（<code>state</code> 变 <code>'idle'</code>），挂起的步进定时器回收，
+<code>cb</code> 收到 <code>false, '手动停止'</code>。<code>walk</code> 进行中 / 战斗挂起（<code>paused</code>）中都能停。</p>
+<pre><code class="language-lua">path.walk(536, 614, nil, nil, function(ok, why)
+    cout('结束:', ok, why)          -- 主动停时: false 手动停止
+end)
+-- 走一半改主意:
+path.stop()                         -- true = 已停, cb 已触发
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>已停止（终态已达成，cb 已触发）</td>
+</tr>
+<tr>
+<td><code>nil, '没有寻路在进行'</code></td>
+<td>空闲没得停（幂等保护，cb 里再 stop 也是这个）</td>
+</tr>
+</tbody>
+</table>
+<p>注意：stop 停的是<strong>寻路执行器</strong>——若踩点换图的包已发出，游戏角色仍会完成
+这次传送，只是不再继续规划。</p>
+<h4>40.8 <code>path.ispass(x, y)</code></h4>
+<p>当前图某格<strong>是否可通行</strong>：读分类缓存 O(1)，不寻路、不改状态。返回
+<code>'pass'</code> / <code>'fail'</code>（英文串）+ 两个编号：<strong>地表号 sG</strong>、<strong>物件号 sO</strong>
+（该格的原始分类依据，排障就靠它们）。界外坐标、NPC 黑名单命中的格
+一律 <code>'fail'</code>。</p>
+<pre><code class="language-lua">local r, sG, sO = path.ispass(80, 80)
+if r == 'pass' then cout('这格能走')
+else cout('不通 — 地表', sG, '物件', sO) end
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'pass', sG, sO</code></td>
+<td>可通行（路/传点，且不在 NPC 黑名单）</td>
+</tr>
+<tr>
+<td><code>'fail', sG, sO</code></td>
+<td>不可通行（界外坐标也是 fail）</td>
+</tr>
+<tr>
+<td><code>nil, err</code></td>
+<td>图加载失败（同 40.1 的数据源错误表）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>排障闭环</strong>（<code>fail</code> 但游戏里实际能走 = <code>mapdata.lua</code> 表错了）：</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>path.ispass(x, y)</code> → <code>'fail', sG, sO</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>游戏里实测这格<strong>到底</strong>能不能走</td>
+</tr>
+<tr>
+<td>3</td>
+<td>能走 = 误判：<strong>物件号 sO</strong> 对照 <code>mapdata.lua</code> 物件表（WALL/ROCK 判障碍、ROAD 判路）、<strong>地表号 sG</strong> 对照地表表（WATER 判水、GROUND 判地），按注释改表——可走判成障碍就把编号从障碍表删/补进可走表</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>path.gen()</code> 当前图立即生效，重测</td>
+</tr>
+</tbody>
+</table>
+<p><strong>NPC 例外</strong>：NPC 不在 <code>.dat</code> 里，填表治不了——那是 <code>lib\npc_block.txt</code>
+的活（见 §40 概述），加一行 <code>图号,x,y,model</code> 即绕行。</p>
+<hr>
+<h3>41. <code>set(关键字, 值...)</code> / <code>saveset(路径)</code> / <code>loadset(路径)</code></h3>
+<blockquote>
+<p>assa 设置直写与文件存取 API 已拆为独立文档：<code>docs\set_api.md</code>（浏览器版 <strong>Set_API.html</strong>）。
+那边写得更细：58 行键全列、对象弹窗键位表、逐组复制即用示例、saveset/loadset 路径规则、
+false 原因对照与排障资料。</p>
+</blockquote>
+<pre><code class="language-lua">set('战斗物品补气', 30)         -- 直写战斗设置(全程不开设置窗)
+saveset('我的配置.SET')         -- 存 assa 设置 -&gt; set\我的配置.SET
+loadset('我的配置.SET')         -- 读回(整体覆盖当前设置)
+</code></pre>
+<hr>
+<h3>42. asc 端 <code>/lua:</code> 触发启动脚本</h3>
+<blockquote>
+<p>assa 的 asc 脚本里 <code>print</code> 一句 <code>/lua:文件名</code>，luna 就把 <code>&lt;工具根&gt;\script\</code> 下
+对应的 lua 脚本跑起来——<strong>asc 指挥 lua、各干各的</strong>。</p>
+</blockquote>
+<pre><code class="language-asc">' asc 脚本内(打到游戏屏即触发):
+print /lua:go_out          ' 启动 script\go_out.lua(无后缀自动补 .lua)
+print /lua:clear.lua       ' 带后缀原样
+print /lua:mod\petfly      ' 可带子目录
+print /lua:测试中文名       ' 中文名按 GBK 字节原样, 支持
+</code></pre>
+<p><strong>规则</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件位置</td>
+<td><code>&lt;工具根&gt;\script\&lt;名字&gt;.lua</code>（无 <code>.lua</code> 后缀自动补；可带子目录）</td>
+</tr>
+<tr>
+<td>名字消毒</td>
+<td>拒绝 <code>..</code>、盘符 <code>:</code>、通配 <code>*?</code>、引号尖括号竖线；必须落在 <code>script\</code> 下</td>
+</tr>
+<tr>
+<td>中文名</td>
+<td>游戏屏按 GBK 原样取字节，磁盘名一致即可；控制台提示经 GBK→UTF-8 转码显示</td>
+</tr>
+<tr>
+<td>启动语义</td>
+<td>与管道完全同款：同一时刻只有一个 lua 脚本在跑</td>
+</tr>
+<tr>
+<td>已有脚本在跑</td>
+<td>不打断，提示 <code>[Luna] Lua线程忙..请求失败</code></td>
+</tr>
+<tr>
+<td>重复触发</td>
+<td>同名 2 秒内只入队一次（防同一行被反复看见）</td>
+</tr>
+<tr>
+<td>队列</td>
+<td>8 槽环形队列，连打多条不丢，逐个消费</td>
+</tr>
+</tbody>
+</table>
+<p><strong>检测机制</strong>（内部实现，了解即可）：asc 的 <code>print</code> 是直写游戏聊天缓冲（实测
+不经游戏上屏函数），所以 luna 在游戏进程内用 <strong>200ms 轮询线程</strong>盯 <code>count</code> 水位
+（对齐 dword 原子读）：水位涨 → 等连续两次读相同（写已落定，避开串行窗口）→
+读新增行 → 判 <code>/lua:</code> 前缀 → 入队 → 专职 worker 交给 <code>lua_start_by_name</code> 启动。
+渲染重绘不会重复触发，CPU 占用可忽略。</p>
+<p><strong>控制台提示</strong>：</p>
+<pre><code>[Luna] asc请求启动: go_out.lua            -- 成功启动
+[Luna] Lua线程忙..请求失败                 -- 已有脚本在跑
+[Luna] asc请求运行 xxx 脚本失败: 文件不可读(err=2)   -- 文件不存在
+[Luna] asc请求运行 xxx 脚本失败: 文件名非法          -- 含 .. / 盘符 / 通配
+[Luna] asc请求运行 xxx 脚本失败: 文件为空或超64K     -- 空文件或 &gt;64KB
+</code></pre>
+<p>文件不存在时（err=2）除控制台外，<strong>游戏屏幕上也会打出一条</strong>红色提示
+<code>[Luna] lua文件不存在: xxx.lua</code>（控制台平时被隐藏，只看 log 不直观）。</p>
+<p>脚本运行详情与 Lua 报错见 <code>log\luna_log.txt</code>。</p>
+<hr>
+<h3>42.1 asc 端 <code>/luac:</code> 直接执行 lua 片段</h3>
+<blockquote>
+<p><code>print /luac:代码</code> —— 不落文件，直接把一行 lua 代码交给引擎执行。
+<strong>只做空闲运行</strong>：lua 脚本在跑时片段丢弃（屏上提示 <code>[Luna] /luac 丢弃: 脚本运行中</code>）。</p>
+</blockquote>
+<pre><code class="language-lua">-- asc 脚本内(打到游戏屏即触发):
+print /luac:print(123)                 -- 屏幕打 123
+print /luac:sobmp()                    -- 直接调 API
+print /luac:send(38;2)                 -- ⚠ 逗号要写成 ; , 见下表
+print /luac:print(123),3               -- 末尾这个逗号是 print 自己的颜色参数
+</code></pre>
+<p><strong>⚠ 逗号必须写成 <code>;</code></strong></p>
+<p>assa 的 print 语法是 <code>print 内容[,颜色[,x,y]]</code>，逗号是<strong>语句参数分隔符</strong>，
+所以 <code>print /luac:send(38,2)</code> 会被 asc 切成 <code>内容="send(38"</code> + <code>颜色="2)"</code>，
+lua 收到的是断掉的代码。通道内约定（<strong>2026-11-05 起，原 <code>$</code> 转义已废弃</strong>）：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>实际执行</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>;</code></td>
+<td><code>,</code></td>
+<td>代码里的逗号一律写 <code>;</code></td>
+</tr>
+<tr>
+<td><code>;;</code></td>
+<td><code>;</code></td>
+<td>要字面分号时连写两个</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">print /luac:local t={1;2;3}            -- → local t={1,2,3}
+print /luac:print('a;b')               -- → print('a,b')  (字符串里同理)
+print /luac:local n=sobmp() print(n;1) -- → local n=sobmp() print(n,1)
+</code></pre>
+<p>（不用 <code>@</code> 是因为 <code>@</code> 是 asc 的变量前缀，如 <code>dim @a</code>。）</p>
+<p><strong>规则</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>执行时机</td>
+<td>只在 lua 空闲时执行；脚本在跑则丢弃并提示</td>
+</tr>
+<tr>
+<td>回显</td>
+<td>成功不打屏；出错把错误信息截断打到屏上（4 号色），完整信息在控制台与 <code>log\luna_log.txt</code></td>
+</tr>
+<tr>
+<td>返回值</td>
+<td>不上屏，要结果在片段里自己 <code>print(...)</code></td>
+</tr>
+<tr>
+<td>长度</td>
+<td>片段最长 500 字节（GBK）</td>
+</tr>
+<tr>
+<td>中文</td>
+<td>自动 GBK→UTF-8，片段内可写中文</td>
+</tr>
+<tr>
+<td>去重</td>
+<td>与 <code>/lua:</code> 共用规则：同一串 2 秒内只触发一次</td>
+</tr>
+<tr>
+<td>停止</td>
+<td>片段卡住点<strong>停止按钮</strong>即可掐断（2026-11-03 起，与脚本同款中断钩子）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>⚠ 使用须知</strong>：片段写法的错误/正确对照（逗号 <code>;</code>、引号/全角坑、repeat 必须加超时、
+队列积压、推荐回调范式）全在 <code>docs\luac片段使用须知.md</code>，写片段前先过一遍。</p>
+</blockquote>
+<hr>
+<h3>43. <code>doasc(代码串)</code> / <code>runasc(脚本名)</code> —— lua 指挥 asc</h3>
+<blockquote>
+<p>方向与 §42 相反：这是 <strong>lua 端启动/执行 asc 脚本</strong>。luna 在游戏进程内跨进程
+操控 assa 主窗（VB6）：把内容写进脚本内容框（id95），再对启动按钮（id92）发
+鼠标消息——与手动"选中内容 → 点启动"完全同款，全程不开任何窗口。</p>
+</blockquote>
+<pre><code class="language-lua">-- 直接执行一段 asc 代码(自动按行拆分, UTF-8 自动转 GBK):
+local ok, err = doasc('print 你好\nmove 10,10')
+if not ok then print('doasc 失败:', err) end
+
+-- 执行 脚本\ 下的 asc 文件(名字可带/不带 .asc 后缀):
+local ok2, err2 = runasc('run_lua')
+if not ok2 then print('runasc 失败:', err2) end
+</code></pre>
+<p><strong>规则</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件位置</td>
+<td><code>runasc</code> 读 <code>&lt;assa根&gt;\脚本\&lt;名字&gt;.asc</code>（无 <code>.asc</code>/<code>.txt</code> 后缀自动补 <code>.asc</code>）</td>
+</tr>
+<tr>
+<td>名字消毒</td>
+<td>拒绝 <code>..</code>、盘符 <code>:</code>、通配 <code>*?</code>、引号尖括号竖线、路径分隔符（只能是文件名）</td>
+</tr>
+<tr>
+<td>编码</td>
+<td>lua 串是 UTF-8 → 自动转 GBK 写入；<code>runasc</code> 读的文件按磁盘原字节（GBK）直接用</td>
+</tr>
+<tr>
+<td>行拆分</td>
+<td>按 <code>\n</code>/<code>\r\n</code> 拆行逐条写入，行数回读校验（写入数 ≠ 实际数会报错）</td>
+</tr>
+<tr>
+<td>状态处理</td>
+<td>assa 在跑/在暂停（停止按钮可用）时先自动点停止，<strong>轮询等引擎回到空闲</strong>（启动按钮恢复可用，上限 3 秒）再写入；超时返回 <code>false,'assa 停止中(脚本收尾慢), 稍后再试'</code>，不写入</td>
+</tr>
+<tr>
+<td>返回值</td>
+<td>成功 <code>true</code>；失败 <code>false, 原因字符串</code>（如 <code>assa 窗口未找到</code>、<code>内容为空</code>、<code>启动按钮不可用(assa 忙?)</code>、<code>assa 停止中(脚本收尾慢), 稍后再试</code>、<code>置内容回读不符: 写N行 实际M行</code>、<code>脚本文件不存在或不可读(err=2)</code>、<code>脚本名非法</code>、<code>代码超64K</code>）</td>
+</tr>
+<tr>
+<td>双发防护</td>
+<td>点启动后会等引擎接手（停止按钮变可用/启动按钮变灰，上限 500ms）才返回，收窄「连续两次调用撞进启动空窗期」的竞态窗口</td>
+</tr>
+<tr>
+<td>大小上限</td>
+<td>代码/文件 ≤ 64KB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>注意</strong>：</p>
+<ul>
+<li><code>doasc</code>/<code>runasc</code> <strong>立即返回</strong>（写完内容、点完启动就返回），asc 脚本在 assa 里
+  异步跑；要等它跑完，asc 端自己 <code>print /lua:xxx</code> 回调 lua（§42）。</li>
+<li>连续两次调用会互相覆盖内容框（内容框是全局唯一一份）：第二次调用会<strong>自动停掉
+  第一个脚本</strong>再启动自己的（最新指令生效）。紧挨着连打也安全（内部已做等待防护），
+  想让第一个跑完再发下一条就用 <code>sleep()</code> 隔开。</li>
+<li>内容框（id95）就是执行体本身：启动按钮执行的就是内容框当前各行。</li>
+</ul>
+<p><strong>排障</strong>：<code>log\luna_log.txt</code> 里有 <code>[Luna][asc] doasc/runasc: 置N行, 已点启动</code>
+或 <code>runasc 打开失败 路径=...</code>（失败时会打出实际拼出的路径）。</p>
+<hr>
+<h3>44. <code>dlg(文本 [,按钮 [,类型 [,超时ms]]])</code> / <code>close()</code> / <code>btn(按钮 [,dialogid [,unitid]])</code> —— 游戏内对话框</h3>
+<blockquote>
+<p>三件套直接调游戏本体的建窗/销毁函数（源：SaSH sadll <code>WM_CreateDialog</code>/<code>WM_DistoryDialog</code>
+同款路径），全程走游戏主线程执行；点击拦截 hook <code>lssproto_WN_send</code>(0x48FDC0) 与 sash sadll 同点位。
+典型用途：<strong>lua 侧数据 → 游戏窗口可视化展示 → asc 通过系统变量 <code>@[对话.N]</code> 读取</strong>（lua→asc 的传数通道）。</p>
+</blockquote>
+<pre><code class="language-lua">-- 造窗: 文本 '\n' 分行, UTF-8 自动转 GBK
+local ok, err = dlg('第一行内容\n第二行内容', 'OK|CANCEL', 0)
+if not ok then print('dlg 失败:', err) end
+
+-- 造窗 + 阻塞等点击 (sash dlg 原生语义, 第4参超时ms; -1=一直等):
+local r = dlg('要做什么?', '确定|取消', 0, 15000)
+if r then print(r.button, r.data)      -- 点到: 立即返回表 {row,button,data,sel}
+else   print('没人点(超时/窗被关)') end -- 超时: nil (窗留着, 可 close() 或再 dlg)
+
+close()                -- 销毁当前窗
+btn('确定')            -- 点击按钮(自定义窗: 只关窗不发包)
+btn(3)                 -- 点第 3 行行号按钮
+btn('#输入的文字')      -- 输入框置内容并按 OK 发出
+</code></pre>
+<h4>44.1 <code>dlg(文本 [, 按钮 [, 类型 [, 超时ms]]])</code></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文本</td>
+<td>UTF-8，<code>\n</code> 分行；游戏侧每行约 40 字节（20 汉字）自动折行</td>
+</tr>
+<tr>
+<td>按钮</td>
+<td><code>'\|'</code> 分隔的按钮名组合（默认 <code>'OK'</code>），见下表；也可直接给数字位掩码</td>
+</tr>
+<tr>
+<td>类型</td>
+<td>窗口类型编号，默认 <code>0</code>，见 44.3 类型表</td>
+</tr>
+<tr>
+<td>超时ms</td>
+<td><strong>选填</strong>。给了就造窗后<strong>阻塞等点击</strong>（sash dlg 原生语义）：<strong>点到立即返回表</strong> <code>{row,button,data,sel}</code>；超时返回 <code>nil</code>（窗留着，可 <code>close()</code> 或再次 <code>dlg</code>）；<code>-1</code>=一直等。不给则立即返回 <code>true,路径</code>。等待只认<strong>本窗创建之后</strong>的点击（创建时自动清旧残留）；窗被关掉（ESC/走远自动关）会立即返回 <code>nil,'窗已关闭'</code> 不空等</td>
+</tr>
+</tbody>
+</table>
+<p>按钮名（大小写不敏感，中文名可用）：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>位值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OK</code></td>
+<td>1</td>
+<td>确定</td>
+</tr>
+<tr>
+<td><code>CANCEL</code></td>
+<td>2</td>
+<td>取消</td>
+</tr>
+<tr>
+<td><code>YES</code> / <code>确定</code> / <code>确认</code></td>
+<td>4</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>NO</code> / <code>取消</code></td>
+<td>8</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>PREV</code> / <code>PREVIOUS</code> / <code>上一页</code> / <code>上一步</code></td>
+<td>16</td>
+<td>上一页</td>
+</tr>
+<tr>
+<td><code>NEXT</code> / <code>下一页</code> / <code>下一步</code></td>
+<td>32</td>
+<td>下一页</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回</strong>：成功 <code>true</code>；失败 <code>false, 原因</code>（<code>未知按钮名:xxx</code>、<code>已有对话框(type=N), 先 close() 或改用 type 0</code>、
+<code>找不到游戏窗口</code>、<code>游戏主窗超时(3秒未响应)</code>、<code>游戏未受理(回读type=N)</code> 等）。</p>
+<h4>44.2 <code>close()</code> 与 <code>btn(按钮 [, dialogid [, unitid]])</code></h4>
+<ul>
+<li><code>close()</code>：销毁当前对话框（<code>windowTypeWN</code> 置 -1 + 销毁窗口对象）。成功 <code>true[, 路径]</code>，无窗 <code>false,'没有打开的对话框'</code>。</li>
+<li><code>btn()</code>：<strong>点击 + 自动关窗</strong>（实测链：发包 → 内存销毁 → 服务器回新窗自动弹出）。</li>
+<li><code>btn('确定')</code> / <code>btn('OK|CANCEL')</code>：按钮名 → 位掩码</li>
+<li><code>btn(3)</code>：行号 1-8（<code>select=0, data=行号</code>）</li>
+<li><code>btn('#文字')</code>：输入框置内容并按 OK 发出（<code>select=1, data=文字</code>）</li>
+<li><code>btn('AUTO')</code>：按当前窗按钮位图优先级自动选（OK→确定→下一页→上一页→取消→CANCEL）</li>
+<li><code>btn('关闭')</code>：只关窗不发包</li>
+<li><code>btn('买'/'卖'/'出去')</code>：等同行号 1/2/3（sash 语义）</li>
+<li><code>dialogid</code>/<code>unitid</code> 缺省来源（2026-11-01 起）：优先取 66 包解析的 <code>dialog.id</code>/<code>dialog.npc</code>（永远跟当前真窗同步），取不到再退回内存 <code>char.dlgid</code>/<code>char.npcid</code>；坐标发包瞬间现读 <code>char.x</code>/<code>char.y</code>——通常一个参数就够</li>
+<li><strong>自定义 dlg（假 ID 4321/1234）自动判定：只关窗不发包</strong>（回执 <code>no-send</code>，纯可视化展示，不碰服务器数据流）。判定依据是<strong>活动标志 + windowTypeWN 比对</strong>，不再读内存——<code>dlg()</code> 造窗时游戏会把假 ID 写进 <code>char.dlgid/char.npcid</code> 内存，且带输入框等特殊真窗不会刷新它们，旧版按内存判会把真窗误认成自定义窗、<strong>根本不发 67 包</strong>（表现为 <code>btn('#…')</code> 返回 true 但服务器毫无反应）</li>
+<li>每次真实发包前日志记一行 <code>[Luna][btn] W67 x=… y=… did=… uid=… sel=… data='…'</code>（<code>log\luna_log.txt</code>），排障第一现场</li>
+<li>真实服务器对话框：发 67 号包 + 内存销毁（回执 <code>subclass</code>/<code>timer...</code>）</li>
+</ul>
+<p><strong>返回</strong>：成功 <code>true[, 路径]</code>（<code>no-send</code>=自定义窗只关窗 / <code>close-only</code>=关闭类按钮 /
+<code>subclass</code> / <code>timer 回调线程...</code>=销毁执行路径）；失败 <code>false, 原因</code>。</p>
+<h4>44.3 对话框类型编号表（0-15，sash 官方文档）</h4>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>说明</th>
+<th></th>
+<th>编号</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>文字+按钮对话框</td>
+<td></td>
+<td>8</td>
+<td>商品列表+离开</td>
+</tr>
+<tr>
+<td>1</td>
+<td>文字+输入框+按钮对话框</td>
+<td></td>
+<td>9</td>
+<td>声望商品列表+离开</td>
+</tr>
+<tr>
+<td>2</td>
+<td>文字+行号按钮+按钮对话框</td>
+<td></td>
+<td>10</td>
+<td>文字+全屏大空间+按钮对话框</td>
+</tr>
+<tr>
+<td>3</td>
+<td>选择宠物+按钮对话框</td>
+<td></td>
+<td>11</td>
+<td>文字+全屏大空间+输入框+按钮对话框</td>
+</tr>
+<tr>
+<td>4</td>
+<td>选择队友+按钮对话框</td>
+<td></td>
+<td>12</td>
+<td>出售+购买+离开对话框</td>
+</tr>
+<tr>
+<td>5</td>
+<td>选择宠物或队友+按钮对话框</td>
+<td></td>
+<td>13</td>
+<td>商品列表+上一页</td>
+</tr>
+<tr>
+<td>6</td>
+<td>购买+出售+离开对话框</td>
+<td></td>
+<td>14</td>
+<td>家族讯息+OK+离开</td>
+</tr>
+<tr>
+<td>7</td>
+<td>商品列表+上一页</td>
+<td></td>
+<td>15</td>
+<td>家族成员列表+离开</td>
+</tr>
+</tbody>
+</table>
+<p><strong>类型使用注意</strong>：</p>
+<ul>
+<li>本机实测过 <code>0</code>（文字+按钮）造窗/读数/销毁全链路；<code>2</code>（行号按钮）与 sash 默认一致，行内容格式为 <code>占用行数|内容</code>（超出占用行数的行变行按钮）。</li>
+<li>游戏 <code>openServerWindow</code> 限制：<strong>已有窗开着时</strong>，只有类型 <code>0/33/36/39/42</code> 能直接顶掉旧窗，其余类型会被丢弃——所以 <code>dlg</code> 对非 0 类型做了预检（<code>已有对话框(type=N), 先 close() 或改用 type 0</code>）。</li>
+<li>类型 3-9、12-15 是商店/组队等专用窗，数据格式各异（<code>|</code> 分段），非测试状态慎用。</li>
+</ul>
+<h4>44.4 实测记录与排障</h4>
+<ul>
+<li>造窗成功：<code>wt=0</code>（受理）、<code>handle</code> 非 0、<code>flag=1</code>；<code>close</code> 后 <code>wt=-1 handle=0 flag=0</code> 复位，不崩。</li>
+<li><strong>数据通道</strong>：<code>dlg</code> 写入的文本，asc <code>let @s,=,@[对话.N]</code> 原样读回（已验证 3 行）。</li>
+<li>注意 <code>0x5676FD</code>（mod 的对话框地址）与 assa <code>@[对话.N]</code> 实际读的缓冲<strong>不是同一处</strong>（luna 回读是旧聊天残留，asc 读到的才是窗口内容）——以 asc 读取为准。</li>
+<li>自定义窗点击回执 <code>no-send</code> = 未发包（符合预期）；真实窗点击后新窗未弹 → 检查是否回执 <code>false</code> 及原因字符串。</li>
+<li>实现路径回执：<code>subclass</code>=子类化窗口同步执行；<code>timer ...</code>=定时器回调执行（含回调线程 tid 校验）。</li>
+</ul>
+<hr>
+<h3>45. <code>exit()</code> —— 无条件结束脚本</h3>
+<pre><code class="language-lua">exit()
+</code></pre>
+<p>脚本执行到它时<strong>立即、无条件</strong>结束整个脚本线程，不会返回：</p>
+<ul>
+<li><strong>寻路一并终止</strong>：正在跑的 <code>path.walk</code> / <code>path.map</code>（含跨图推进、等战斗挂起、等换图）立刻清掉，不发完成回调、不屏显错误；</li>
+<li><strong><code>pcall</code> 也拦不住</strong>：exit 抛出的结束信号由计数钩子兜底（每 10 条 Lua 指令检查一次），就算脚本把错误包进 <code>pcall</code> 吞掉，也会立刻再次抛出——想逃是逃不掉的；</li>
+<li><strong>与 106 表右键"停止"等效</strong>：脚本状态槽清零、锁释放，走的是同一条收尾路径；</li>
+<li>控制台显示 <code>[Luna] exit() 结束脚本</code>（脚本报错形式，属正常提示）。</li>
+</ul>
+<p>典型用法——满足条件就整脚本收工：</p>
+<pre><code class="language-lua">if char.hp &lt;= 0 then
+    cout('人物已倒地, 脚本收工')
+    exit()          -- 到这里整个脚本停, 不会执行后面的代码
+end
+</code></pre>
+<p>注意：<code>exit()</code> 之后的代码永远不会执行；只想结束一段逻辑请用 <code>return</code>（在函数内）或把主体包进 <code>if</code>。</p>
+<hr>
+<h3>46. <code>getdaily([超时ms])</code> / <code>daily</code> 表（任务日志）</h3>
+<pre><code class="language-lua">getdaily()          -- 发 121 取 120，默认等 1500ms；成功 true，超时 false
+</code></pre>
+<p>向服务器要一份任务日志快照，收到 120 号包后<strong>整表重建</strong> <code>daily</code>（旧条目全部清掉，服务器给什么就是什么）：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>daily.n</code> / <code>#daily</code></td>
+<td>条目数（服务器原样给定，同名任务不合并）</td>
+</tr>
+<tr>
+<td><code>daily[i]</code></td>
+<td>第 i 条（<code>1..n</code>），遍历用 <code>for i = 1, #daily do</code></td>
+</tr>
+<tr>
+<td><code>daily[i].id</code></td>
+<td>任务号（数字）</td>
+</tr>
+<tr>
+<td><code>daily[i].name</code></td>
+<td>任务名（UTF-8，名字里的空格原样保留）</td>
+</tr>
+<tr>
+<td><code>daily[i].state</code></td>
+<td>状态数值：<code>0</code> 无 / <code>1</code> 进行中 / <code>2</code> 已完成</td>
+</tr>
+<tr>
+<td><code>daily[i].stateText</code></td>
+<td>状态中文：<code>无</code> / <code>进行中</code> / <code>已完成</code></td>
+</tr>
+<tr>
+<td><code>daily:find(名字)</code></td>
+<td>按名字<strong>模糊</strong>找（子串），返回条目或 <code>nil</code></td>
+</tr>
+<tr>
+<td><code>daily:state(名字)</code></td>
+<td>只取状态串；表里没这个名字返回 <code>nil</code></td>
+</tr>
+</tbody>
+</table>
+<p>同名任务服务器会给多条（如 <code>#5 托马任务</code> 既有「已完成」又有「进行中」）：<strong>只要其中一条是已完成，<code>find</code> / <code>state</code> 就返回已完成那条</strong>；全都是进行中才返回最后一条。但 <code>#daily</code> / <code>daily[i]</code> 仍是原始条目（重复不合并）。</p>
+<pre><code class="language-lua">print('getdaily -&gt;', getdaily(), 'n =', #daily)
+for i = 1, #daily do
+    print(i, daily[i].id, daily[i].name, daily[i].stateText)
+end
+
+print(daily:state('托马任务'))     -- 已完成
+print(daily:state('6转领宠装'))    -- 进行中
+print(daily:state('不存在的任务')) -- nil
+
+local e = daily:find('水田')
+if e then print(e.id, e.stateText) end
+</code></pre>
+<p>注意：</p>
+<ul>
+<li><code>getdaily()</code> 是<strong>同步等回包</strong>的（等待期间会释放脚本锁，收包线程照常解析），网络慢可传大一点：<code>getdaily(3000)</code>。</li>
+<li>未调用过 <code>getdaily()</code> 时 <code>daily</code> 表就存在但为空，<code>#daily == 0</code>，<code>for</code> 不会报错。</li>
+<li>服务器快照语义：脚本里不要手动改 <code>daily</code>，下次 <code>getdaily()</code> 会整表覆盖。</li>
+</ul>
+<hr>
+<h2>脚本结构建议</h2>
+<pre><code class="language-lua">-- ===== 初始化 =====
+local base = module_base()
+local hp_offset  = 0x62BE98
+local name_offset = 0x62BEF8
+
+-- ===== 工具函数 =====
+function get_player_info()
+    local hp   = peek(base + hp_offset)
+    local name = peek(base + name_offset, 'str')
+    return name, hp
+end
+
+-- ===== 主流程 =====
+function main()
+    local name, hp = get_player_info()
+    cout('角色:', name, '血量:', hp)
+
+    -- 查看周围单位
+    cout('周围单位数:', unit.n)
+    for id, u in pairs(unit) do
+        cout(u.name, u.x, u.y)
+    end
+
+    -- 查找指定 NPC
+    local doc = unit:find('医生')
+    if doc then
+        cout('医生在:', doc.x, doc.y)
+    end
+end
+
+main()
+return 'done'
+</code></pre>
+<hr>
+<h2>注意事项</h2>
+<ol>
+<li><strong>地址必须加 <code>0x</code> 前缀</strong>：<code>0x462BE98</code> 是十六进制，<code>462BE98</code> 是十进制，二者指不同地址。</li>
+<li><strong>优先使用 <code>module_base() + 偏移</code></strong>：游戏每次启动基址可能变化（ASLR），不应硬编码绝对地址。</li>
+<li><strong>脚本编码</strong>：<code>luna_cmd.txt</code> 必须以 <strong>UTF-8</strong> 编码保存，否则中文乱码。</li>
+<li><strong><code>return</code> 放末尾</strong>：<code>return</code> 会终止当前脚本块，写在中间的代码不会执行。</li>
+<li><strong>内存写入谨慎</strong>：<code>poke</code> 直接修改游戏内存，写错地址可能导致游戏崩溃。</li>
+<li><strong>文件大小限制</strong>：<code>luna_cmd.txt</code> 当前限制 4KB，超长脚本建议拆分或用 <code>dofile</code> 加载。</li>
+<li><strong><code>unit</code> 表生命周期</strong>：<code>unit</code> 表在换地图时会自动清空，脚本中不应缓存旧的子表引用。每次使用前应重新查询。</li>
+<li><strong><code>unit:find</code> 安全访问</strong>：查找可能返回 <code>nil</code>，访问字段前务必判空（<code>if u then ... end</code>）。</li>
+<li><strong><code>npc</code> 表只读</strong>：<code>npc</code> 表由引擎自动维护并持久化到 <code>lib\npc.json</code>，Lua 脚本不应尝试修改它。</li>
+</ol>
+<hr>
+<h2>总结</h2>
+<p>Luna v2.0 在原有的内存读写 + 屏幕输出 API 基础上，新增了 <code>unit</code> 表（实时周围单位查询）、<code>npc</code> 表（固定 NPC 持久化记录）、<code>item</code> 表（装备背包物品）、<code>recv_packet</code> 变量（最新解码收包）和 <code>cout</code>（彩色表展开输出），配合 Lua 5.5 标准库，可以编写任意复杂度的游戏自动化脚本。脚本通过文件触发，热更新无需重启游戏。</p>
+<hr>
+<h2>25. 彩色日志 <code>log.*</code></h2>
+<h3>25.1 四个级别</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>颜色</th>
+<th>用途</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>log.error(...)</code></td>
+<td><strong>亮红</strong></td>
+<td>出错了,脚本要注意</td>
+<td><code>log.error('找不到目标')</code></td>
+</tr>
+<tr>
+<td><code>log.warn(...)</code></td>
+<td><strong>亮黄</strong></td>
+<td>有问题但还能继续</td>
+<td><code>log.warn('血量偏低')</code></td>
+</tr>
+<tr>
+<td><code>log.info(...)</code></td>
+<td><strong>亮青</strong></td>
+<td>普通信息</td>
+<td><code>log.info('hp = ' .. hp)</code></td>
+</tr>
+<tr>
+<td><code>log.debug(...)</code></td>
+<td><strong>亮白</strong></td>
+<td>调试细节</td>
+<td><code>log.debug('调试信息')</code></td>
+</tr>
+</tbody>
+</table>
+<p>每条日志前面带一个级别前缀(<code>[error]</code> <code>[warn]</code> <code>[info]</code> <code>[debug]</code>,全小写),
+<strong>颜色 = 严重度</strong>,刷屏时红/黄自己会跳出来。控制台与 editer 转档<strong>逐字节相同</strong>。</p>
+<h3>25.2 用法</h3>
+<pre><code class="language-lua">log.debug('调试信息')
+log.info('hp = ' .. hp)
+log.warn('血量偏低')
+log.error('找不到目标')
+
+-- 多参数, 格式和 con() 完全一样(表格会自动展开)
+log.info('坐标', char.x, char.y)
+log.info('背包:', { hp = 100, name = '药水' })
+</code></pre>
+<h3>25.3 级别过滤 <code>log.level</code></h3>
+<p><code>log.level</code> 是个数字, 只显示 <strong>级别 &lt;= log.level</strong> 的日志:</p>
+<table>
+<thead>
+<tr>
+<th>log.level</th>
+<th>显示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4(默认)</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>3</td>
+<td>error / warn / info</td>
+</tr>
+<tr>
+<td>2</td>
+<td>error / warn</td>
+</tr>
+<tr>
+<td>1</td>
+<td>只有 error</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">log.level = 2      -- 调试阶段只留要紧的
+-- ... 一堆调试 ...
+log.level = 4      -- 调回来
+</code></pre>
+<h3>25.4 实现要点</h3>
+<ul>
+<li>控制台颜色 = <code>SetConsoleTextAttribute</code>, <strong>写完立刻还原属性</strong>,
+  所以 <code>con()</code> 的输出还是原来的默认色, 不会被染色</li>
+<li>格式化复用了 <code>con()</code> 的那套规则(表格展开 / 引号 / 缩进),
+  两边排版完全一致</li>
+<li>同时写一份到 <code>OutputDebugStringA</code>(DebugView 能看)</li>
+<li>注册在 <code>luna_api.c</code> 的 <code>luna_register_api()</code> 里, <strong>所有版本都有</strong>(公开版也一样)</li>
+</ul>
+<h3>25.5 转档到 editer(2026-10-23 新增)</h3>
+<p><code>con()</code> 和 <code>log.*</code> 的输出, 除了写控制台, 还会<strong>原样追加一份</strong>写进
+<code>user\luna_out.txt</code>; editer 的 <code>assa_luna</code> 插件低频轮询这个文件,
+逐行送进<strong>日志面板</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件位置</td>
+<td><code>&lt;工具目录&gt;\Lite_XL\user\luna_out.txt</code></td>
+</tr>
+<tr>
+<td>谁会转档</td>
+<td><code>con()</code> · <code>log.error/warn/info/debug</code></td>
+</tr>
+<tr>
+<td>谁<strong>不</strong>转档</td>
+<td><code>print()</code> / <code>cout()</code> —— 那两个是打给玩家看的游戏画面, 不是开发调试</td>
+</tr>
+<tr>
+<td>行前缀</td>
+<td><code>[con]</code> <code>[error]</code> <code>[warn]</code> <code>[info]</code> <code>[debug]</code>(全小写)</td>
+</tr>
+<tr>
+<td>控制台前缀</td>
+<td>不变, 仍是 <code>[ERROR]</code> <code>[WARN ]</code> <code>[INFO ]</code> <code>[DEBUG]</code>(大写、带对齐空格)</td>
+</tr>
+<tr>
+<td>字节一致</td>
+<td>与控制台<strong>逐字节相同</strong>, 不做任何额外编码/换行转换</td>
+</tr>
+<tr>
+<td>文件上限</td>
+<td>512 KB, 超过自动截断重来</td>
+</tr>
+<tr>
+<td>editer 侧</td>
+<td><strong>常开</strong>、无需开关; 0.25s 轮询一次; 启动时只从文件末尾开始收, 不回放历史</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么要分大小写</strong>: 控制台那套 <code>[WARN ]</code> 是为了四级对齐才补的空格, 直接搬进
+editer 日志面板会多出个空隙; 文件这边用小写紧排, 与 <code>[con]</code> 同风格。</p>
+<p><strong>改动位置</strong>(需要重编 + 重新进游戏才生效):
+- <code>src/luna_core.c</code> —— 新增 <code>luna_out_line()</code>(二进制追加写, 见函数内注释)
+- <code>src/packet_hook.c</code> —— <code>l_dump()</code> 末尾加一行
+- <code>src/luna_api.c</code> —— <code>l_log_common()</code> 拆出正文与两份带 tag 的完整行
+- <code>Lite_XL/user/plugins/assa_luna.lua</code> —— 新增轮询线程</p>
+<p><strong>注意</strong>: 用<strong>二进制模式</strong>打开该文件。改用文本模式时 Windows 会把正文里的 <code>\n</code>
+再翻成 <code>\r\n</code>, 与已有的 <code>\r</code> 叠成 <code>\r\r\n</code> —— 控制台看不出来, 但按文本解析会
+多出一整行空行(实测踩过, 已在函数注释里留档)。</p>
+</body>
+</html>

@@ -1,0 +1,31 @@
+ok
+L|0|n|number|local|15
+L|0|i|number|local|8
+G|pet|table|global|table: 0x1c46cd28 · n=5|1
+G|coroutine|table|global|table: 0x1a6edc70 · n=8|1
+G|debug|table|global|table: 0x1a6edc98 · n=16|1
+G|bag|table|global|table: 0x1c46c8c8 · n=2|1
+G|utf8|table|global|table: 0x1a6ecf78 · n=6|1
+G|game|table|global|table: 0x1c46d3b8 · n=1|1
+G|math|table|global|table: 0x1a6ed180 · n=29|1
+G|magic|table|global|table: 0x1c46cd50 · n=8|1
+G|recv_packet|string|global|"88;hoge;4"|1
+G|path|table|global|table: 0x1c4631f0 · n=8|1
+G|_VERSION|string|global|"Lua 5.5"|1
+G|string|table|global|table: 0x1a6ed0e0 · n=17|1
+G|TEST_G|table|global|table: 0x1c8aa358 · n=3|1
+G|map|table|global|table: 0x1c46d200 · n=4|1
+G|dialog|table|global|table: 0x1c8a91d8 · n=17|1
+G|chat|table|global|table: 0x1c46cf08 · n=2|1
+G|char|table|global|table: 0x1c46ccd8 · n=51|1
+G|team|table|global|table: 0x1c46caf8 · n=3|1
+G|package|table|global|table: 0x1a6edab8 · n=8|1
+G|item|table|global|table: 0x1c46c850 · n=24|1
+G|io|table|global|table: 0x1a6ecdc0 · n=14|1
+G|npc|table|global|table: 0x1c463038 · n=999|1
+G|unit|table|global|table: 0x1c462e58 · n=4|1
+G|skill|table|global|table: 0x1c46cf58 · n=48|1
+G|battle|table|global|table: 0x1c46d908 · n=5|1
+G|_G|table|global|table: 0x1a6ed7e8 · n=91|1
+G|os|table|global|table: 0x1a6ed1d0 · n=11|1
+G|table|table|global|table: 0x1a6ecf50 · n=8|1

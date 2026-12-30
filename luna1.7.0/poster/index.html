@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LUNA · 五款风格海报</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f5f6f8;color:#1b2029;font-family:"Microsoft YaHei","PingFang SC",sans-serif;padding:48px 5% 70px}
+.head{max-width:1240px;margin:0 auto 34px;border-bottom:2px solid #1b2029;padding-bottom:22px}
+.eyebrow{font:12px/1.4 Consolas,monospace;letter-spacing:3px;color:#6b7382;text-transform:uppercase}
+h1{font:800 46px/1.2 Arial,"Microsoft YaHei",sans-serif;letter-spacing:-1px;margin-top:10px}
+h1 span{color:#d63b2f}
+.lead{font-size:15px;line-height:1.9;color:#4a5262;margin-top:14px;max-width:880px}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px}
+.card{background:#fff;border:1px solid #e0e3e8;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(20,30,50,.06);display:flex;flex-direction:column}
+.card a.img{display:block;background:#e9ebef;overflow:hidden;aspect-ratio:2/3}
+.card a.img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s}
+.card a.img:hover img{transform:scale(1.025)}
+.meta{padding:16px 18px 18px}
+.tag{display:inline-block;font:11px/1 Consolas,monospace;letter-spacing:1px;color:#d63b2f;border:1px solid #f0c4bf;
+ background:#fdf3f2;padding:5px 8px;border-radius:3px}
+.meta h2{font-size:19px;margin:11px 0 7px;letter-spacing:.5px}
+.meta p{font-size:12.5px;line-height:1.8;color:#68707e}
+.links{display:flex;gap:14px;margin-top:12px;font-size:12px}
+.links a{color:#2b5fa8;text-decoration:none;border-bottom:1px solid #b9cbe6;padding-bottom:1px}
+.links a:hover{color:#d63b2f;border-color:#d63b2f}
+.facts{max-width:1240px;margin:38px auto 0;background:#fff;border:1px solid #e0e3e8;border-left:4px solid #1b2029;
+ border-radius:6px;padding:22px 26px}
+.facts h3{font-size:16px;letter-spacing:.5px;margin-bottom:12px}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 26px}
+.facts li{font-size:12.5px;line-height:1.85;color:#4a5262;padding-left:14px;position:relative}
+.facts li:before{content:"·";position:absolute;left:0;color:#d63b2f;font-weight:700}
+.facts b{color:#1b2029}
+.foot{max-width:1240px;margin:22px auto 0;font-size:12px;color:#858d9c;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="eyebrow">LUNA / STONEAGE LUA ENGINE / POSTER SET</div>
+  <h1>LUNA · <span>五款风格海报</span></h1>
+  <p class="lead">同一套核实过的事实，五种完全不同的视觉语言。内容依据工作根下 <b>说明.txt、兼容说明.txt、docs/ 全部文档、更新日志</b>，以及你陆续发来的 <b>5 张实机截图</b>与 <b>luna_net_c 源码</b>（PROJECT.md / AGENTS.md）。每张 900 × 1350 竖版，PNG 可直接用于打印或推文。</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <a class="img" href="01_cyber.png"><img src="01_cyber.png" alt="赛博霓虹风格海报"></a>
+    <div class="meta"><span class="tag">01 / CYBER TERMINAL</span>
+      <h2>赛博霓虹 · 终端流</h2>
+      <p>深色网格、霓虹月、真实控制台日志与 <code>walkpos 2002,11,12</code> 脚本行。技术感最强，适合开发者社群与论坛头图。</p>
+      <div class="links"><a href="01_cyber.png">查看 PNG</a><a href="01_cyber.html">打开 HTML 源文件</a></div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="img" href="02_pixel.png"><img src="02_pixel.png" alt="8-bit 像素街机风格海报"></a>
+    <div class="meta"><span class="tag">02 / 8-BIT ARCADE</span>
+      <h2>8-bit 像素 · 街机卡带</h2>
+      <p>像素月亮、硬边阴影、卡带标签与「跨图寻路：路线规划完成 2000 → 2005」屏显。最贴合《石器时代》画面气质。</p>
+      <div class="links"><a href="02_pixel.png">查看 PNG</a><a href="02_pixel.html">打开 HTML 源文件</a></div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="img" href="03_swiss.png"><img src="03_swiss.png" alt="瑞士国际主义网格风格海报"></a>
+    <div class="meta"><span class="tag">03 / SWISS GRID</span>
+      <h2>瑞士网格 · 国际主义</h2>
+      <p>红黑白三色、严格 12 栏对齐、编号表格与三步上手。信息密度最高，适合作为产品单页或文档封面。</p>
+      <div class="links"><a href="03_swiss.png">查看 PNG</a><a href="03_swiss.html">打开 HTML 源文件</a></div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="img" href="04_newsprint.png"><img src="04_newsprint.png" alt="复古报纸广告风格海报"></a>
+    <div class="meta"><span class="tag">04 / NEWSPrint AD</span>
+      <h2>复古报纸 · 老式广告</h2>
+      <p>米黄纸纹、朱红印章、双栏竖排叙事，把主控面板复选框与控制台摘录排成旧式产品告白。</p>
+      <div class="links"><a href="04_newsprint.png">查看 PNG</a><a href="04_newsprint.html">打开 HTML 源文件</a></div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="img" href="05_stele.png"><img src="05_stele.png" alt="金石拓片东方极简风格海报"></a>
+    <div class="meta"><span class="tag">05 / INK & STELE</span>
+      <h2>金石拓片 · 东方极简</h2>
+      <p>宣纸底、淡墨圆月与远山、竖排题字、朱砂方印。留白最多，适合做系列主视觉或展板。</p>
+      <div class="links"><a href="05_stele.png">查看 PNG</a><a href="05_stele.html">打开 HTML 源文件</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="facts">
+  <h3>事实校核 · 海报统一口径</h3>
+  <ul>
+    <li><b>版本 v1.6.8</b>：docs/luna简介.md 与 说明.txt 的发布日期口径不一致（11-04 / 10-29），海报只写版本号，不标发布日期。</li>
+    <li><b>脚本编辑器 1.1.5</b>：说明.txt 记为 v1.1.0，以实机编辑器欢迎页为准；基于 Lite XL。</li>
+    <li><b>Lua 5.5.1 · UTF-8</b>：官方 Lua 静态编译进 lib\luna_core.dll；<code>!=</code> / <code>!</code> 为语法别名。</li>
+    <li><b>Win7 / 8 / 8.1 / 10 / 11</b>：全兼容补丁仅依赖 msvcrt.dll；XP 不支持，覆盖 3 处 DLL 即更新。</li>
+    <li><b>四向互通</b>：<code>/lua:</code> · ASC 直写 Lua · <code>runasc()</code> · <code>doasc()</code>；与 assa 共存互补。</li>
+    <li><b>源码视角</b>：C 32 位 DLL、网络调用全异步、规则与模型只在云端、寻路网格只驻内存、验证码绝不本地猜。</li>
+    <li><b>实机元素</b>：lua / asc 双模式脚本面板、Dbg View、单步调试 F10、封包解码日志、真实脚本名与 <code>walkpos</code> 行。</li>
+    <li><b>已剔除</b>：共享账号.txt 内的账号口令、面板上的授权到期信息、密钥与票据内容，一律未写入任何海报。</li>
+  </ul>
+</div>
+<p class="foot">输出目录：luna_net_all\poster\　·　5 张 PNG + 5 个自包含 HTML 源文件 + 本画廊　·　内部技术资料，外发前请再过一遍。</p>
+</body>
+</html>

@@ -1,0 +1,2082 @@
+[325042250] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[325042250] [linepos] hook 0x47A12D -> (215,165) stub=00680000  x1=85 y1=165 start=5 line=1
+[325042250] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[325042250] [Loader] 单步热键: 钩子已装 hook=002b0d2d (只对本实例前台生效)
+[325043375] [chk] 52 快照 hwnd=0026074e name=[�Զ��糡] chk=0 en=0
+[325043375] [chk] 53 快照 hwnd=00ec0a72 name=[��ħ����] chk=0 en=0
+[325045375] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[325747625] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[325747625] [linepos] hook 0x47A12D -> (215,165) stub=00720000  x1=85 y1=165 start=5 line=1
+[325747625] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[325747625] [Loader] 单步热键: 钩子已装 hook=068e0b2d (只对本实例前台生效)
+[325748687] [chk] 52 快照 hwnd=0018089c name=[�Զ��糡] chk=0 en=0
+[325748687] [chk] 53 快照 hwnd=002108c2 name=[��ħ����] chk=0 en=0
+[325750703] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[325768171] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[325768187] [linepos] hook 0x47A12D -> (215,165) stub=02100000  x1=85 y1=165 start=5 line=1
+[325768187] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[325768187] [Loader] 单步热键: 钩子已装 hook=0e1c0b71 (只对本实例前台生效)
+[325769234] [chk] 52 快照 hwnd=0043043a name=[�Զ��糡] chk=0 en=0
+[325769234] [chk] 53 快照 hwnd=000e08f2 name=[��ħ����] chk=0 en=0
+[325771250] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[325815031] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[325815031] [linepos] hook 0x47A12D -> (215,165) stub=00720000  x1=85 y1=165 start=5 line=1
+[325815031] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[325815031] [Loader] 单步热键: 钩子已装 hook=1b0008b5 (只对本实例前台生效)
+[325816125] [chk] 52 快照 hwnd=00ef0a72 name=[�Զ��糡] chk=0 en=0
+[325816125] [chk] 53 快照 hwnd=0029074e name=[��ħ����] chk=0 en=0
+[325818140] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[325883859] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[325883859] [linepos] hook 0x47A12D -> (215,165) stub=02100000  x1=85 y1=165 start=5 line=1
+[325883859] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[325883859] [Loader] 单步热键: 钩子已装 hook=15780bab (只对本实例前台生效)
+[325884984] [chk] 52 快照 hwnd=001705d0 name=[�Զ��糡] chk=0 en=0
+[325884984] [chk] 53 快照 hwnd=01460a20 name=[��ħ����] chk=0 en=0
+[325886984] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[325893421] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[325893421] [linepos] hook 0x47A12D -> (215,165) stub=00770000  x1=85 y1=165 start=5 line=1
+[325893421] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[325893421] [Loader] 单步热键: 钩子已装 hook=0041037f (只对本实例前台生效)
+[325894578] [chk] 52 快照 hwnd=00410566 name=[�Զ��糡] chk=0 en=0
+[325894578] [chk] 53 快照 hwnd=00930378 name=[��ħ����] chk=0 en=0
+[325896640] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[326006250] [btn] click: logged=0 user=[pub] hwnd=015c0846 btn=015c0846 at=844,371 cls=Button
+[326006250] open: busy=0 logged=0
+[326006265] create: auto=0 rem=1
+[326006265] [login] WM_COMMAND id=11 busy=0
+[326006265] [login] WM_COMMAND id=11 busy=0
+[326006265] [login] WM_COMMAND id=12 busy=0
+[326006265] [login] WM_COMMAND id=12 busy=0
+[326006265] [login] WM_COMMAND id=12 busy=0
+[326006906] [login] WM_COMMAND id=12 busy=0
+[326007000] [login] WM_COMMAND id=1 busy=0
+[326007000] [login] click ok: userlen=3 passlen=9
+[326007000] [login] worker start user=pub
+[326007031] [login] worker rc=0 msg=
+[326007031] [login] WM_LUNA_LOGIN_DONE rc=0
+[326007046] [login] WM_COMMAND id=12 busy=0
+[326007046] [login] WM_COMMAND id=12 busy=0
+[326007046] [login] WM_COMMAND id=11 busy=0
+[326007046] [login] WM_COMMAND id=11 busy=0
+[326007046] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[326007046] [chk] battle checks ini=0/0 -> chk=0/0
+[326009062] [chk] battle checks ini=0/0 -> chk=0/0
+[326134687] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[326134687] [linepos] hook 0x47A12D -> (215,165) stub=02060000  x1=85 y1=165 start=5 line=1
+[326134687] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[326134687] [Loader] 单步热键: 钩子已装 hook=0a310b37 (只对本实例前台生效)
+[326135734] [chk] 52 快照 hwnd=00ee0548 name=[�Զ��糡] chk=0 en=0
+[326135734] [chk] 53 快照 hwnd=004c064c name=[��ħ����] chk=0 en=0
+[326136000] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[326136062] [chk] battle checks ini=0/0 -> chk=0/0
+[326137750] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[326169890] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[326169890] [linepos] hook 0x47A12D -> (215,165) stub=00600000  x1=85 y1=165 start=5 line=1
+[326169890] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[326169890] [Loader] 单步热键: 钩子已装 hook=24c40839 (只对本实例前台生效)
+[326170937] [chk] 52 快照 hwnd=00300294 name=[�Զ��糡] chk=0 en=0
+[326170937] [chk] 53 快照 hwnd=00730422 name=[��ħ����] chk=0 en=0
+[326171203] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[326171250] [chk] battle checks ini=0/0 -> chk=0/0
+[326172937] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[326173265] [chk] battle checks ini=0/0 -> chk=0/0
+[326576171] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[326576171] [linepos] hook 0x47A12D -> (215,165) stub=005d0000  x1=85 y1=165 start=5 line=1
+[326576171] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[326576171] [Loader] 单步热键: 钩子已装 hook=3b9c0899 (只对本实例前台生效)
+[326577281] [chk] 52 快照 hwnd=004e064c name=[�Զ��糡] chk=0 en=0
+[326577281] [chk] 53 快照 hwnd=00900848 name=[��ħ����] chk=0 en=0
+[326577562] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[326577609] [chk] battle checks ini=0/0 -> chk=0/0
+[326579281] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[326579609] [chk] battle checks ini=0/0 -> chk=-1/-1
+[326584156] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[326584156] [linepos] hook 0x47A12D -> (215,165) stub=00660000  x1=85 y1=165 start=5 line=1
+[326584156] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[326584156] [Loader] 单步热键: 钩子已装 hook=02fd0cad (只对本实例前台生效)
+[326585312] [chk] 52 快照 hwnd=006d0708 name=[�Զ��糡] chk=0 en=0
+[326585312] [chk] 53 快照 hwnd=009004b8 name=[��ħ����] chk=0 en=0
+[326585546] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[326585546] [chk] battle checks ini=0/0 -> chk=0/0
+[326587359] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[326587546] [chk] battle checks ini=0/0 -> chk=0/0
+[327215906] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327215906] [linepos] hook 0x47A12D -> (215,165) stub=00740000  x1=85 y1=165 start=5 line=1
+[327215921] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327215921] [Loader] 单步热键: 钩子已装 hook=06050ce5 (只对本实例前台生效)
+[327217015] [chk] 52 快照 hwnd=01220578 name=[�Զ��糡] chk=0 en=0
+[327217015] [chk] 53 快照 hwnd=002907de name=[��ħ����] chk=0 en=0
+[327217250] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327217250] [chk] battle checks ini=0/0 -> chk=0/0
+[327219031] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327219265] [chk] battle checks ini=0/0 -> chk=0/0
+[327247765] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327247765] [linepos] hook 0x47A12D -> (215,165) stub=00700000  x1=85 y1=165 start=5 line=1
+[327247765] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327247765] [Loader] 单步热键: 钩子已装 hook=00a60c55 (只对本实例前台生效)
+[327248859] [chk] 52 快照 hwnd=00540788 name=[�Զ��糡] chk=0 en=0
+[327248859] [chk] 53 快照 hwnd=010007b8 name=[��ħ����] chk=0 en=0
+[327249093] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327249093] [chk] battle checks ini=0/0 -> chk=0/0
+[327250859] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327251093] [chk] battle checks ini=0/0 -> chk=0/0
+[327281859] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327281859] [linepos] hook 0x47A12D -> (215,165) stub=00850000  x1=85 y1=165 start=5 line=1
+[327281859] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327281859] [Loader] 单步热键: 钩子已装 hook=1fea0759 (只对本实例前台生效)
+[327282953] [chk] 52 快照 hwnd=00bc050a name=[�Զ��糡] chk=0 en=0
+[327282953] [chk] 53 快照 hwnd=00d1077e name=[��ħ����] chk=0 en=0
+[327283187] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327283234] [chk] battle checks ini=0/0 -> chk=0/0
+[327284953] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327285234] [chk] battle checks ini=0/0 -> chk=0/0
+[327341625] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327341625] [linepos] hook 0x47A12D -> (215,165) stub=005a0000  x1=85 y1=165 start=5 line=1
+[327341625] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327341625] [Loader] 单步热键: 钩子已装 hook=1b7e0b53 (只对本实例前台生效)
+[327342781] [chk] 52 快照 hwnd=00400678 name=[�Զ��糡] chk=0 en=0
+[327342781] [chk] 53 快照 hwnd=0142053a name=[��ħ����] chk=0 en=0
+[327343015] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327343015] [chk] battle checks ini=0/0 -> chk=0/0
+[327344781] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327345031] [chk] battle checks ini=0/0 -> chk=0/0
+[327371515] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327371515] [linepos] hook 0x47A12D -> (215,165) stub=009e0000  x1=85 y1=165 start=5 line=1
+[327371515] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327371515] [Loader] 单步热键: 钩子已装 hook=05a00d6f (只对本实例前台生效)
+[327372640] [chk] 52 快照 hwnd=006a0752 name=[�Զ��糡] chk=0 en=0
+[327372640] [chk] 53 快照 hwnd=01080572 name=[��ħ����] chk=0 en=0
+[327372906] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327372921] [chk] battle checks ini=0/0 -> chk=0/0
+[327374640] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327374968] [chk] battle checks ini=0/0 -> chk=0/0
+[327480921] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327480921] [linepos] hook 0x47A12D -> (215,165) stub=00730000  x1=85 y1=165 start=5 line=1
+[327480921] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327480921] [Loader] 单步热键: 钩子已装 hook=01a60e21 (只对本实例前台生效)
+[327482140] [chk] 52 快照 hwnd=0060056a name=[�Զ��糡] chk=0 en=0
+[327482140] [chk] 53 快照 hwnd=0144053a name=[��ħ����] chk=0 en=0
+[327482390] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327482390] [chk] battle checks ini=0/0 -> chk=0/0
+[327484156] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327484390] [chk] battle checks ini=0/0 -> chk=0/0
+[327506187] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327506187] [linepos] hook 0x47A12D -> (215,165) stub=006d0000  x1=85 y1=165 start=5 line=1
+[327506203] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327506203] [Loader] 单步热键: 钩子已装 hook=0b7505b1 (只对本实例前台生效)
+[327507328] [chk] 52 快照 hwnd=01b30ae2 name=[�Զ��糡] chk=0 en=0
+[327507328] [chk] 53 快照 hwnd=010a0572 name=[��ħ����] chk=0 en=0
+[327507562] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327507562] [chk] battle checks ini=0/0 -> chk=0/0
+[327535687] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327535687] [linepos] hook 0x47A12D -> (215,165) stub=00630000  x1=85 y1=165 start=5 line=1
+[327535687] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327535687] [Loader] 单步热键: 钩子已装 hook=35da0c4d (只对本实例前台生效)
+[327536765] [chk] 52 快照 hwnd=003e07fc name=[�Զ��糡] chk=0 en=0
+[327536765] [chk] 53 快照 hwnd=007505b0 name=[��ħ����] chk=0 en=0
+[327537000] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327537000] [chk] battle checks ini=0/0 -> chk=0/0
+[327538765] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327539015] [chk] battle checks ini=0/0 -> chk=0/0
+[327557718] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327557718] [linepos] hook 0x47A12D -> (215,165) stub=00680000  x1=85 y1=165 start=5 line=1
+[327557718] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327557718] [Loader] 单步热键: 钩子已装 hook=d8b90bf3 (只对本实例前台生效)
+[327558812] [chk] 52 快照 hwnd=009e0810 name=[�Զ��糡] chk=0 en=0
+[327558812] [chk] 53 快照 hwnd=005e07a0 name=[��ħ����] chk=0 en=0
+[327559046] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327559046] [chk] battle checks ini=0/0 -> chk=0/0
+[327560812] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327561062] [chk] battle checks ini=0/0 -> chk=0/0
+[327615281] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327615296] [linepos] hook 0x47A12D -> (365,285) stub=00680000  x1=85 y1=165 start=5 line=1
+[327615296] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327615296] [Loader] 单步热键: 钩子已装 hook=02a60c3d (只对本实例前台生效)
+[327616359] [chk] 52 快照 hwnd=005308a6 name=[�Զ��糡] chk=0 en=0
+[327616359] [chk] 53 快照 hwnd=006b073a name=[��ħ����] chk=0 en=0
+[327616625] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327616671] [chk] battle checks ini=0/0 -> chk=0/0
+[327618359] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327624203] [okpos] okX=430 okY=260 -> 0x46F495=010401AE
+[327624203] [linepos] hook 0x47A12D -> (365,285) stub=006c0000  x1=85 y1=165 start=5 line=1
+[327624218] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327624218] [Loader] 单步热键: 钩子已装 hook=53ae0859 (只对本实例前台生效)
+[327625296] [chk] 52 快照 hwnd=015f04bc name=[�Զ��糡] chk=0 en=0
+[327625296] [chk] 53 快照 hwnd=003d026c name=[��ħ����] chk=0 en=0
+[327625562] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327625593] [chk] battle checks ini=0/0 -> chk=0/0
+[327627281] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327627609] [chk] battle checks ini=0/0 -> chk=0/0
+[327684671] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[327684671] [linepos] hook 0x47A12D -> (215,165) stub=00740000  x1=85 y1=165 start=5 line=1
+[327684671] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327684671] [Loader] 单步热键: 钩子已装 hook=18fc04a7 (只对本实例前台生效)
+[327685750] [chk] 52 快照 hwnd=002a08c8 name=[�Զ��糡] chk=0 en=0
+[327685750] [chk] 53 快照 hwnd=00600192 name=[��ħ����] chk=0 en=0
+[327686000] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327686046] [chk] battle checks ini=0/0 -> chk=0/0
+[327687750] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[327688062] [chk] battle checks ini=0/0 -> chk=0/0
+[327782093] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[327782093] [linepos] hook 0x47A12D -> (215,165) stub=006c0000  x1=85 y1=165 start=5 line=1
+[327782093] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[327782093] [Loader] 单步热键: 钩子已装 hook=069f0775 (只对本实例前台生效)
+[327783250] [chk] 52 快照 hwnd=007a05b0 name=[�Զ��糡] chk=0 en=0
+[327783250] [chk] 53 快照 hwnd=004307fc name=[��ħ����] chk=0 en=0
+[327783531] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[327783562] [chk] battle checks ini=0/0 -> chk=0/0
+[327785265] [chk] four ini 1/1/1/0 -> chk 1/1/1/0
+[327785562] [chk] battle checks ini=0/0 -> chk=0/0
+[328305031] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[328305031] [linepos] hook 0x47A12D -> (215,165) stub=00710000  x1=85 y1=165 start=5 line=1
+[328305031] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[328305031] [Loader] 单步热键: 钩子已装 hook=04470c79 (只对本实例前台生效)
+[328306156] [chk] 52 快照 hwnd=003108aa name=[�Զ��糡] chk=0 en=0
+[328306156] [chk] 53 快照 hwnd=00ae06d2 name=[��ħ����] chk=0 en=0
+[328306437] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[328306453] [chk] battle checks ini=0/0 -> chk=0/0
+[328308171] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[328308468] [chk] battle checks ini=0/0 -> chk=0/0
+[330759140] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[330759140] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[330759140] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[330759140] [Loader] 单步热键: 钩子已装 hook=19eb0c3d (只对本实例前台生效)
+[330760281] [chk] 52 快照 hwnd=002a033c name=[�Զ��糡] chk=0 en=0
+[330760281] [chk] 53 快照 hwnd=0055085a name=[��ħ����] chk=0 en=0
+[330760515] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[330760562] [chk] battle checks ini=0/0 -> chk=0/0
+[330762296] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[330762578] [chk] battle checks ini=0/0 -> chk=0/0
+[330802718] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[330802718] [linepos] hook 0x47A12D -> (215,165) stub=00770000  x1=85 y1=165 start=5 line=1
+[330802718] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[330802718] [Loader] 单步热键: 钩子已装 hook=3184095d (只对本实例前台生效)
+[330803859] [chk] 52 快照 hwnd=002b0334 name=[�Զ��糡] chk=0 en=0
+[330803859] [chk] 53 快照 hwnd=006d04dc name=[��ħ����] chk=0 en=0
+[330804140] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[330804171] [chk] battle checks ini=0/0 -> chk=0/0
+[330805875] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[330806187] [chk] battle checks ini=0/0 -> chk=0/0
+[331264968] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[331264968] [linepos] hook 0x47A12D -> (215,165) stub=00610000  x1=85 y1=165 start=5 line=1
+[331264968] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[331264968] [Loader] 单步热键: 钩子已装 hook=3dfc0e5d (只对本实例前台生效)
+[331266109] [chk] 52 快照 hwnd=006607a0 name=[�Զ��糡] chk=0 en=0
+[331266109] [chk] 53 快照 hwnd=018205ae name=[��ħ����] chk=0 en=0
+[331266390] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[331266437] [chk] battle checks ini=0/0 -> chk=0/0
+[331268109] [chk] four ini 0/1/1/0 -> chk 0/1/1/0
+[331268437] [chk] battle checks ini=0/0 -> chk=0/0
+[331535125] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[331535125] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[331535125] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[331535125] [Loader] 单步热键: 钩子已装 hook=04d90c8d (只对本实例前台生效)
+[331536265] [chk] 52 快照 hwnd=01330474 name=[�Զ��糡] chk=0 en=0
+[331536265] [chk] 53 快照 hwnd=005907be name=[��ħ����] chk=0 en=0
+[331536500] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[331536546] [chk] battle checks ini=0/0 -> chk=0/0
+[331538250] [chk] four ini 0/1/1/0 -> chk 0/1/1/0
+[331538546] [chk] battle checks ini=0/0 -> chk=0/0
+[338465421] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[338465421] [linepos] hook 0x47A12D -> (215,165) stub=00820000  x1=85 y1=165 start=5 line=1
+[338465421] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[338465421] [Loader] 单步热键: 钩子已装 hook=02280b1d (只对本实例前台生效)
+[338466546] [chk] 52 快照 hwnd=00cc0472 name=[�Զ��糡] chk=0 en=0
+[338466546] [chk] 53 快照 hwnd=002d093a name=[��ħ����] chk=0 en=0
+[338468562] [chk] four ini 0/1/1/0 -> chk 0/1/1/0
+[338520859] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[338520859] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[338520859] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[338520859] [Loader] 单步热键: 钩子已装 hook=258d05a9 (只对本实例前台生效)
+[338521953] [chk] 52 快照 hwnd=006907a0 name=[�Զ��糡] chk=0 en=0
+[338521953] [chk] 53 快照 hwnd=00750900 name=[��ħ����] chk=0 en=0
+[338523968] [chk] four ini 0/1/1/0 -> chk 0/1/1/0
+[345937890] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[345937890] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[345937890] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[345937890] [Loader] 单步热键: 钩子已装 hook=45810afd (只对本实例前台生效)
+[345939031] [chk] 52 快照 hwnd=00e10808 name=[�Զ��糡] chk=0 en=0
+[345939031] [chk] 53 快照 hwnd=001208e6 name=[��ħ����] chk=0 en=0
+[345941046] [chk] four ini 0/1/1/0 -> chk 0/1/1/0
+[347156703] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[347156703] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[347156703] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[347156703] [Loader] 单步热键: 钩子已装 hook=2d420b0b (只对本实例前台生效)
+[347157812] [chk] 52 快照 hwnd=00700860 name=[�Զ��糡] chk=0 en=0
+[347157812] [chk] 53 快照 hwnd=007308a0 name=[��ħ����] chk=0 en=0
+[347159812] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[348116609] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[348116609] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[348116609] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[348116609] [Loader] 单步热键: 钩子已装 hook=a27008ef (只对本实例前台生效)
+[348117656] [chk] 52 快照 hwnd=005206ea name=[�Զ��糡] chk=0 en=0
+[348117656] [chk] 53 快照 hwnd=00b607b0 name=[��ħ����] chk=0 en=0
+[348119671] [chk] four ini 1/1/1/0 -> chk 1/1/1/0
+[348333484] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[348333484] [linepos] hook 0x47A12D -> (215,165) stub=02310000  x1=85 y1=165 start=5 line=1
+[348333500] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[348333500] [Loader] 单步热键: 钩子已装 hook=032c0863 (只对本实例前台生效)
+[348334546] [chk] 52 快照 hwnd=002f085e name=[�Զ��糡] chk=0 en=0
+[348334546] [chk] 53 快照 hwnd=00720860 name=[��ħ����] chk=0 en=0
+[348336546] [chk] four ini 1/1/1/0 -> chk 1/1/1/0
+[351689015] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[351689031] [linepos] hook 0x47A12D -> (215,165) stub=02000000  x1=85 y1=165 start=5 line=1
+[351689031] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[351689031] [Loader] 单步热键: 钩子已装 hook=1d43047d (只对本实例前台生效)
+[351690171] [chk] 52 快照 hwnd=006d07dc name=[�Զ��糡] chk=0 en=0
+[351690171] [chk] 53 快照 hwnd=004808c8 name=[��ħ����] chk=0 en=0
+[351692171] [chk] four ini 1/1/1/0 -> chk 1/1/1/0
+[362584250] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[362584250] [linepos] hook 0x47A12D -> (215,165) stub=006d0000  x1=85 y1=165 start=5 line=1
+[362584250] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[362584250] [Loader] 单步热键: 钩子已装 hook=6e5f0a8d (只对本实例前台生效)
+[362585312] [chk] 52 快照 hwnd=00400538 name=[�Զ��糡] chk=0 en=0
+[362585312] [chk] 53 快照 hwnd=006b07a8 name=[��ħ����] chk=0 en=0
+[362587328] [chk] four ini 1/1/1/0 -> chk 1/1/1/0
+[362865265] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[362865281] [linepos] hook 0x47A12D -> (215,165) stub=00610000  x1=85 y1=165 start=5 line=1
+[362865281] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[362865281] [Loader] 单步热键: 钩子已装 hook=8ca20859 (只对本实例前台生效)
+[362866421] [chk] 52 快照 hwnd=0032085e name=[�Զ��糡] chk=0 en=0
+[362866421] [chk] 53 快照 hwnd=00c40844 name=[��ħ����] chk=0 en=0
+[362868421] [chk] four ini 1/1/1/0 -> chk 1/1/1/0
+[362880890] [btn] click: logged=0 user=[pub] hwnd=00f00828 btn=00f00828 at=843,379 cls=Button
+[362880890] open: busy=0 logged=0
+[362880890] create: auto=0 rem=1
+[362880906] [login] WM_COMMAND id=11 busy=0
+[362880906] [login] WM_COMMAND id=11 busy=0
+[362880906] [login] WM_COMMAND id=12 busy=0
+[362880906] [login] WM_COMMAND id=12 busy=0
+[362880906] [login] WM_COMMAND id=12 busy=0
+[362881484] [login] WM_COMMAND id=12 busy=0
+[362881578] [login] WM_COMMAND id=1 busy=0
+[362881593] [login] click ok: userlen=3 passlen=9
+[362881593] [login] worker start user=pub
+[362881625] [login] worker rc=0 msg=
+[362881625] [login] WM_LUNA_LOGIN_DONE rc=0
+[362881640] [login] WM_COMMAND id=12 busy=0
+[362881640] [login] WM_COMMAND id=12 busy=0
+[362881640] [login] WM_COMMAND id=11 busy=0
+[362881640] [login] WM_COMMAND id=11 busy=0
+[362881640] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[362881640] [chk] battle checks ini=0/0 -> chk=0/0
+[362883640] [chk] battle checks ini=0/0 -> chk=0/0
+[363349203] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[363349203] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[363349203] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[363349203] [Loader] 单步热键: 钩子已装 hook=17d70c6f (只对本实例前台生效)
+[363350468] [chk] 52 快照 hwnd=00f10828 name=[�Զ��糡] chk=0 en=0
+[363350468] [chk] 53 快照 hwnd=0147082a name=[��ħ����] chk=0 en=0
+[363350703] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[363350703] [chk] battle checks ini=0/0 -> chk=0/0
+[363352484] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[363352718] [chk] battle checks ini=0/0 -> chk=0/0
+[363765859] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[363765859] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[363765859] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[363765859] [Loader] 单步热键: 钩子已装 hook=3408095d (只对本实例前台生效)
+[363767125] [chk] 52 快照 hwnd=0096072c name=[�Զ��糡] chk=0 en=0
+[363767125] [chk] 53 快照 hwnd=00670726 name=[��ħ����] chk=0 en=0
+[363767375] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[363767375] [chk] battle checks ini=0/0 -> chk=0/0
+[364126906] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[364126906] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[364126906] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[364126906] [Loader] 单步热键: 钩子已装 hook=340d095d (只对本实例前台生效)
+[364133593] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[364133593] [linepos] hook 0x47A12D -> (215,165) stub=006c0000  x1=85 y1=165 start=5 line=1
+[364133593] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[364133593] [Loader] 单步热键: 钩子已装 hook=7ee905a5 (只对本实例前台生效)
+[364134671] [chk] 52 快照 hwnd=01c40402 name=[�Զ��糡] chk=0 en=0
+[364134671] [chk] 53 快照 hwnd=00be0674 name=[��ħ����] chk=0 en=0
+[364134906] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[364134906] [chk] battle checks ini=0/0 -> chk=0/0
+[364136671] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[364136921] [chk] battle checks ini=0/0 -> chk=0/0
+[364166750] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[364166750] [linepos] hook 0x47A12D -> (215,165) stub=006e0000  x1=85 y1=165 start=5 line=1
+[364166750] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[364166750] [Loader] 单步热键: 钩子已装 hook=289c07fd (只对本实例前台生效)
+[364239421] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[364239421] [linepos] hook 0x47A12D -> (215,165) stub=005f0000  x1=85 y1=165 start=5 line=1
+[364239437] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[364239437] [Loader] 单步热键: 钩子已装 hook=64120bfd (只对本实例前台生效)
+[364288671] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[364288671] [linepos] hook 0x47A12D -> (215,165) stub=00710000  x1=85 y1=165 start=5 line=1
+[364288671] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[364288671] [Loader] 单步热键: 钩子已装 hook=0b94033d (只对本实例前台生效)
+[364346093] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[364346093] [linepos] hook 0x47A12D -> (215,165) stub=020c0000  x1=85 y1=165 start=5 line=1
+[364346093] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[364346093] [Loader] 单步热键: 钩子已装 hook=05350d3b (只对本实例前台生效)
+[364439859] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[364439859] [linepos] hook 0x47A12D -> (215,165) stub=02310000  x1=85 y1=165 start=5 line=1
+[364439859] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[364439859] [Loader] 单步热键: 钩子已装 hook=04520337 (只对本实例前台生效)
+[364440921] [chk] 52 快照 hwnd=00780446 name=[�Զ��糡] chk=0 en=0
+[364440921] [chk] 53 快照 hwnd=01550532 name=[��ħ����] chk=0 en=0
+[364441156] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[364441171] [chk] battle checks ini=0/0 -> chk=0/0
+[364442937] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[364443187] [chk] battle checks ini=0/0 -> chk=0/0
+[365098296] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[365098296] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[365098296] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[365098296] [Loader] 单步热键: 钩子已装 hook=36d90ddd (只对本实例前台生效)
+[365099453] [chk] 52 快照 hwnd=00ae0482 name=[�Զ��糡] chk=0 en=0
+[365099453] [chk] 53 快照 hwnd=007b00a6 name=[��ħ����] chk=0 en=0
+[365099687] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[365099687] [chk] battle checks ini=0/0 -> chk=0/0
+[365101468] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[365101687] [chk] battle checks ini=0/0 -> chk=0/0
+[365134390] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[365134390] [linepos] hook 0x47A12D -> (215,165) stub=008e0000  x1=85 y1=165 start=5 line=1
+[365134390] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[365134390] [Loader] 单步热键: 钩子已装 hook=398d0b1f (只对本实例前台生效)
+[365135687] [chk] 52 快照 hwnd=00c20694 name=[�Զ��糡] chk=0 en=0
+[365135687] [chk] 53 快照 hwnd=0105099a name=[��ħ����] chk=0 en=0
+[365135953] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[365135953] [chk] battle checks ini=0/0 -> chk=0/0
+[365137703] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[365137953] [chk] battle checks ini=0/0 -> chk=0/0
+[365206203] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[365206203] [linepos] hook 0x47A12D -> (215,165) stub=00720000  x1=85 y1=165 start=5 line=1
+[365206203] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[365206203] [Loader] 单步热键: 钩子已装 hook=477b05b9 (只对本实例前台生效)
+[365207312] [chk] 52 快照 hwnd=01bd034c name=[�Զ��糡] chk=0 en=0
+[365207312] [chk] 53 快照 hwnd=01570532 name=[��ħ����] chk=0 en=0
+[365207546] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[365207562] [chk] battle checks ini=0/0 -> chk=0/0
+[365209312] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[365209562] [chk] battle checks ini=0/0 -> chk=0/0
+[365576343] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[365576343] [linepos] hook 0x47A12D -> (215,165) stub=00600000  x1=85 y1=165 start=5 line=1
+[365576343] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[365576343] [Loader] 单步热键: 钩子已装 hook=03e90e63 (只对本实例前台生效)
+[365577468] [chk] 52 快照 hwnd=00870636 name=[�Զ��糡] chk=0 en=0
+[365577468] [chk] 53 快照 hwnd=00a30638 name=[��ħ����] chk=0 en=0
+[365577718] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[365577718] [chk] battle checks ini=0/0 -> chk=0/0
+[365579484] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[365579718] [chk] battle checks ini=0/0 -> chk=0/0
+[365956796] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[365956796] [linepos] hook 0x47A12D -> (215,165) stub=00720000  x1=85 y1=165 start=5 line=1
+[365956796] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[365956796] [Loader] 单步热键: 钩子已装 hook=ca9c08c9 (只对本实例前台生效)
+[365957859] [chk] 52 快照 hwnd=01590532 name=[�Զ��糡] chk=0 en=0
+[365957875] [chk] 53 快照 hwnd=00bb044a name=[��ħ����] chk=0 en=0
+[365958093] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[365958109] [chk] battle checks ini=0/0 -> chk=0/0
+[365959875] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[365960109] [chk] battle checks ini=0/0 -> chk=0/0
+[366166046] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[366166046] [linepos] hook 0x47A12D -> (215,165) stub=00610000  x1=85 y1=165 start=5 line=1
+[366166046] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[366166046] [Loader] 单步热键: 钩子已装 hook=4aaf086d (只对本实例前台生效)
+[366167125] [chk] 52 快照 hwnd=00f40706 name=[�Զ��糡] chk=0 en=0
+[366167125] [chk] 53 快照 hwnd=006a071c name=[��ħ����] chk=0 en=0
+[366167375] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[366167375] [chk] battle checks ini=0/0 -> chk=0/0
+[366169140] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[366169390] [chk] battle checks ini=0/0 -> chk=0/0
+[366335828] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[366335828] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[366335828] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[366335828] [Loader] 单步热键: 钩子已装 hook=48df0bb5 (只对本实例前台生效)
+[366336921] [chk] 52 快照 hwnd=00cb0694 name=[�Զ��糡] chk=0 en=0
+[366336921] [chk] 53 快照 hwnd=0056082c name=[��ħ����] chk=0 en=0
+[366337156] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[366337156] [chk] battle checks ini=0/0 -> chk=0/0
+[366338921] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[366339187] [chk] battle checks ini=0/0 -> chk=0/0
+[366726750] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[366726750] [linepos] hook 0x47A12D -> (215,165) stub=02100000  x1=85 y1=165 start=5 line=1
+[366726750] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[366726750] [Loader] 单步热键: 钩子已装 hook=07500cb1 (只对本实例前台生效)
+[366727906] [chk] 52 快照 hwnd=012904fe name=[�Զ��糡] chk=0 en=0
+[366727921] [chk] 53 快照 hwnd=005f0436 name=[��ħ����] chk=0 en=0
+[366728171] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[366728171] [chk] battle checks ini=0/0 -> chk=0/0
+[366729937] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[366730187] [chk] battle checks ini=0/0 -> chk=0/0
+[366933593] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[366933593] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[366933593] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[366933593] [Loader] 单步热键: 钩子已装 hook=56b60873 (只对本实例前台生效)
+[366934687] [chk] 52 快照 hwnd=01d10402 name=[�Զ��糡] chk=0 en=0
+[366934687] [chk] 53 快照 hwnd=014f0474 name=[��ħ����] chk=0 en=0
+[366934921] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[366934937] [chk] battle checks ini=0/0 -> chk=0/0
+[366936687] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[366936937] [chk] battle checks ini=0/0 -> chk=0/0
+[367007687] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[367007687] [linepos] hook 0x47A12D -> (215,165) stub=00810000  x1=85 y1=165 start=5 line=1
+[367007687] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[367007687] [Loader] 单步热键: 钩子已装 hook=24f2069f (只对本实例前台生效)
+[367008734] [chk] 52 快照 hwnd=004a06bc name=[�Զ��糡] chk=0 en=0
+[367008734] [chk] 53 快照 hwnd=003c033a name=[��ħ����] chk=0 en=0
+[367008984] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[367008984] [chk] battle checks ini=0/0 -> chk=0/0
+[367010750] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[367011000] [chk] battle checks ini=0/0 -> chk=0/0
+[367082734] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[367082734] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[367082734] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[367082734] [Loader] 单步热键: 钩子已装 hook=031c0d01 (只对本实例前台生效)
+[367083875] [chk] 52 快照 hwnd=005b0538 name=[�Զ��糡] chk=0 en=0
+[367083875] [chk] 53 快照 hwnd=00ab0380 name=[��ħ����] chk=0 en=0
+[367084093] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[367084093] [chk] battle checks ini=0/0 -> chk=0/0
+[367085890] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[367086109] [chk] battle checks ini=0/0 -> chk=0/0
+[367210937] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[367210937] [linepos] hook 0x47A12D -> (215,165) stub=00700000  x1=85 y1=165 start=5 line=1
+[367210937] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[367210937] [Loader] 单步热键: 钩子已装 hook=0e0f0a19 (只对本实例前台生效)
+[367212078] [chk] 52 快照 hwnd=013b091e name=[�Զ��糡] chk=0 en=0
+[367212078] [chk] 53 快照 hwnd=00c00584 name=[��ħ����] chk=0 en=0
+[367212375] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[367212453] [chk] battle checks ini=0/0 -> chk=0/0
+[367214093] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[367214484] [chk] battle checks ini=0/0 -> chk=0/0
+[367706921] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[367706921] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[367706921] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[367706921] [Loader] 单步热键: 钩子已装 hook=a38f0c99 (只对本实例前台生效)
+[367708000] [chk] 52 快照 hwnd=00ec0500 name=[�Զ��糡] chk=0 en=0
+[367708000] [chk] 53 快照 hwnd=00c7029a name=[��ħ����] chk=0 en=0
+[367708250] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[367708250] [chk] battle checks ini=0/0 -> chk=0/0
+[367710015] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[367710265] [chk] battle checks ini=0/0 -> chk=0/0
+[367739671] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[367739671] [linepos] hook 0x47A12D -> (215,165) stub=00700000  x1=85 y1=165 start=5 line=1
+[367739671] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[367739671] [Loader] 单步热键: 钩子已装 hook=33570dc7 (只对本实例前台生效)
+[367740750] [chk] 52 快照 hwnd=00cd02c2 name=[�Զ��糡] chk=0 en=0
+[367740750] [chk] 53 快照 hwnd=008207e8 name=[��ħ����] chk=0 en=0
+[367741046] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[367741093] [chk] battle checks ini=0/0 -> chk=0/0
+[367742750] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[367743109] [chk] battle checks ini=0/0 -> chk=0/0
+[370175859] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[370175859] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[370175859] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[370175859] [Loader] 单步热键: 钩子已装 hook=4ad003dd (只对本实例前台生效)
+[370176953] [chk] 52 快照 hwnd=0053073e name=[�Զ��糡] chk=0 en=0
+[370176953] [chk] 53 快照 hwnd=007d0730 name=[��ħ����] chk=0 en=0
+[370177218] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[370177281] [chk] battle checks ini=0/0 -> chk=0/0
+[370178953] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[370179281] [chk] battle checks ini=0/0 -> chk=0/0
+[370201953] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[370201953] [linepos] hook 0x47A12D -> (215,165) stub=006a0000  x1=85 y1=165 start=5 line=1
+[370201953] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[370201953] [Loader] 单步热键: 钩子已装 hook=02dc02dd (只对本实例前台生效)
+[370203046] [chk] 52 快照 hwnd=00cf02c2 name=[�Զ��糡] chk=0 en=0
+[370203046] [chk] 53 快照 hwnd=008407e8 name=[��ħ����] chk=0 en=0
+[370203312] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[370203375] [chk] battle checks ini=0/0 -> chk=0/0
+[370205046] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[370205390] [chk] battle checks ini=0/0 -> chk=0/0
+[370642140] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[370642140] [linepos] hook 0x47A12D -> (215,165) stub=006f0000  x1=85 y1=165 start=5 line=1
+[370642140] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[370642140] [Loader] 单步热键: 钩子已装 hook=92550859 (只对本实例前台生效)
+[370643296] [chk] 52 快照 hwnd=007f0730 name=[�Զ��糡] chk=0 en=0
+[370643296] [chk] 53 快照 hwnd=010a0772 name=[��ħ����] chk=0 en=0
+[370643593] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[370643656] [chk] battle checks ini=0/0 -> chk=0/0
+[370645328] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[370645671] [chk] battle checks ini=0/0 -> chk=0/0
+[372905171] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[372905171] [linepos] hook 0x47A12D -> (215,165) stub=00710000  x1=85 y1=165 start=5 line=1
+[372905187] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[372905187] [Loader] 单步热键: 钩子已装 hook=185804cb (只对本实例前台生效)
+[372906328] [chk] 52 快照 hwnd=00c40658 name=[�Զ��糡] chk=0 en=0
+[372906328] [chk] 53 快照 hwnd=00590692 name=[��ħ����] chk=0 en=0
+[372906593] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[372906625] [chk] battle checks ini=0/0 -> chk=0/0
+[372908328] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[372908640] [chk] battle checks ini=0/0 -> chk=0/0
+[373076843] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[373076843] [linepos] hook 0x47A12D -> (215,165) stub=006e0000  x1=85 y1=165 start=5 line=1
+[373076843] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[373076843] [Loader] 单步热键: 钩子已装 hook=31fc0c13 (只对本实例前台生效)
+[373077953] [chk] 52 快照 hwnd=00ba0778 name=[�Զ��糡] chk=0 en=0
+[373077953] [chk] 53 快照 hwnd=00e10580 name=[��ħ����] chk=0 en=0
+[373078187] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[373078250] [chk] battle checks ini=0/0 -> chk=0/0
+[373079968] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[373080265] [chk] battle checks ini=0/0 -> chk=0/0
+[373180000] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[373180000] [linepos] hook 0x47A12D -> (215,165) stub=02110000  x1=85 y1=165 start=5 line=1
+[373180000] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[373180015] [Loader] 单步热键: 钩子已装 hook=0f380b37 (只对本实例前台生效)
+[373181312] [chk] 52 快照 hwnd=0039032a name=[�Զ��糡] chk=0 en=0
+[373181328] [chk] 53 快照 hwnd=007708f0 name=[��ħ����] chk=0 en=0
+[373183343] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[373215484] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[373215484] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[373215484] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[373215484] [Loader] 单步热键: 钩子已装 hook=4b44063b (只对本实例前台生效)
+[373216578] [chk] 52 快照 hwnd=00d80674 name=[�Զ��糡] chk=0 en=0
+[373216578] [chk] 53 快照 hwnd=00d604c8 name=[��ħ����] chk=0 en=0
+[373218593] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[373238296] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[373238296] [linepos] hook 0x47A12D -> (215,165) stub=00850000  x1=85 y1=165 start=5 line=1
+[373238296] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[373238296] [Loader] 单步热键: 钩子已装 hook=c3750ad3 (只对本实例前台生效)
+[373239406] [chk] 52 快照 hwnd=00bd0800 name=[�Զ��糡] chk=0 en=0
+[373239406] [chk] 53 快照 hwnd=008b07fc name=[��ħ����] chk=0 en=0
+[373241406] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[373664375] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[373664375] [linepos] hook 0x47A12D -> (215,165) stub=00610000  x1=85 y1=165 start=5 line=1
+[373664375] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[373664375] [Loader] 单步热键: 钩子已装 hook=22D20C3B (只对本实例前台生效)
+[373665484] [chk] 52 快照 hwnd=009E0760 name=[�Զ��糡] chk=0 en=0
+[373665484] [chk] 53 快照 hwnd=011B0772 name=[��ħ����] chk=0 en=0
+[373667500] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[373720703] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[373720703] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[373720703] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[373720703] [Loader] 单步热键: 钩子已装 hook=35580A2D (只对本实例前台生效)
+[373721843] [chk] 52 快照 hwnd=00E60694 name=[�Զ��糡] chk=0 en=0
+[373721843] [chk] 53 快照 hwnd=00BF06A4 name=[��ħ����] chk=0 en=0
+[373723843] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[373833234] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[373833234] [linepos] hook 0x47A12D -> (215,165) stub=00710000  x1=85 y1=165 start=5 line=1
+[373833234] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[373833234] [Loader] 单步热键: 钩子已装 hook=D3A20803 (只对本实例前台生效)
+[373834375] [chk] 52 快照 hwnd=008E0720 name=[�Զ��糡] chk=0 en=0
+[373834375] [chk] 53 快照 hwnd=00CF0708 name=[��ħ����] chk=0 en=0
+[373836375] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[373891515] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[373891515] [linepos] hook 0x47A12D -> (215,165) stub=00610000  x1=85 y1=165 start=5 line=1
+[373891515] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[373891515] [Loader] 单步热键: 钩子已装 hook=0E8902B7 (只对本实例前台生效)
+[373892578] [chk] 52 快照 hwnd=00C106A4 name=[�Զ��糡] chk=0 en=0
+[373892578] [chk] 53 快照 hwnd=01EE06B2 name=[��ħ����] chk=0 en=0
+[373894593] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[374808843] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[374808843] [linepos] hook 0x47A12D -> (215,165) stub=006d0000  x1=85 y1=165 start=5 line=1
+[374808859] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[374808859] [Loader] 单步热键: 钩子已装 hook=0f660863 (只对本实例前台生效)
+[374810046] [chk] 52 快照 hwnd=00ec02c2 name=[�Զ��糡] chk=0 en=0
+[374810046] [chk] 53 快照 hwnd=00b10756 name=[��ħ����] chk=0 en=0
+[374812046] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[374826203] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[374826203] [linepos] hook 0x47A12D -> (215,165) stub=00850000  x1=85 y1=165 start=5 line=1
+[374826203] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[374826203] [Loader] 单步热键: 钩子已装 hook=1c1d02ed (只对本实例前台生效)
+[374827265] [chk] 52 快照 hwnd=0083071c name=[�Զ��糡] chk=0 en=0
+[374827265] [chk] 53 快照 hwnd=007107de name=[��ħ����] chk=0 en=0
+[374829265] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[375288140] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[375288140] [linepos] hook 0x47A12D -> (215,165) stub=00680000  x1=85 y1=165 start=5 line=1
+[375288140] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[375288140] [Loader] 单步热键: 钩子已装 hook=183f0c6f (只对本实例前台生效)
+[375289328] [chk] 52 快照 hwnd=00a40760 name=[�Զ��糡] chk=0 en=0
+[375289328] [chk] 53 快照 hwnd=00f606f6 name=[��ħ����] chk=0 en=0
+[375291343] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[376023828] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[376023843] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[376023843] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[376023843] [Loader] 单步热键: 钩子已装 hook=0c670359 (只对本实例前台生效)
+[376024968] [chk] 52 快照 hwnd=005e06fa name=[�Զ��糡] chk=0 en=0
+[376024968] [chk] 53 快照 hwnd=017b06fc name=[��ħ����] chk=0 en=0
+[376026968] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[376395625] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[376395625] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[376395625] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[376395625] [Loader] 单步热键: 钩子已装 hook=214f03e5 (只对本实例前台生效)
+[376396687] [chk] 52 快照 hwnd=00ed0694 name=[�Զ��糡] chk=0 en=0
+[376396687] [chk] 53 快照 hwnd=00c606a4 name=[��ħ����] chk=0 en=0
+[376398703] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[377213218] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[377213218] [linepos] hook 0x47A12D -> (215,165) stub=02310000  x1=85 y1=165 start=5 line=1
+[377213218] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[377213218] [Loader] 单步热键: 钩子已装 hook=39750591 (只对本实例前台生效)
+[377214281] [chk] 52 快照 hwnd=00650672 name=[�Զ��糡] chk=0 en=0
+[377214281] [chk] 53 快照 hwnd=00830678 name=[��ħ����] chk=0 en=0
+[377216281] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[403231781] [btn] click: logged=0 user=[pub] hwnd=00f50952 btn=00f50952 at=832,377 cls=Button
+[403231781] open: busy=0 logged=0
+[403231781] create: auto=0 rem=1
+[403231796] [login] WM_COMMAND id=11 busy=0
+[403231796] [login] WM_COMMAND id=11 busy=0
+[403231796] [login] WM_COMMAND id=12 busy=0
+[403231796] [login] WM_COMMAND id=12 busy=0
+[403231796] [login] WM_COMMAND id=12 busy=0
+[403232468] [login] WM_COMMAND id=12 busy=0
+[403232562] [login] WM_COMMAND id=1 busy=0
+[403232562] [login] click ok: userlen=3 passlen=9
+[403232562] [login] worker start user=pub
+[403232609] [login] worker rc=0 msg=
+[403232609] [login] WM_LUNA_LOGIN_DONE rc=0
+[403232609] [login] WM_COMMAND id=12 busy=0
+[403232609] [login] WM_COMMAND id=12 busy=0
+[403232609] [login] WM_COMMAND id=11 busy=0
+[403232609] [login] WM_COMMAND id=11 busy=0
+[403232609] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[403232625] [chk] battle checks ini=0/0 -> chk=0/0
+[403234625] [chk] battle checks ini=0/0 -> chk=0/0
+[404229000] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[404229015] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[404229015] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[404229015] [Loader] 单步热键: 钩子已装 hook=32aa08e7 (只对本实例前台生效)
+[404340140] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[404340140] [linepos] hook 0x47A12D -> (215,165) stub=006b0000  x1=85 y1=165 start=5 line=1
+[404340140] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[404340140] [Loader] 单步热键: 钩子已装 hook=13620d4f (只对本实例前台生效)
+[404341328] [chk] 52 快照 hwnd=00b80726 name=[�Զ��糡] chk=0 en=0
+[404341328] [chk] 53 快照 hwnd=0070072e name=[��ħ����] chk=0 en=0
+[404341593] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[404341625] [chk] battle checks ini=0/0 -> chk=0/0
+[404343343] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[404343640] [chk] battle checks ini=0/0 -> chk=0/0
+[404625640] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[404625640] [linepos] hook 0x47A12D -> (215,165) stub=006c0000  x1=85 y1=165 start=5 line=1
+[404625640] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[404625640] [Loader] 单步热键: 钩子已装 hook=40b60b53 (只对本实例前台生效)
+[404626781] [chk] 52 快照 hwnd=01f704b0 name=[�Զ��糡] chk=0 en=0
+[404626781] [chk] 53 快照 hwnd=0054032a name=[��ħ����] chk=0 en=0
+[404627062] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[404627109] [chk] battle checks ini=0/0 -> chk=0/0
+[404628796] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[404629125] [chk] battle checks ini=0/0 -> chk=0/0
+[405136671] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[405136671] [linepos] hook 0x47A12D -> (215,165) stub=00610000  x1=85 y1=165 start=5 line=1
+[405136671] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[405136671] [Loader] 单步热键: 钩子已装 hook=eef008ef (只对本实例前台生效)
+[405137796] [chk] 52 快照 hwnd=00c8063a name=[�Զ��糡] chk=0 en=0
+[405137796] [chk] 53 快照 hwnd=00ca06a4 name=[��ħ����] chk=0 en=0
+[405138093] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[405138140] [chk] battle checks ini=0/0 -> chk=0/0
+[405139812] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[405140140] [chk] battle checks ini=0/0 -> chk=0/0
+[423994531] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[423994531] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[423994531] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[423994531] [Loader] 单步热键: 钩子已装 hook=1e2a0863 (只对本实例前台生效)
+[423995687] [chk] 52 快照 hwnd=01660292 name=[�Զ��糡] chk=0 en=0
+[423995687] [chk] 53 快照 hwnd=01850572 name=[��ħ����] chk=0 en=0
+[423997687] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[424003890] [btn] click: logged=0 user=[pub] hwnd=00d90278 btn=00d90278 at=834,377 cls=Button
+[424003890] open: busy=0 logged=0
+[424003890] create: auto=0 rem=1
+[424003890] [login] WM_COMMAND id=11 busy=0
+[424003890] [login] WM_COMMAND id=11 busy=0
+[424003906] [login] WM_COMMAND id=12 busy=0
+[424003906] [login] WM_COMMAND id=12 busy=0
+[424003906] [login] WM_COMMAND id=12 busy=0
+[424004500] [login] WM_COMMAND id=12 busy=0
+[424004562] [login] WM_COMMAND id=14 busy=0
+[424004921] [login] WM_COMMAND id=1 busy=0
+[424004921] [login] click ok: userlen=3 passlen=9
+[424004921] [login] worker start user=pub
+[424004953] [login] worker rc=0 msg=
+[424004953] [login] WM_LUNA_LOGIN_DONE rc=0
+[424004968] [login] WM_COMMAND id=12 busy=0
+[424004968] [login] WM_COMMAND id=12 busy=0
+[424004968] [login] WM_COMMAND id=11 busy=0
+[424004968] [login] WM_COMMAND id=11 busy=0
+[424004968] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[424004968] [chk] battle checks ini=0/0 -> chk=0/0
+[424006984] [chk] battle checks ini=0/0 -> chk=0/0
+[424355765] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[424355765] [linepos] hook 0x47A12D -> (215,165) stub=006b0000  x1=85 y1=165 start=5 line=1
+[424355765] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[424355765] [Loader] 单步热键: 钩子已装 hook=741b0cd9 (只对本实例前台生效)
+[424356828] [chk] 52 快照 hwnd=0159079a name=[�Զ��糡] chk=0 en=0
+[424356828] [chk] 53 快照 hwnd=0105027c name=[��ħ����] chk=0 en=0
+[424357093] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[424357125] [chk] battle checks ini=0/0 -> chk=0/0
+[424358828] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[424359140] [chk] battle checks ini=0/0 -> chk=0/0
+[424719468] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[424719468] [linepos] hook 0x47A12D -> (215,165) stub=00720000  x1=85 y1=165 start=5 line=1
+[424719468] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[424719468] [Loader] 单步热键: 钩子已装 hook=57f60297 (只对本实例前台生效)
+[424720515] [chk] 52 快照 hwnd=007106e2 name=[�Զ��糡] chk=0 en=0
+[424720515] [chk] 53 快照 hwnd=00dd06ae name=[��ħ����] chk=0 en=0
+[424720796] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[424720828] [chk] battle checks ini=0/0 -> chk=0/0
+[424722531] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[424722843] [chk] battle checks ini=0/0 -> chk=0/0
+[425061625] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[425061625] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[425061625] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[425061625] [Loader] 单步热键: 钩子已装 hook=23c70373 (只对本实例前台生效)
+[425062656] [chk] 52 快照 hwnd=00f80788 name=[�Զ��糡] chk=0 en=0
+[425062656] [chk] 53 快照 hwnd=007c07de name=[��ħ����] chk=0 en=0
+[425062937] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[425063000] [chk] battle checks ini=0/0 -> chk=0/0
+[425064671] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[425065000] [chk] battle checks ini=0/0 -> chk=0/0
+[425423343] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[425423343] [linepos] hook 0x47A12D -> (215,165) stub=00590000  x1=85 y1=165 start=5 line=1
+[425423343] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[425423343] [Loader] 单步热键: 钩子已装 hook=17200369 (只对本实例前台生效)
+[425424390] [chk] 52 快照 hwnd=00de0708 name=[�Զ��糡] chk=0 en=0
+[425424390] [chk] 53 快照 hwnd=009d0720 name=[��ħ����] chk=0 en=0
+[425424671] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[425424718] [chk] battle checks ini=0/0 -> chk=0/0
+[425426406] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[425426734] [chk] battle checks ini=0/0 -> chk=0/0
+[426724187] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[426724187] [linepos] hook 0x47A12D -> (215,165) stub=005a0000  x1=85 y1=165 start=5 line=1
+[426724187] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[426724187] [Loader] 单步热键: 钩子已装 hook=aff50977 (只对本实例前台生效)
+[426725218] [chk] 52 快照 hwnd=007b07e4 name=[�Զ��糡] chk=0 en=0
+[426725218] [chk] 53 快照 hwnd=011607d8 name=[��ħ����] chk=0 en=0
+[426725484] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[426725546] [chk] battle checks ini=0/0 -> chk=0/0
+[426727234] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[426727562] [chk] battle checks ini=0/0 -> chk=0/0
+[427241500] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[427241500] [linepos] hook 0x47A12D -> (215,165) stub=009f0000  x1=85 y1=165 start=5 line=1
+[427241500] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[427241500] [Loader] 单步热键: 钩子已装 hook=2bd7078b (只对本实例前台生效)
+[427242546] [chk] 52 快照 hwnd=00b2076a name=[�Զ��糡] chk=0 en=0
+[427242546] [chk] 53 快照 hwnd=00f40794 name=[��ħ����] chk=0 en=0
+[427242812] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[427242875] [chk] battle checks ini=0/0 -> chk=0/0
+[427244546] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[427244875] [chk] battle checks ini=0/0 -> chk=0/0
+[427604281] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[427604281] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[427604281] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[427768156] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[427768156] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[427768156] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[427768156] [Loader] 单步热键: 钩子已装 hook=159c0511 (只对本实例前台生效)
+[427769234] [chk] 52 快照 hwnd=010b027c name=[�Զ��糡] chk=0 en=0
+[427769234] [chk] 53 快照 hwnd=015f079a name=[��ħ����] chk=0 en=0
+[427769515] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[427769562] [chk] battle checks ini=0/0 -> chk=0/0
+[427771250] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[427771562] [chk] battle checks ini=0/0 -> chk=0/0
+[428153250] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[428153250] [linepos] hook 0x47A12D -> (215,165) stub=006c0000  x1=85 y1=165 start=5 line=1
+[428153250] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[428153250] [Loader] 单步热键: 钩子已装 hook=0bb4035d (只对本实例前台生效)
+[428154359] [chk] 52 快照 hwnd=00b20782 name=[�Զ��糡] chk=0 en=0
+[428154359] [chk] 53 快照 hwnd=008406be name=[��ħ����] chk=0 en=0
+[428154640] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[428154687] [chk] battle checks ini=0/0 -> chk=0/0
+[428156359] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[428156687] [chk] battle checks ini=0/0 -> chk=0/0
+[428749703] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[428749703] [linepos] hook 0x47A12D -> (215,165) stub=006e0000  x1=85 y1=165 start=5 line=1
+[428749703] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[428749703] [Loader] 单步热键: 钩子已装 hook=485e0dc7 (只对本实例前台生效)
+[428750812] [chk] 52 快照 hwnd=007906e4 name=[�Զ��糡] chk=0 en=0
+[428750812] [chk] 53 快照 hwnd=00aa06f2 name=[��ħ����] chk=0 en=0
+[428751093] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[428751140] [chk] battle checks ini=0/0 -> chk=0/0
+[428752812] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[428753156] [chk] battle checks ini=0/0 -> chk=0/0
+[429103812] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[429103812] [linepos] hook 0x47A12D -> (215,165) stub=005d0000  x1=85 y1=165 start=5 line=1
+[429103812] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[429103812] [Loader] 单步热键: 钩子已装 hook=24c50b2d (只对本实例前台生效)
+[429105062] [chk] 52 快照 hwnd=00b40782 name=[�Զ��糡] chk=0 en=0
+[429105078] [chk] 53 快照 hwnd=008606be name=[��ħ����] chk=0 en=0
+[429105359] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[429105406] [chk] battle checks ini=0/0 -> chk=0/0
+[429107140] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[429107437] [chk] battle checks ini=0/0 -> chk=0/0
+[429426015] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[429426015] [linepos] hook 0x47A12D -> (215,165) stub=02210000  x1=85 y1=165 start=5 line=1
+[429426015] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[429426015] [Loader] 单步热键: 钩子已装 hook=149d0d77 (只对本实例前台生效)
+[429427250] [chk] 52 快照 hwnd=006908b6 name=[�Զ��糡] chk=0 en=0
+[429427250] [chk] 53 快照 hwnd=007b06e4 name=[��ħ����] chk=0 en=0
+[429427531] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[429427578] [chk] battle checks ini=0/0 -> chk=0/0
+[429429281] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[429429593] [chk] battle checks ini=0/0 -> chk=0/0
+[429687859] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[429687859] [linepos] hook 0x47A12D -> (215,165) stub=00680000  x1=85 y1=165 start=5 line=1
+[429687859] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[429687859] [Loader] 单步热键: 钩子已装 hook=15da03d5 (只对本实例前台生效)
+[429688906] [chk] 52 快照 hwnd=00b60782 name=[�Զ��糡] chk=0 en=0
+[429688906] [chk] 53 快照 hwnd=008806be name=[��ħ����] chk=0 en=0
+[429689187] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[429689218] [chk] battle checks ini=0/0 -> chk=0/0
+[429690906] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[429691250] [chk] battle checks ini=0/0 -> chk=0/0
+[430045437] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[430045437] [linepos] hook 0x47A12D -> (215,165) stub=02000000  x1=85 y1=165 start=5 line=1
+[430045437] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[430045437] [Loader] 单步热键: 钩子已装 hook=acd0071d (只对本实例前台生效)
+[430046578] [chk] 52 快照 hwnd=0111027c name=[�Զ��糡] chk=0 en=0
+[430046578] [chk] 53 快照 hwnd=0165079a name=[��ħ����] chk=0 en=0
+[430046890] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[430046937] [chk] battle checks ini=0/0 -> chk=0/0
+[430048593] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[430048953] [chk] battle checks ini=0/0 -> chk=0/0
+[430751328] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[430751328] [linepos] hook 0x47A12D -> (215,165) stub=02100000  x1=85 y1=165 start=5 line=1
+[430751328] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[430751328] [Loader] 单步热键: 钩子已装 hook=04f30cad (只对本实例前台生效)
+[430752546] [chk] 52 快照 hwnd=00c206cc name=[�Զ��糡] chk=0 en=0
+[430752546] [chk] 53 快照 hwnd=00ba076a name=[��ħ����] chk=0 en=0
+[430752859] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[430752906] [chk] battle checks ini=0/0 -> chk=0/0
+[430754609] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[430754921] [chk] battle checks ini=0/0 -> chk=0/0
+[432333140] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[432333140] [linepos] hook 0x47A12D -> (215,165) stub=00700000  x1=85 y1=165 start=5 line=1
+[432333140] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[432333140] [Loader] 单步热键: 钩子已装 hook=373d0c43 (只对本实例前台生效)
+[432334203] [chk] 52 快照 hwnd=0167079a name=[�Զ��糡] chk=0 en=0
+[432334218] [chk] 53 快照 hwnd=00c206ea name=[��ħ����] chk=0 en=0
+[432334484] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[432334531] [chk] battle checks ini=0/0 -> chk=0/0
+[432336218] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[432336546] [chk] battle checks ini=0/0 -> chk=0/0
+[432771125] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[432771125] [linepos] hook 0x47A12D -> (215,165) stub=00640000  x1=85 y1=165 start=5 line=1
+[432771125] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[432771125] [Loader] 单步热键: 钩子已装 hook=298b0bed (只对本实例前台生效)
+[432772421] [chk] 52 快照 hwnd=00fe0794 name=[�Զ��糡] chk=0 en=0
+[432772515] [chk] 53 快照 hwnd=00970678 name=[��ħ����] chk=0 en=0
+[432772812] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[432772859] [chk] battle checks ini=0/0 -> chk=0/0
+[432774437] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[432774859] [chk] battle checks ini=0/0 -> chk=0/0
+[434203468] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[434203484] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[434203484] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[434203484] [Loader] 单步热键: 钩子已装 hook=99900c93 (只对本实例前台生效)
+[434204531] [chk] 52 快照 hwnd=00b206f2 name=[�Զ��糡] chk=0 en=0
+[434204531] [chk] 53 快照 hwnd=0115027c name=[��ħ����] chk=0 en=0
+[434204796] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[434204859] [chk] battle checks ini=0/0 -> chk=0/0
+[434206546] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[434206875] [chk] battle checks ini=0/0 -> chk=0/0
+[434636640] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[434636640] [linepos] hook 0x47A12D -> (215,165) stub=00590000  x1=85 y1=165 start=5 line=1
+[434636640] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[434636656] [Loader] 单步热键: 钩子已装 hook=be8f0c05 (只对本实例前台生效)
+[434637703] [chk] 52 快照 hwnd=00be076a name=[�Զ��糡] chk=0 en=0
+[434637703] [chk] 53 快照 hwnd=00bc0782 name=[��ħ����] chk=0 en=0
+[434637984] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[434638015] [chk] battle checks ini=0/0 -> chk=0/0
+[434639703] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[434640031] [chk] battle checks ini=0/0 -> chk=0/0
+[434952250] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[434952250] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[434952250] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[434962515] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[434962515] [chk] battle checks ini=0/0 -> chk=0/0
+[434964531] [chk] battle checks ini=0/0 -> chk=0/0
+[436920125] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[436920125] [linepos] hook 0x47A12D -> (215,165) stub=006c0000  x1=85 y1=165 start=5 line=1
+[436920125] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[436920125] [Loader] 单步热键: 钩子已装 hook=1ad50e3f (只对本实例前台生效)
+[436921218] [chk] 52 快照 hwnd=0023092a name=[�Զ��糡] chk=0 en=0
+[436921218] [chk] 53 快照 hwnd=010a08e8 name=[��ħ����] chk=0 en=0
+[436921484] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[436921531] [chk] battle checks ini=0/0 -> chk=0/0
+[436923234] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[436923546] [chk] battle checks ini=0/0 -> chk=0/0
+[438561140] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[438561140] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[438561140] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[440819250] [btn] click: logged=0 user=[pub] hwnd=007b06fa btn=007b06fa at=835,374 cls=Button
+[440819250] open: busy=0 logged=0
+[440819265] create: auto=1 rem=1
+[440819265] [login] WM_COMMAND id=11 busy=0
+[440819265] [login] WM_COMMAND id=11 busy=0
+[440819265] [login] WM_COMMAND id=12 busy=0
+[440819265] [login] WM_COMMAND id=12 busy=0
+[440819265] [login] WM_COMMAND id=12 busy=0
+[440820062] [login] WM_COMMAND id=12 busy=0
+[440820156] [login] WM_COMMAND id=1 busy=0
+[440820156] [login] click ok: userlen=3 passlen=9
+[440820156] [login] worker start user=pub
+[440820187] [login] worker rc=0 msg=
+[440820187] [login] WM_LUNA_LOGIN_DONE rc=0
+[440820187] [login] WM_COMMAND id=12 busy=0
+[440820187] [login] WM_COMMAND id=12 busy=0
+[440820187] [login] WM_COMMAND id=11 busy=0
+[440820187] [login] WM_COMMAND id=11 busy=0
+[440820187] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[440820187] [chk] battle checks ini=0/0 -> chk=0/0
+[440822203] [chk] battle checks ini=0/0 -> chk=0/0
+[442006750] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[442006750] [linepos] hook 0x47A12D -> (215,165) stub=00670000  x1=85 y1=165 start=5 line=1
+[442006750] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[442006750] [Loader] 单步热键: 钩子已装 hook=256c093b (只对本实例前台生效)
+[442007781] [chk] 52 快照 hwnd=008806e0 name=[�Զ��糡] chk=0 en=0
+[442007781] [chk] 53 快照 hwnd=00a1051a name=[��ħ����] chk=0 en=0
+[442008000] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[442008000] [chk] battle checks ini=0/0 -> chk=0/0
+[442009781] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[442010046] [chk] battle checks ini=0/0 -> chk=0/0
+[442634796] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[442634796] [linepos] hook 0x47A12D -> (215,165) stub=00590000  x1=85 y1=165 start=5 line=1
+[442634796] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[442634796] [Loader] 单步热键: 钩子已装 hook=67f00839 (只对本实例前台生效)
+[442635828] [chk] 52 快照 hwnd=008a081e name=[�Զ��糡] chk=0 en=0
+[442635828] [chk] 53 快照 hwnd=018e092c name=[��ħ����] chk=0 en=0
+[442636093] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[442636156] [chk] battle checks ini=0/0 -> chk=0/0
+[442637843] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[442638156] [chk] battle checks ini=0/0 -> chk=0/0
+[442994421] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[442994421] [linepos] hook 0x47A12D -> (215,165) stub=005f0000  x1=85 y1=165 start=5 line=1
+[442994421] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[442994421] [Loader] 单步热键: 钩子已装 hook=5c1309c9 (只对本实例前台生效)
+[442995468] [chk] 52 快照 hwnd=00eb027e name=[�Զ��糡] chk=0 en=0
+[442995468] [chk] 53 快照 hwnd=008a06e0 name=[��ħ����] chk=0 en=0
+[442995734] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[442995796] [chk] battle checks ini=0/0 -> chk=0/0
+[442997484] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[442997812] [chk] battle checks ini=0/0 -> chk=0/0
+[443208187] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[443208187] [linepos] hook 0x47A12D -> (215,165) stub=006e0000  x1=85 y1=165 start=5 line=1
+[443208187] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[443208187] [Loader] 单步热键: 钩子已装 hook=5d9a09a5 (只对本实例前台生效)
+[443209218] [chk] 52 快照 hwnd=0190092c name=[�Զ��糡] chk=0 en=0
+[443209218] [chk] 53 快照 hwnd=01cd09f2 name=[��ħ����] chk=0 en=0
+[443209484] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[443209531] [chk] battle checks ini=0/0 -> chk=0/0
+[443211234] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[443211531] [chk] battle checks ini=0/0 -> chk=0/0
+[444013765] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[444013765] [linepos] hook 0x47A12D -> (215,165) stub=00960000  x1=85 y1=165 start=5 line=1
+[444013765] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[444013765] [Loader] 单步热键: 钩子已装 hook=10770b09 (只对本实例前台生效)
+[444014796] [chk] 52 快照 hwnd=008a0836 name=[�Զ��糡] chk=0 en=0
+[444014796] [chk] 53 快照 hwnd=00a0086c name=[��ħ����] chk=0 en=0
+[444015062] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[444015109] [chk] battle checks ini=0/0 -> chk=0/0
+[444016796] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[444017125] [chk] battle checks ini=0/0 -> chk=0/0
+[444419390] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[444419390] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[444419390] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[455591578] [btn] click: logged=0 user=[pub] hwnd=006208a2 btn=006208a2 at=825,383 cls=Button
+[455591578] open: busy=0 logged=0
+[455591578] create: auto=1 rem=1
+[455591593] [login] WM_COMMAND id=11 busy=0
+[455591593] [login] WM_COMMAND id=11 busy=0
+[455591593] [login] WM_COMMAND id=12 busy=0
+[455591593] [login] WM_COMMAND id=12 busy=0
+[455591593] [login] WM_COMMAND id=12 busy=0
+[455592296] [login] WM_COMMAND id=12 busy=0
+[455592390] [login] WM_COMMAND id=1 busy=0
+[455592390] [login] click ok: userlen=3 passlen=9
+[455592390] [login] worker start user=pub
+[455592421] [login] worker rc=0 msg=
+[455592421] [login] WM_LUNA_LOGIN_DONE rc=0
+[455592421] [login] WM_COMMAND id=12 busy=0
+[455592421] [login] WM_COMMAND id=12 busy=0
+[455592421] [login] WM_COMMAND id=11 busy=0
+[455592421] [login] WM_COMMAND id=11 busy=0
+[455592421] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[455592421] [chk] battle checks ini=0/0 -> chk=0/0
+[455594437] [chk] battle checks ini=0/0 -> chk=0/0
+[455924593] [btn] click: logged=1 user=[pub] hwnd=006208a2 btn=006208a2 at=833,381 cls=Button
+[455924593] [logout] panel button
+[455924593] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[455924593] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[455924593] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[455939796] [btn] click: logged=0 user=[pub] hwnd=006208a2 btn=006208a2 at=851,377 cls=Button
+[455939796] open: busy=0 logged=0
+[455939796] [login] WM_COMMAND id=11 busy=0
+[455939796] [login] WM_COMMAND id=11 busy=0
+[455939796] [login] WM_COMMAND id=12 busy=0
+[455939796] [login] WM_COMMAND id=12 busy=0
+[455939812] [login] WM_COMMAND id=12 busy=0
+[455939812] [login] 刚登出, 本次不自动登录
+[455942859] [login] WM_COMMAND id=12 busy=0
+[455942953] [login] WM_COMMAND id=1 busy=0
+[455942953] [login] click ok: userlen=3 passlen=9
+[455942953] [login] worker start user=pub
+[455943000] [login] worker rc=0 msg=
+[455943000] [login] WM_LUNA_LOGIN_DONE rc=0
+[455943000] [login] WM_COMMAND id=12 busy=0
+[455943000] [login] WM_COMMAND id=12 busy=0
+[455943000] [login] WM_COMMAND id=11 busy=0
+[455943000] [login] WM_COMMAND id=11 busy=0
+[455943000] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[455943000] [chk] battle checks ini=0/0 -> chk=0/0
+[455945000] [chk] battle checks ini=0/0 -> chk=0/0
+[456470312] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[456470312] [linepos] hook 0x47A12D -> (215,165) stub=00710000  x1=85 y1=165 start=5 line=1
+[456470312] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[456470312] [Loader] 单步热键: 钩子已装 hook=069c01cd (只对本实例前台生效)
+[456471937] [chk] 52 快照 hwnd=00460da4 name=[�Զ��糡] chk=0 en=0
+[456471937] [chk] 53 快照 hwnd=008205d0 name=[��ħ����] chk=0 en=0
+[456472187] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[456472187] [chk] battle checks ini=0/0 -> chk=0/0
+[456473937] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[456474203] [chk] battle checks ini=0/0 -> chk=0/0
+[456661515] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[456661515] [linepos] hook 0x47A12D -> (215,165) stub=006a0000  x1=85 y1=165 start=5 line=1
+[456661515] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[456661515] [Loader] 单步热键: 钩子已装 hook=8dc803b1 (只对本实例前台生效)
+[456662562] [chk] 52 快照 hwnd=010e0840 name=[�Զ��糡] chk=0 en=0
+[456662562] [chk] 53 快照 hwnd=00500878 name=[��ħ����] chk=0 en=0
+[456662828] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[456662859] [chk] battle checks ini=0/0 -> chk=0/0
+[456664562] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[456664890] [chk] battle checks ini=0/0 -> chk=0/0
+[101437] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[101437] [linepos] hook 0x47A12D -> (215,165) stub=00750000  x1=85 y1=165 start=5 line=1
+[101437] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[101437] [Loader] 单步热键: 钩子已装 hook=000203b2 (只对本实例前台生效)
+[102359] [chk] 52 快照 hwnd=0001047a name=[�Զ��糡] chk=0 en=0
+[102359] [chk] 53 快照 hwnd=0001047c name=[��ħ����] chk=0 en=0
+[102734] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[102750] [chk] battle checks ini=0/0 -> chk=0/0
+[104359] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[104765] [chk] battle checks ini=0/0 -> chk=0/0
+[2516843] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[2516843] [linepos] hook 0x47A12D -> (215,165) stub=00860000  x1=85 y1=165 start=5 line=1
+[2516843] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[2516843] [Loader] 单步热键: 钩子已装 hook=000d0503 (只对本实例前台生效)
+[2517765] [chk] 52 快照 hwnd=000204d4 name=[�Զ��糡] chk=0 en=0
+[2517765] [chk] 53 快照 hwnd=00020464 name=[��ħ����] chk=0 en=0
+[2518031] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[2518078] [chk] battle checks ini=0/0 -> chk=0/0
+[2519781] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[2520093] [chk] battle checks ini=0/0 -> chk=0/0
+[6116984] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[6116984] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[6116984] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[6118015] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[6118015] [chk] battle checks ini=0/0 -> chk=0/0
+[6120015] [chk] battle checks ini=0/0 -> chk=0/0
+[9717093] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[9717093] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[9717093] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[9718125] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=1 alt=1)
+[9718125] [chk] battle checks ini=1/1 -> chk=1/1
+[9720140] [chk] battle checks ini=1/1 -> chk=1/1
+[13316843] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[13316843] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[13316843] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[13318890] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=1 alt=1)
+[13318890] [chk] battle checks ini=1/1 -> chk=1/1
+[13320906] [chk] battle checks ini=1/1 -> chk=1/1
+[16917453] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[16917453] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[16917453] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[16918500] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=1 alt=1)
+[16918500] [chk] battle checks ini=1/1 -> chk=1/1
+[16920515] [chk] battle checks ini=1/1 -> chk=1/1
+[20517078] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[20517078] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[20517078] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[20518109] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=1 alt=1)
+[20518109] [chk] battle checks ini=1/1 -> chk=1/1
+[20520125] [chk] battle checks ini=1/1 -> chk=1/1
+[24117203] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[24117203] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[24117203] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[24118250] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=1 alt=1)
+[24118250] [chk] battle checks ini=1/1 -> chk=1/1
+[24120265] [chk] battle checks ini=1/1 -> chk=1/1
+[27716890] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[27716890] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[27716890] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[27718953] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=1 alt=1)
+[27718953] [chk] battle checks ini=1/1 -> chk=1/1
+[27720953] [chk] battle checks ini=1/1 -> chk=1/1
+[31317421] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[31317421] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[31317421] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[31318453] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=1 alt=1)
+[31318468] [chk] battle checks ini=1/1 -> chk=1/1
+[31320484] [chk] battle checks ini=1/1 -> chk=1/1
+[31390796] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[31390796] [linepos] hook 0x47A12D -> (215,165) stub=009e0000  x1=85 y1=165 start=5 line=1
+[31390796] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[31390796] [Loader] 单步热键: 钩子已装 hook=000305d7 (只对本实例前台生效)
+[31391734] [chk] 52 快照 hwnd=00030488 name=[�Զ��糡] chk=0 en=0
+[31391734] [chk] 53 快照 hwnd=00030490 name=[��ħ����] chk=0 en=0
+[31392000] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=1 alt=1)
+[31392000] [chk] battle checks ini=1/1 -> chk=1/1
+[31393750] [chk] four ini 0/1/1/0 -> chk 0/1/1/0
+[31394015] [chk] battle checks ini=1/1 -> chk=1/1
+[34917281] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[34917281] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[34917281] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[35501343] [btn] click: logged=0 user=[pub] hwnd=0009081c btn=0009081c at=825,377 cls=Button
+[35501343] open: busy=0 logged=0
+[35501359] create: auto=1 rem=1
+[35501359] [login] WM_COMMAND id=11 busy=0
+[35501359] [login] WM_COMMAND id=11 busy=0
+[35501359] [login] WM_COMMAND id=12 busy=0
+[35501359] [login] WM_COMMAND id=12 busy=0
+[35501359] [login] WM_COMMAND id=12 busy=0
+[35502343] [login] WM_COMMAND id=12 busy=0
+[35502359] [login] WM_COMMAND id=1 busy=0
+[35502375] [login] click ok: userlen=3 passlen=9
+[35502375] [login] worker start user=pub
+[35502406] [login] worker rc=0 msg=
+[35502406] [login] WM_LUNA_LOGIN_DONE rc=0
+[35502406] [login] WM_COMMAND id=12 busy=0
+[35502406] [login] WM_COMMAND id=12 busy=0
+[35502406] [login] WM_COMMAND id=11 busy=0
+[35502406] [login] WM_COMMAND id=11 busy=0
+[35502406] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[35502406] [chk] battle checks ini=0/0 -> chk=0/0
+[35502437] [login] WM_COMMAND id=2 busy=0
+[35502437] [login] WM_COMMAND id=12 busy=0
+[35502437] [login] WM_COMMAND id=12 busy=0
+[35504406] [chk] battle checks ini=0/0 -> chk=0/0
+[39101140] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[39101140] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[39101140] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[52409968] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[52409968] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[52409968] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[52409968] [Loader] 单步热键: 钩子已装 hook=000805a5 (只对本实例前台生效)
+[52410953] [chk] 52 快照 hwnd=000404b6 name=[�Զ��糡] chk=0 en=0
+[52410953] [chk] 53 快照 hwnd=000404d8 name=[��ħ����] chk=0 en=0
+[52411187] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[52411250] [chk] battle checks ini=0/0 -> chk=0/0
+[52412968] [chk] four ini 0/1/0/0 -> chk 0/1/0/0
+[52413265] [chk] battle checks ini=0/0 -> chk=0/0
+[55107843] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[55107843] [linepos] hook 0x47A12D -> (215,165) stub=00680000  x1=85 y1=165 start=5 line=1
+[55107843] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[55107843] [Loader] 单步热键: 钩子已装 hook=0030042b (只对本实例前台生效)
+[55108828] [chk] 52 快照 hwnd=000b0ae0 name=[�Զ��糡] chk=0 en=0
+[55108843] [chk] 53 快照 hwnd=000a0976 name=[��ħ����] chk=0 en=0
+[55109062] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[55109109] [chk] battle checks ini=0/0 -> chk=0/0
+[55110843] [chk] four ini 0/1/1/0 -> chk 0/1/1/0
+[55111125] [chk] battle checks ini=0/0 -> chk=0/0
+[56421812] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[56421812] [linepos] hook 0x47A12D -> (215,165) stub=02310000  x1=85 y1=165 start=5 line=1
+[56421812] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[56421812] [Loader] 单步热键: 钩子已装 hook=10110b2f (只对本实例前台生效)
+[56422812] [chk] 52 快照 hwnd=002d070c name=[�Զ��糡] chk=0 en=0
+[56422812] [chk] 53 快照 hwnd=0025097a name=[��ħ����] chk=0 en=0
+[56423046] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[56423078] [chk] battle checks ini=0/0 -> chk=0/0
+[56424828] [chk] four ini 0/1/1/0 -> chk 0/1/1/0
+[56425093] [chk] battle checks ini=0/0 -> chk=0/0
+[56771234] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[56771234] [linepos] hook 0x47A12D -> (215,165) stub=00680000  x1=85 y1=165 start=5 line=1
+[56771234] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[56771234] [Loader] 单步热键: 钩子已装 hook=27d40763 (只对本实例前台生效)
+[56772218] [chk] 52 快照 hwnd=0009060e name=[�Զ��糡] chk=0 en=0
+[56772218] [chk] 53 快照 hwnd=000c0922 name=[��ħ����] chk=0 en=0
+[56772484] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[56772546] [chk] battle checks ini=0/0 -> chk=0/0
+[56774234] [chk] four ini 0/1/1/0 -> chk 0/1/1/0
+[56774546] [chk] battle checks ini=0/0 -> chk=0/0
+[62770015] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[62770015] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[62770015] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[62773109] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[62773109] [chk] battle checks ini=0/0 -> chk=0/0
+[62775125] [chk] battle checks ini=0/0 -> chk=0/0
+[66371687] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[66371687] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[66371687] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[66372734] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[66372734] [chk] battle checks ini=0/0 -> chk=0/0
+[66374734] [chk] battle checks ini=0/0 -> chk=0/0
+[69972125] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[69972125] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[69972125] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[69973171] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[69973171] [chk] battle checks ini=0/0 -> chk=0/0
+[69975171] [chk] battle checks ini=0/0 -> chk=0/0
+[72442359] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[72442375] [linepos] hook 0x47A12D -> (215,165) stub=00660000  x1=85 y1=165 start=5 line=1
+[72442375] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[72442375] [Loader] 单步热键: 钩子已装 hook=005505c7 (只对本实例前台生效)
+[72443359] [chk] 52 快照 hwnd=002903c0 name=[�Զ��糡] chk=0 en=0
+[72443359] [chk] 53 快照 hwnd=00170910 name=[��ħ����] chk=0 en=0
+[72443578] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[72443593] [chk] battle checks ini=0/0 -> chk=0/0
+[72445359] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[72445593] [chk] battle checks ini=0/0 -> chk=0/0
+[72752906] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[72752906] [linepos] hook 0x47A12D -> (215,165) stub=02100000  x1=85 y1=165 start=5 line=1
+[72752906] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[72752906] [Loader] 单步热键: 钩子已装 hook=e9bf07d1 (只对本实例前台生效)
+[72753953] [chk] 52 快照 hwnd=000e0922 name=[�Զ��糡] chk=0 en=0
+[72753953] [chk] 53 快照 hwnd=000f0ae0 name=[��ħ����] chk=0 en=0
+[72754234] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[72754281] [chk] battle checks ini=0/0 -> chk=0/0
+[72755953] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[72756296] [chk] battle checks ini=0/0 -> chk=0/0
+[73086812] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[73086812] [linepos] hook 0x47A12D -> (215,165) stub=00680000  x1=85 y1=165 start=5 line=1
+[73086812] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[73086812] [Loader] 单步热键: 钩子已装 hook=1ed90971 (只对本实例前台生效)
+[73087953] [chk] 52 快照 hwnd=00220746 name=[�Զ��糡] chk=0 en=0
+[73087953] [chk] 53 快照 hwnd=0031070c name=[��ħ����] chk=0 en=0
+[73088218] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[73088250] [chk] battle checks ini=0/0 -> chk=0/0
+[73089953] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[73090265] [chk] battle checks ini=0/0 -> chk=0/0
+[73571796] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[73571796] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[73571796] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[76973843] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[76973843] [linepos] hook 0x47A12D -> (215,165) stub=00800000  x1=85 y1=165 start=5 line=1
+[76973843] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[76973843] [Loader] 单步热键: 钩子已装 hook=0abd064d (只对本实例前台生效)
+[76974843] [chk] 52 快照 hwnd=003d0924 name=[�Զ��糡] chk=0 en=0
+[76974859] [chk] 53 快照 hwnd=003e073a name=[��ħ����] chk=0 en=0
+[76975093] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[76975109] [chk] battle checks ini=0/0 -> chk=0/0
+[76976859] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[76977125] [chk] battle checks ini=0/0 -> chk=0/0
+[87774875] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[87774875] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[87774875] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[87775921] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[87775921] [chk] battle checks ini=0/0 -> chk=0/0
+[87777937] [chk] battle checks ini=0/0 -> chk=0/0
+[90784531] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[90784531] [linepos] hook 0x47A12D -> (215,165) stub=006d0000  x1=85 y1=165 start=5 line=1
+[90784546] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[90784546] [Loader] 单步热键: 钩子已装 hook=00de0ac1 (只对本实例前台生效)
+[90785578] [chk] 52 快照 hwnd=00480874 name=[�Զ��糡] chk=0 en=0
+[90785593] [chk] 53 快照 hwnd=001b0910 name=[��ħ����] chk=0 en=0
+[90785828] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[90785875] [chk] battle checks ini=0/0 -> chk=0/0
+[90787593] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[90787875] [chk] battle checks ini=0/0 -> chk=0/0
+[91375218] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[91375218] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[91375218] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[92170625] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[92170625] [linepos] hook 0x47A12D -> (215,165) stub=009a0000  x1=85 y1=165 start=5 line=1
+[92170625] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[92170625] [Loader] 单步热键: 钩子已装 hook=0ebf092b (只对本实例前台生效)
+[92171656] [chk] 52 快照 hwnd=00120838 name=[�Զ��糡] chk=0 en=0
+[92171656] [chk] 53 快照 hwnd=00180824 name=[��ħ����] chk=0 en=0
+[92171937] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[92171984] [chk] battle checks ini=0/0 -> chk=0/0
+[92173656] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[92174000] [chk] battle checks ini=0/0 -> chk=0/0
+[92365718] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[92365718] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[92365718] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[92365718] [Loader] 单步热键: 钩子已装 hook=0c7a08dd (只对本实例前台生效)
+[92366890] [chk] 52 快照 hwnd=00260746 name=[�Զ��糡] chk=0 en=0
+[92366890] [chk] 53 快照 hwnd=00250448 name=[��ħ����] chk=0 en=0
+[92367156] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[92367218] [chk] battle checks ini=0/0 -> chk=0/0
+[92368890] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[92369234] [chk] battle checks ini=0/0 -> chk=0/0
+[92764625] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[92764625] [linepos] hook 0x47A12D -> (215,165) stub=00660000  x1=85 y1=165 start=5 line=1
+[92764625] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[92764625] [Loader] 单步热键: 钩子已装 hook=5a6c0a03 (只对本实例前台生效)
+[92765843] [chk] 52 快照 hwnd=0019096a name=[�Զ��糡] chk=0 en=0
+[92765843] [chk] 53 快照 hwnd=003a05ce name=[��ħ����] chk=0 en=0
+[92766140] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[92766203] [chk] battle checks ini=0/0 -> chk=0/0
+[92767859] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[92768234] [chk] battle checks ini=0/0 -> chk=0/0
+[93540250] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[93540250] [linepos] hook 0x47A12D -> (215,165) stub=00620000  x1=85 y1=165 start=5 line=1
+[93540250] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[93540250] [Loader] 单步热键: 钩子已装 hook=0fe20699 (只对本实例前台生效)
+[93541312] [chk] 52 快照 hwnd=00280692 name=[�Զ��糡] chk=0 en=0
+[93541312] [chk] 53 快照 hwnd=0037070c name=[��ħ����] chk=0 en=0
+[93541593] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[93541640] [chk] battle checks ini=0/0 -> chk=0/0
+[93543312] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[93543656] [chk] battle checks ini=0/0 -> chk=0/0
+[95394796] [Loader] 单步热键触发 (busy=0)
+[95396093] [Loader] 单步热键触发 (busy=1)
+[95397875] [Loader] 单步热键触发 (busy=1)
+[95398328] [Loader] 单步热键触发 (busy=1)
+[95398875] [Loader] 单步热键触发 (busy=1)
+[95399625] [Loader] 单步热键触发 (busy=1)
+[95400453] [Loader] 单步热键触发 (busy=1)
+[95400875] [Loader] 单步热键触发 (busy=1)
+[95401156] [Loader] 单步热键触发 (busy=1)
+[95401421] [Loader] 单步热键触发 (busy=1)
+[95401593] [Loader] 单步热键触发 (busy=1)
+[95401781] [Loader] 单步热键触发 (busy=1)
+[95401937] [Loader] 单步热键触发 (busy=1)
+[95403296] [Loader] 单步热键触发 (busy=1)
+[95403453] [Loader] 单步热键触发 (busy=1)
+[95403625] [Loader] 单步热键触发 (busy=1)
+[95403796] [Loader] 单步热键触发 (busy=1)
+[95403953] [Loader] 单步热键触发 (busy=1)
+[95404125] [Loader] 单步热键触发 (busy=1)
+[95404281] [Loader] 单步热键触发 (busy=1)
+[95404453] [Loader] 单步热键触发 (busy=1)
+[95404609] [Loader] 单步热键触发 (busy=1)
+[95404781] [Loader] 单步热键触发 (busy=1)
+[95404953] [Loader] 单步热键触发 (busy=1)
+[95405125] [Loader] 单步热键触发 (busy=1)
+[95405281] [Loader] 单步热键触发 (busy=1)
+[95405453] [Loader] 单步热键触发 (busy=1)
+[95405625] [Loader] 单步热键触发 (busy=1)
+[95405781] [Loader] 单步热键触发 (busy=1)
+[95405953] [Loader] 单步热键触发 (busy=1)
+[95406125] [Loader] 单步热键触发 (busy=1)
+[95406265] [Loader] 单步热键触发 (busy=1)
+[95406453] [Loader] 单步热键触发 (busy=1)
+[95406625] [Loader] 单步热键触发 (busy=1)
+[95406796] [Loader] 单步热键触发 (busy=1)
+[95406953] [Loader] 单步热键触发 (busy=1)
+[95407109] [Loader] 单步热键触发 (busy=1)
+[95407281] [Loader] 单步热键触发 (busy=1)
+[95407453] [Loader] 单步热键触发 (busy=1)
+[95407625] [Loader] 单步热键触发 (busy=1)
+[95407781] [Loader] 单步热键触发 (busy=1)
+[95407968] [Loader] 单步热键触发 (busy=1)
+[95408140] [Loader] 单步热键触发 (busy=1)
+[95408328] [Loader] 单步热键触发 (busy=1)
+[95408484] [Loader] 单步热键触发 (busy=1)
+[95408656] [Loader] 单步热键触发 (busy=1)
+[95408828] [Loader] 单步热键触发 (busy=1)
+[95408984] [Loader] 单步热键触发 (busy=1)
+[95409171] [Loader] 单步热键触发 (busy=1)
+[95409343] [Loader] 单步热键触发 (busy=1)
+[95409515] [Loader] 单步热键触发 (busy=1)
+[95409687] [Loader] 单步热键触发 (busy=1)
+[95409875] [Loader] 单步热键触发 (busy=1)
+[95410046] [Loader] 单步热键触发 (busy=1)
+[95410218] [Loader] 单步热键触发 (busy=1)
+[95410406] [Loader] 单步热键触发 (busy=1)
+[95410562] [Loader] 单步热键触发 (busy=1)
+[95410750] [Loader] 单步热键触发 (busy=1)
+[95410906] [Loader] 单步热键触发 (busy=1)
+[95411093] [Loader] 单步热键触发 (busy=1)
+[95411265] [Loader] 单步热键触发 (busy=1)
+[95411437] [Loader] 单步热键触发 (busy=1)
+[95411625] [Loader] 单步热键触发 (busy=1)
+[95411781] [Loader] 单步热键触发 (busy=1)
+[95411953] [Loader] 单步热键触发 (busy=1)
+[95412140] [Loader] 单步热键触发 (busy=1)
+[95412296] [Loader] 单步热键触发 (busy=1)
+[95412484] [Loader] 单步热键触发 (busy=1)
+[95412656] [Loader] 单步热键触发 (busy=1)
+[95412843] [Loader] 单步热键触发 (busy=1)
+[95413015] [Loader] 单步热键触发 (busy=1)
+[95413171] [Loader] 单步热键触发 (busy=1)
+[95413328] [Loader] 单步热键触发 (busy=1)
+[95413500] [Loader] 单步热键触发 (busy=1)
+[95413656] [Loader] 单步热键触发 (busy=1)
+[95413828] [Loader] 单步热键触发 (busy=1)
+[95414015] [Loader] 单步热键触发 (busy=1)
+[95414171] [Loader] 单步热键触发 (busy=1)
+[95414343] [Loader] 单步热键触发 (busy=1)
+[95414531] [Loader] 单步热键触发 (busy=1)
+[95414703] [Loader] 单步热键触发 (busy=1)
+[95414859] [Loader] 单步热键触发 (busy=1)
+[95415031] [Loader] 单步热键触发 (busy=1)
+[95415203] [Loader] 单步热键触发 (busy=1)
+[95415390] [Loader] 单步热键触发 (busy=1)
+[95415546] [Loader] 单步热键触发 (busy=1)
+[95415734] [Loader] 单步热键触发 (busy=1)
+[95415906] [Loader] 单步热键触发 (busy=1)
+[95416078] [Loader] 单步热键触发 (busy=1)
+[95416250] [Loader] 单步热键触发 (busy=1)
+[95416406] [Loader] 单步热键触发 (busy=1)
+[95416593] [Loader] 单步热键触发 (busy=1)
+[95416781] [Loader] 单步热键触发 (busy=1)
+[95416953] [Loader] 单步热键触发 (busy=1)
+[95417140] [Loader] 单步热键触发 (busy=1)
+[95417328] [Loader] 单步热键触发 (busy=1)
+[95417500] [Loader] 单步热键触发 (busy=1)
+[95417671] [Loader] 单步热键触发 (busy=1)
+[95417859] [Loader] 单步热键触发 (busy=1)
+[95418031] [Loader] 单步热键触发 (busy=1)
+[95418218] [Loader] 单步热键触发 (busy=1)
+[95418406] [Loader] 单步热键触发 (busy=1)
+[95418578] [Loader] 单步热键触发 (busy=1)
+[95418781] [Loader] 单步热键触发 (busy=1)
+[95418953] [Loader] 单步热键触发 (busy=1)
+[95419125] [Loader] 单步热键触发 (busy=1)
+[95419296] [Loader] 单步热键触发 (busy=1)
+[95419484] [Loader] 单步热键触发 (busy=1)
+[95419656] [Loader] 单步热键触发 (busy=1)
+[95419843] [Loader] 单步热键触发 (busy=1)
+[95420015] [Loader] 单步热键触发 (busy=1)
+[95420187] [Loader] 单步热键触发 (busy=1)
+[95420375] [Loader] 单步热键触发 (busy=1)
+[95420531] [Loader] 单步热键触发 (busy=1)
+[95770750] [chk] 还原 52 name=[�Զ��糡] chk=0 en=0
+[95770750] [chk] 还原 53 name=[��ħ����] chk=0 en=0
+[95770750] [chk] 战托开关已还原成 assa 原样 (wasOn=1)
+[130932109] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[130932109] [linepos] hook 0x47A12D -> (215,165) stub=00680000  x1=85 y1=165 start=5 line=1
+[130932109] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[130932109] [Loader] 单步热键: 钩子已装 hook=2da10b65 (只对本实例前台生效)
+[130933109] [chk] 52 快照 hwnd=00430924 name=[�Զ��糡] chk=0 en=0
+[130933109] [chk] 53 快照 hwnd=002d075a name=[��ħ����] chk=0 en=0
+[130933359] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[130933375] [chk] battle checks ini=0/0 -> chk=0/0
+[130935125] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[130935375] [chk] battle checks ini=0/0 -> chk=0/0
+[135068703] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[135068703] [linepos] hook 0x47A12D -> (215,165) stub=00630000  x1=85 y1=165 start=5 line=1
+[135068703] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[135068703] [Loader] 单步热键: 钩子已装 hook=1d0806cf (只对本实例前台生效)
+[135069703] [chk] 52 快照 hwnd=005407f2 name=[�Զ��糡] chk=0 en=0
+[135069703] [chk] 53 快照 hwnd=002a04a0 name=[��ħ����] chk=0 en=0
+[135069968] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[135070015] [chk] battle checks ini=0/0 -> chk=0/0
+[135071718] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[135072031] [chk] battle checks ini=0/0 -> chk=0/0
+[9034531] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[9034531] [linepos] hook 0x47A12D -> (215,165) stub=00870000  x1=85 y1=165 start=5 line=1
+[9034531] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[9034531] [Loader] 单步热键: 钩子已装 hook=00110739 (只对本实例前台生效)
+[9035968] [chk] 52 快照 hwnd=000b04ba name=[�Զ��糡] chk=0 en=0
+[9035968] [chk] 53 快照 hwnd=000f0678 name=[��ħ����] chk=0 en=0
+[9037968] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[9094000] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[9094000] [linepos] hook 0x47A12D -> (215,165) stub=02320000  x1=85 y1=165 start=5 line=1
+[9094000] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[9094000] [Loader] 单步热键: 钩子已装 hook=001c0963 (只对本实例前台生效)
+[9095406] [chk] 52 快照 hwnd=000407ac name=[�Զ��糡] chk=0 en=0
+[9095406] [chk] 53 快照 hwnd=000407a8 name=[��ħ����] chk=0 en=0
+[9097406] [chk] four ini 0/0/1/0 -> chk 0/0/1/0
+[9218343] [btn] click: logged=0 user=[] hwnd=000c08ea btn=000c08ea at=830,385 cls=Button
+[9218343] open: busy=0 logged=0
+[9218359] create: auto=0 rem=1
+[9218359] [login] WM_COMMAND id=12 busy=0
+[9219171] [login] WM_COMMAND id=12 busy=0
+[9219171] [login] WM_COMMAND id=11 busy=0
+[9220093] [login] WM_COMMAND id=11 busy=0
+[9220093] [login] WM_COMMAND id=11 busy=0
+[9221015] [login] WM_COMMAND id=11 busy=0
+[9226031] [btn] click: logged=0 user=[] hwnd=000c08ea btn=000c08ea at=822,379 cls=Button
+[9226031] open: busy=0 logged=0
+[9226046] [login] WM_COMMAND id=12 busy=0
+[9227765] [login] WM_COMMAND id=12 busy=0
+[9227765] [login] WM_COMMAND id=12 busy=0
+[9228218] [login] WM_COMMAND id=12 busy=0
+[9228328] [login] WM_COMMAND id=14 busy=0
+[9229250] [login] WM_COMMAND id=1 busy=0
+[9229250] [login] click ok: userlen=3 passlen=9
+[9229265] [login] worker start user=pub
+[9229312] [login] worker rc=0 msg=
+[9229312] [login] WM_LUNA_LOGIN_DONE rc=0
+[9229328] [login] WM_COMMAND id=12 busy=0
+[9229328] [login] WM_COMMAND id=12 busy=0
+[9229328] [login] WM_COMMAND id=11 busy=0
+[9229328] [login] WM_COMMAND id=11 busy=0
+[9229328] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[9229328] [chk] battle checks ini=0/0 -> chk=0/0
+[9231328] [chk] battle checks ini=0/0 -> chk=0/0
+[3095343] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[3095343] [linepos] hook 0x47A12D -> (215,165) stub=00720000  x1=85 y1=165 start=5 line=1
+[3095343] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[3095343] [Loader] 单步热键: 钩子已装 hook=001c08f5 (只对本实例前台生效)
+[3096812] [chk] 52 快照 hwnd=00030624 name=[�Զ��糡] chk=0 en=0
+[3096812] [chk] 53 快照 hwnd=00040726 name=[��ħ����] chk=0 en=0
+[3097046] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[3097046] [chk] battle checks ini=0/0 -> chk=0/0
+[3098812] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[3099062] [chk] battle checks ini=0/0 -> chk=0/0
+[3515093] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[3515093] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[3515093] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[3515093] [Loader] 单步热键: 钩子已装 hook=026f0779 (只对本实例前台生效)
+[3516921] [chk] 52 快照 hwnd=00020938 name=[�Զ��糡] chk=0 en=0
+[3516921] [chk] 53 快照 hwnd=0002093a name=[��ħ����] chk=0 en=0
+[3517156] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[3517171] [chk] battle checks ini=0/0 -> chk=0/0
+[3518921] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[3519187] [chk] battle checks ini=0/0 -> chk=0/0
+[3596984] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[3596984] [linepos] hook 0x47A12D -> (215,165) stub=006e0000  x1=85 y1=165 start=5 line=1
+[3596984] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[3596984] [Loader] 单步热键: 钩子已装 hook=0cae0727 (只对本实例前台生效)
+[3599265] [chk] 52 快照 hwnd=00010aba name=[�Զ��糡] chk=0 en=0
+[3599265] [chk] 53 快照 hwnd=00010abc name=[��ħ����] chk=0 en=0
+[3599515] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[3599515] [chk] battle checks ini=0/0 -> chk=0/0
+[3601281] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[3601531] [chk] battle checks ini=0/0 -> chk=0/0
+[4594968] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[4594968] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[4594968] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[4594968] [Loader] 单步热键: 钩子已装 hook=23c20c6d (只对本实例前台生效)
+[4597812] [chk] 52 快照 hwnd=00010c60 name=[�Զ��糡] chk=0 en=0
+[4597812] [chk] 53 快照 hwnd=00010c62 name=[��ħ����] chk=0 en=0
+[4598078] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[4598078] [chk] battle checks ini=0/0 -> chk=0/0
+[4599812] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[4600093] [chk] battle checks ini=0/0 -> chk=0/0
+[5856906] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[5856921] [linepos] hook 0x47A12D -> (215,165) stub=00700000  x1=85 y1=165 start=5 line=1
+[5856921] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[5856921] [Loader] 单步热键: 钩子已装 hook=3667090d (只对本实例前台生效)
+[5859609] [chk] 52 快照 hwnd=00110d08 name=[�Զ��糡] chk=0 en=0
+[5859609] [chk] 53 快照 hwnd=000a0d98 name=[��ħ����] chk=0 en=0
+[5859859] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[5859875] [chk] battle checks ini=0/0 -> chk=0/0
+[5861609] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[5861875] [chk] battle checks ini=0/0 -> chk=0/0
+[5936031] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[5936031] [linepos] hook 0x47A12D -> (215,165) stub=00820000  x1=85 y1=165 start=5 line=1
+[5936031] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[5936031] [Loader] 单步热键: 钩子已装 hook=00040db9 (只对本实例前台生效)
+[5939359] [chk] 52 快照 hwnd=00010dd2 name=[�Զ��糡] chk=0 en=0
+[5939375] [chk] 53 快照 hwnd=00010dd4 name=[��ħ����] chk=0 en=0
+[5939640] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[5939640] [chk] battle checks ini=0/0 -> chk=0/0
+[5941375] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[5941640] [chk] battle checks ini=0/0 -> chk=0/0
+[9881625] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[9881625] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[9881625] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[9881640] [Loader] 单步热键: 钩子已装 hook=2f800fc3 (只对本实例前台生效)
+[9884390] [chk] 52 快照 hwnd=0012110c name=[�Զ��糡] chk=0 en=0
+[9884406] [chk] 53 快照 hwnd=000c1084 name=[��ħ����] chk=0 en=0
+[9884640] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[9884656] [chk] battle checks ini=0/0 -> chk=0/0
+[9886406] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[9886656] [chk] battle checks ini=0/0 -> chk=0/0
+[11636218] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[11636234] [linepos] hook 0x47A12D -> (215,165) stub=00720000  x1=85 y1=165 start=5 line=1
+[11636234] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[11636234] [Loader] 单步热键: 钩子已装 hook=47cf0c33 (只对本实例前台生效)
+[11639109] [chk] 52 快照 hwnd=0007121e name=[�Զ��糡] chk=0 en=0
+[11639109] [chk] 53 快照 hwnd=00071222 name=[��ħ����] chk=0 en=0
+[11639390] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[11639390] [chk] battle checks ini=0/0 -> chk=0/0
+[11641125] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[11641406] [chk] battle checks ini=0/0 -> chk=0/0
+[11795875] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[11795875] [linepos] hook 0x47A12D -> (215,165) stub=006e0000  x1=85 y1=165 start=5 line=1
+[11795875] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[11795875] [Loader] 单步热键: 钩子已装 hook=20ef1277 (只对本实例前台生效)
+[11799125] [chk] 52 快照 hwnd=00051258 name=[�Զ��糡] chk=0 en=0
+[11799125] [chk] 53 快照 hwnd=00031278 name=[��ħ����] chk=0 en=0
+[11799406] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[11799406] [chk] battle checks ini=0/0 -> chk=0/0
+[11801140] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[11801421] [chk] battle checks ini=0/0 -> chk=0/0
+[13073937] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[13073937] [linepos] hook 0x47A12D -> (215,165) stub=006a0000  x1=85 y1=165 start=5 line=1
+[13073937] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[13073937] [Loader] 单步热键: 钩子已装 hook=0d731273 (只对本实例前台生效)
+[13077031] [chk] 52 快照 hwnd=00091148 name=[�Զ��糡] chk=0 en=0
+[13077031] [chk] 53 快照 hwnd=00091144 name=[��ħ����] chk=0 en=0
+[13077296] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[13077296] [chk] battle checks ini=0/0 -> chk=0/0
+[13079046] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[13079312] [chk] battle checks ini=0/0 -> chk=0/0
+[13174812] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[13174812] [linepos] hook 0x47A12D -> (215,165) stub=006b0000  x1=85 y1=165 start=5 line=1
+[13174812] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[13174812] [Loader] 单步热键: 钩子已装 hook=56480cd1 (只对本实例前台生效)
+[13177703] [chk] 52 快照 hwnd=001b105e name=[�Զ��糡] chk=0 en=0
+[13177703] [chk] 53 快照 hwnd=000a10fe name=[��ħ����] chk=0 en=0
+[13177953] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[13177968] [chk] battle checks ini=0/0 -> chk=0/0
+[13179718] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[13179968] [chk] battle checks ini=0/0 -> chk=0/0
+[16040343] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[16040343] [linepos] hook 0x47A12D -> (215,165) stub=00670000  x1=85 y1=165 start=5 line=1
+[16040343] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[16040343] [Loader] 单步热键: 钩子已装 hook=6f6d0fef (只对本实例前台生效)
+[16042734] [chk] 52 快照 hwnd=00020ffe name=[�Զ��糡] chk=0 en=0
+[16042734] [chk] 53 快照 hwnd=00021000 name=[��ħ����] chk=0 en=0
+[16042984] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[16042984] [chk] battle checks ini=0/0 -> chk=0/0
+[16044812] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[16045046] [chk] battle checks ini=0/0 -> chk=0/0
+[16898843] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[16898859] [linepos] hook 0x47A12D -> (215,165) stub=008d0000  x1=85 y1=165 start=5 line=1
+[16898859] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[16898859] [Loader] 单步热键: 钩子已装 hook=326e07ed (只对本实例前台生效)
+[16901281] [chk] 52 快照 hwnd=00190ec0 name=[�Զ��糡] chk=0 en=0
+[16901281] [chk] 53 快照 hwnd=00530c5e name=[��ħ����] chk=0 en=0
+[16901546] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[16901546] [chk] battle checks ini=0/0 -> chk=0/0
+[16903390] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[16903562] [chk] battle checks ini=0/0 -> chk=0/0
+[18306234] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[18306234] [linepos] hook 0x47A12D -> (215,165) stub=00770000  x1=85 y1=165 start=5 line=1
+[18306234] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[18306234] [Loader] 单步热键: 钩子已装 hook=5fd013b5 (只对本实例前台生效)
+[18308781] [chk] 52 快照 hwnd=00110fa6 name=[�Զ��糡] chk=0 en=0
+[18308781] [chk] 53 快照 hwnd=00200ef2 name=[��ħ����] chk=0 en=0
+[18309031] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[18309031] [chk] battle checks ini=0/0 -> chk=0/0
+[18310796] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[18311046] [chk] battle checks ini=0/0 -> chk=0/0
+[27275156] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[27275156] [linepos] hook 0x47A12D -> (215,165) stub=00a00000  x1=85 y1=165 start=5 line=1
+[27275156] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[27275156] [Loader] 单步热键: 钩子已装 hook=4dd811f1 (只对本实例前台生效)
+[27277734] [chk] 52 快照 hwnd=002e105a name=[�Զ��糡] chk=0 en=0
+[27277750] [chk] 53 快照 hwnd=000d118c name=[��ħ����] chk=0 en=0
+[27278000] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[27278000] [chk] battle checks ini=0/0 -> chk=0/0
+[27279828] [chk] four ini 0/1/0/0 -> chk 0/1/0/0
+[27280015] [chk] battle checks ini=0/0 -> chk=0/0
+[61531906] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[61531906] [linepos] hook 0x47A12D -> (215,165) stub=008c0000  x1=85 y1=165 start=5 line=1
+[61531906] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[61531906] [Loader] 单步热键: 钩子已装 hook=c8860f63 (只对本实例前台生效)
+[61534343] [chk] 52 快照 hwnd=000403fa name=[�Զ��糡] chk=0 en=0
+[61534343] [chk] 53 快照 hwnd=00040424 name=[��ħ����] chk=0 en=0
+[61534593] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[61534593] [chk] battle checks ini=0/0 -> chk=0/0
+[61536421] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[61536687] [chk] battle checks ini=0/0 -> chk=0/0
+[63408937] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[63408937] [linepos] hook 0x47A12D -> (215,165) stub=006b0000  x1=85 y1=165 start=5 line=1
+[63408937] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[63408937] [Loader] 单步热键: 钩子已装 hook=01fe0a31 (只对本实例前台生效)
+[63410234] [chk] 52 快照 hwnd=00070f10 name=[�Զ��糡] chk=0 en=0
+[63410234] [chk] 53 快照 hwnd=000b0fdc name=[��ħ����] chk=0 en=0
+[63410468] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[63410468] [chk] battle checks ini=0/0 -> chk=0/0
+[63412265] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[63412484] [chk] battle checks ini=0/0 -> chk=0/0
+[63546671] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[63546671] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[63546671] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[63546671] [Loader] 单步热键: 钩子已装 hook=a6b6018d (只对本实例前台生效)
+[63548468] [chk] 52 快照 hwnd=000b0c52 name=[�Զ��糡] chk=0 en=0
+[63548468] [chk] 53 快照 hwnd=000f0b82 name=[��ħ����] chk=0 en=0
+[63548718] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[63548718] [chk] battle checks ini=0/0 -> chk=0/0
+[63550484] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[63550734] [chk] battle checks ini=0/0 -> chk=0/0
+[63648218] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[63648218] [linepos] hook 0x47A12D -> (215,165) stub=02010000  x1=85 y1=165 start=5 line=1
+[63648218] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[63648218] [Loader] 单步热键: 钩子已装 hook=013b0f0b (只对本实例前台生效)
+[63650609] [chk] 52 快照 hwnd=000209b6 name=[�Զ��糡] chk=0 en=0
+[63650609] [chk] 53 快照 hwnd=000209be name=[��ħ����] chk=0 en=0
+[63650875] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[63650875] [chk] battle checks ini=0/0 -> chk=0/0
+[63652625] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[63652890] [chk] battle checks ini=0/0 -> chk=0/0
+[63673125] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[63673125] [linepos] hook 0x47A12D -> (215,165) stub=00810000  x1=85 y1=165 start=5 line=1
+[63673125] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[63673125] [Loader] 单步热键: 钩子已装 hook=39e0033b (只对本实例前台生效)
+[63676031] [chk] 52 快照 hwnd=000705a6 name=[�Զ��糡] chk=0 en=0
+[63676031] [chk] 53 快照 hwnd=001306c0 name=[��ħ����] chk=0 en=0
+[63676281] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[63676281] [chk] battle checks ini=0/0 -> chk=0/0
+[63678031] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[63678296] [chk] battle checks ini=0/0 -> chk=0/0
+[63700718] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[63700718] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[63700718] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[63700718] [Loader] 单步热键: 钩子已装 hook=015c0d9b (只对本实例前台生效)
+[63704250] [chk] 52 快照 hwnd=00090a34 name=[�Զ��糡] chk=0 en=0
+[63704250] [chk] 53 快照 hwnd=00020b58 name=[��ħ����] chk=0 en=0
+[63704515] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[63704515] [chk] battle checks ini=0/0 -> chk=0/0
+[63706265] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[63706531] [chk] battle checks ini=0/0 -> chk=0/0
+[68305390] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[68305390] [linepos] hook 0x47A12D -> (215,165) stub=006a0000  x1=85 y1=165 start=5 line=1
+[68305390] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[68305390] [Loader] 单步热键: 钩子已装 hook=fd751211 (只对本实例前台生效)
+[68307984] [chk] 52 快照 hwnd=001508e2 name=[�Զ��糡] chk=0 en=0
+[68307984] [chk] 53 快照 hwnd=00401004 name=[��ħ����] chk=0 en=0
+[68308250] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[68308250] [chk] battle checks ini=0/0 -> chk=0/0
+[68310000] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[68310265] [chk] battle checks ini=0/0 -> chk=0/0
+[72511984] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[72511984] [linepos] hook 0x47A12D -> (215,165) stub=00760000  x1=85 y1=165 start=5 line=1
+[72511984] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[72511984] [Loader] 单步热键: 钩子已装 hook=546906f3 (只对本实例前台生效)
+[72516953] [chk] 52 快照 hwnd=000b0422 name=[�Զ��糡] chk=0 en=0
+[72516953] [chk] 53 快照 hwnd=00180eee name=[��ħ����] chk=0 en=0
+[72517218] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[72517218] [chk] battle checks ini=0/0 -> chk=0/0
+[72519015] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[72519250] [chk] battle checks ini=0/0 -> chk=0/0
+[75749734] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[75749734] [linepos] hook 0x47A12D -> (215,165) stub=00770000  x1=85 y1=165 start=5 line=1
+[75749734] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[75749734] [Loader] 单步热键: 钩子已装 hook=0f9e1009 (只对本实例前台生效)
+[75752296] [chk] 52 快照 hwnd=00310a4c name=[�Զ��糡] chk=0 en=0
+[75752312] [chk] 53 快照 hwnd=000e09e6 name=[��ħ����] chk=0 en=0
+[75752562] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[75752562] [chk] battle checks ini=0/0 -> chk=0/0
+[75754343] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[75754593] [chk] battle checks ini=0/0 -> chk=0/0
+[78245250] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[78245250] [linepos] hook 0x47A12D -> (215,165) stub=006c0000  x1=85 y1=165 start=5 line=1
+[78245250] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[78245250] [Loader] 单步热键: 钩子已装 hook=1f5c02b1 (只对本实例前台生效)
+[78247734] [chk] 52 快照 hwnd=004010e4 name=[�Զ��糡] chk=0 en=0
+[78247734] [chk] 53 快照 hwnd=003f100a name=[��ħ����] chk=0 en=0
+[78248000] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[78248015] [chk] battle checks ini=0/0 -> chk=0/0
+[78249812] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[78250046] [chk] battle checks ini=0/0 -> chk=0/0
+[81334250] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[81334250] [linepos] hook 0x47A12D -> (215,165) stub=00720000  x1=85 y1=165 start=5 line=1
+[81334250] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[81334250] [Loader] 单步热键: 钩子已装 hook=50ff0a05 (只对本实例前台生效)
+[81336703] [chk] 52 快照 hwnd=001f0514 name=[�Զ��糡] chk=0 en=0
+[81336703] [chk] 53 快照 hwnd=003c07ba name=[��ħ����] chk=0 en=0
+[81336953] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[81336953] [chk] battle checks ini=0/0 -> chk=0/0
+[81338703] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[81338968] [chk] battle checks ini=0/0 -> chk=0/0
+[88112125] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[88112125] [linepos] hook 0x47A12D -> (215,165) stub=00770000  x1=85 y1=165 start=5 line=1
+[88112140] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[88112140] [Loader] 单步热键: 钩子已装 hook=d2d61363 (只对本实例前台生效)
+[88114593] [chk] 52 快照 hwnd=00721282 name=[�Զ��糡] chk=0 en=0
+[88114593] [chk] 53 快照 hwnd=004e0782 name=[��ħ����] chk=0 en=0
+[88114843] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[88114843] [chk] battle checks ini=0/0 -> chk=0/0
+[88116671] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[88116859] [chk] battle checks ini=0/0 -> chk=0/0
+[94263828] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[94263828] [linepos] hook 0x47A12D -> (215,165) stub=006a0000  x1=85 y1=165 start=5 line=1
+[94263828] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[94263828] [Loader] 单步热键: 钩子已装 hook=3896158f (只对本实例前台生效)
+[94266359] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[94266359] [linepos] hook 0x47A12D -> (215,165) stub=005f0000  x1=85 y1=165 start=5 line=1
+[94266359] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[94266359] [Loader] 单步热键: 钩子已装 hook=79e61399 (只对本实例前台生效)
+[94266812] [chk] 52 快照 hwnd=00be1018 name=[�Զ��糡] chk=0 en=0
+[94266828] [chk] 53 快照 hwnd=0065104a name=[��ħ����] chk=0 en=0
+[94267125] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[94267125] [chk] battle checks ini=0/0 -> chk=0/0
+[94268890] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[94269187] [chk] battle checks ini=0/0 -> chk=0/0
+[94270109] [chk] 52 快照 hwnd=003c0d60 name=[�Զ��糡] chk=0 en=0
+[94270109] [chk] 53 快照 hwnd=00601112 name=[��ħ����] chk=0 en=0
+[94270359] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[94270359] [chk] battle checks ini=0/0 -> chk=0/0
+[94272125] [chk] four ini 1/0/0/0 -> chk 1/0/0/0
+[94272375] [chk] battle checks ini=0/0 -> chk=0/0
+[145543250] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[145543250] [linepos] hook 0x47A12D -> (215,165) stub=005b0000  x1=85 y1=165 start=5 line=1
+[145543250] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[145543250] [Loader] 单步热键: 钩子已装 hook=84680c19 (只对本实例前台生效)
+[145545109] [chk] 52 快照 hwnd=002c0f9c name=[�Զ��糡] chk=0 en=0
+[145545109] [chk] 53 快照 hwnd=0042045e name=[��ħ����] chk=0 en=0
+[145545343] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[145545343] [chk] battle checks ini=0/0 -> chk=0/0
+[145547109] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[145547359] [chk] battle checks ini=0/0 -> chk=0/0
+[165145906] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[165145921] [linepos] hook 0x47A12D -> (215,165) stub=00ab0000  x1=85 y1=165 start=5 line=1
+[165145921] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[165145921] [Loader] 单步热键: 钩子已装 hook=61241273 (只对本实例前台生效)
+[165148593] [chk] 52 快照 hwnd=002b044a name=[�Զ��糡] chk=0 en=0
+[165148593] [chk] 53 快照 hwnd=00240f90 name=[��ħ����] chk=0 en=0
+[165148875] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[165148890] [chk] battle checks ini=0/0 -> chk=0/0
+[165150609] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[165150890] [chk] battle checks ini=0/0 -> chk=0/0
+[177126953] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[177126953] [linepos] hook 0x47A12D -> (215,165) stub=00770000  x1=85 y1=165 start=5 line=1
+[177126968] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[177126968] [Loader] 单步热键: 钩子已装 hook=b4b815ab (只对本实例前台生效)
+[177129015] [chk] 52 快照 hwnd=00350858 name=[�Զ��糡] chk=0 en=0
+[177129015] [chk] 53 快照 hwnd=002b055a name=[��ħ����] chk=0 en=0
+[177129265] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[177129265] [chk] battle checks ini=0/0 -> chk=0/0
+[177131046] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[177131265] [chk] battle checks ini=0/0 -> chk=0/0
+[260665031] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[260665031] [linepos] hook 0x47A12D -> (215,165) stub=00770000  x1=85 y1=165 start=5 line=1
+[260665031] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[260665031] [Loader] 单步热键: 钩子已装 hook=7d4302b7 (只对本实例前台生效)
+[260668750] [chk] 52 快照 hwnd=00701060 name=[�Զ��糡] chk=0 en=0
+[260668750] [chk] 53 快照 hwnd=016d11d0 name=[��ħ����] chk=0 en=0
+[260669015] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[260669015] [chk] battle checks ini=0/0 -> chk=0/0
+[260670765] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[260671031] [chk] battle checks ini=0/0 -> chk=0/0
+[269771750] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[269771750] [linepos] hook 0x47A12D -> (240,160) stub=00720000  x1=235 y1=165 start=5 line=1
+[269771750] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[269771750] [Loader] 单步热键: 钩子已装 hook=b39202f1 (只对本实例前台生效)
+[269772968] [ui] posbtn x=68 w=77 textW=72 CLIP
+[269772984] [chk] 52 快照 hwnd=008a13b6 name=[�Զ��糡] chk=0 en=0
+[269772984] [chk] 53 快照 hwnd=00310e70 name=[��ħ����] chk=0 en=0
+[269773218] [tree] 慢拍补挂脚本树 hwnd=000a0a6e (第 1 次尝试)
+[269773234] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[269773234] [chk] battle checks ini=0/0 -> chk=0/0
+[269774984] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[269775234] [chk] battle checks ini=0/0 -> chk=0/0
+[269789937] [chk] battle checks ini=0/0 -> chk=0/0
+[269789937] [chk] 账号 nono01 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[269789937] [pos] 账号 nono01 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[269792109] [chk] battle checks ini=0/0 -> chk=0/0
+[269816312] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[269816312] [linepos] hook 0x47A12D -> (240,160) stub=00720000  x1=235 y1=165 start=5 line=1
+[269816312] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[269816312] [Loader] 单步热键: 钩子已装 hook=185610bd (只对本实例前台生效)
+[269817968] [ui] posbtn x=68 w=77 textW=72 CLIP
+[269817984] [chk] 52 快照 hwnd=000905de name=[�Զ��糡] chk=0 en=0
+[269818000] [chk] 53 快照 hwnd=000e0620 name=[��ħ����] chk=0 en=0
+[269818234] [tree] 慢拍补挂脚本树 hwnd=000b0bd6 (第 1 次尝试)
+[269818250] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[269818250] [chk] battle checks ini=0/0 -> chk=0/0
+[269820015] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[269820265] [chk] battle checks ini=0/0 -> chk=0/0
+[269834406] [chk] battle checks ini=0/0 -> chk=0/0
+[269834406] [chk] 账号 nono02 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[269834406] [pos] 账号 nono02 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[269836406] [chk] battle checks ini=0/0 -> chk=0/0
+[269864437] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[269864437] [linepos] hook 0x47A12D -> (240,160) stub=00720000  x1=235 y1=165 start=5 line=1
+[269864437] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[269864437] [Loader] 单步热键: 钩子已装 hook=47a206e1 (只对本实例前台生效)
+[269866484] [ui] posbtn x=68 w=77 textW=72 CLIP
+[269866500] [chk] 52 快照 hwnd=000a0898 name=[�Զ��糡] chk=0 en=0
+[269866500] [chk] 53 快照 hwnd=000808f0 name=[��ħ����] chk=0 en=0
+[269866734] [tree] 慢拍补挂脚本树 hwnd=00190bb6 (第 1 次尝试)
+[269866750] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[269866765] [chk] battle checks ini=0/0 -> chk=0/0
+[269868515] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[269868765] [chk] battle checks ini=0/0 -> chk=0/0
+[269880546] [chk] battle checks ini=0/0 -> chk=0/0
+[269880546] [chk] 账号 nono03 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[269880546] [pos] 账号 nono03 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[269882562] [chk] battle checks ini=0/0 -> chk=0/0
+[269885296] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[269885296] [linepos] hook 0x47A12D -> (240,160) stub=00950000  x1=235 y1=165 start=5 line=1
+[269885296] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[269885296] [Loader] 单步热键: 钩子已装 hook=276301b3 (只对本实例前台生效)
+[269887875] [ui] posbtn x=68 w=77 textW=72 CLIP
+[269887890] [chk] 52 快照 hwnd=001c0c44 name=[�Զ��糡] chk=0 en=0
+[269887890] [chk] 53 快照 hwnd=00130c98 name=[��ħ����] chk=0 en=0
+[269888156] [tree] 慢拍补挂脚本树 hwnd=006610b0 (第 1 次尝试)
+[269888156] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[269888156] [chk] battle checks ini=0/0 -> chk=0/0
+[269889906] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[269890171] [chk] battle checks ini=0/0 -> chk=0/0
+[269903390] [chk] battle checks ini=0/0 -> chk=0/0
+[269903390] [chk] 账号 nono04 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[269903390] [pos] 账号 nono04 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[269905406] [chk] battle checks ini=0/0 -> chk=0/0
+[269907812] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[269907812] [linepos] hook 0x47A12D -> (240,160) stub=00720000  x1=235 y1=165 start=5 line=1
+[269907812] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[269907812] [Loader] 单步热键: 钩子已装 hook=7b2a03ed (只对本实例前台生效)
+[269910937] [ui] posbtn x=68 w=77 textW=72 CLIP
+[269910953] [chk] 52 快照 hwnd=000a1034 name=[�Զ��糡] chk=0 en=0
+[269910953] [chk] 53 快照 hwnd=000510c4 name=[��ħ����] chk=0 en=0
+[269911218] [tree] 慢拍补挂脚本树 hwnd=00160c1a (第 1 次尝试)
+[269911218] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[269911234] [chk] battle checks ini=0/0 -> chk=0/0
+[269912953] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[269913250] [chk] battle checks ini=0/0 -> chk=0/0
+[269923953] [chk] battle checks ini=0/0 -> chk=0/0
+[269923953] [chk] 账号 nono05 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[269923953] [pos] 账号 nono05 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[269925953] [chk] battle checks ini=0/0 -> chk=0/0
+[274773250] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[274773250] [linepos] hook 0x47A12D -> (240,160) stub=009b0000  x1=235 y1=165 start=5 line=1
+[274773250] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[274773250] [Loader] 单步热键: 钩子已装 hook=d5620519 (只对本实例前台生效)
+[274775671] [ui] posbtn x=68 w=77 textW=72 CLIP
+[274775687] [chk] 52 快照 hwnd=003f109c name=[�Զ��糡] chk=0 en=0
+[274775687] [chk] 53 快照 hwnd=001b041c name=[��ħ����] chk=0 en=0
+[274775921] [tree] 慢拍补挂脚本树 hwnd=00c31164 (第 1 次尝试)
+[274775937] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[274775937] [chk] battle checks ini=0/0 -> chk=0/0
+[274777687] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[274777953] [chk] battle checks ini=0/0 -> chk=0/0
+[274796562] [chk] battle checks ini=0/0 -> chk=0/0
+[274796562] [chk] 账号 ceshi001 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[274796562] [pos] 账号 ceshi001 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[274798578] [chk] battle checks ini=0/0 -> chk=0/0
+[833062] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[833062] [linepos] hook 0x47A12D -> (240,160) stub=00770000  x1=235 y1=165 start=5 line=1
+[833062] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[833062] [Loader] 单步热键: 钩子已装 hook=000e0557 (只对本实例前台生效)
+[834390] [ui] posbtn x=68 w=77 textW=72 CLIP
+[834437] [chk] 52 快照 hwnd=000105f0 name=[�Զ��糡] chk=0 en=0
+[834437] [chk] 53 快照 hwnd=000105f2 name=[��ħ����] chk=0 en=0
+[834671] [tree] 慢拍补挂脚本树 hwnd=0001065a (第 1 次尝试)
+[834687] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[834687] [chk] battle checks ini=0/0 -> chk=0/0
+[836468] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[836687] [chk] battle checks ini=0/0 -> chk=0/0
+[844640] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[844640] [linepos] hook 0x47A12D -> (240,160) stub=00680000  x1=235 y1=165 start=5 line=1
+[844640] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[844640] [Loader] 单步热键: 钩子已装 hook=0056040f (只对本实例前台生效)
+[845203] [chk] battle checks ini=0/0 -> chk=0/0
+[845203] [chk] 账号 nono01 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[845203] [pos] 账号 nono01 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[846234] [ui] posbtn x=68 w=77 textW=72 CLIP
+[846234] [chk] 52 快照 hwnd=0001077a name=[�Զ��糡] chk=0 en=0
+[846234] [chk] 53 快照 hwnd=0001077c name=[��ħ����] chk=0 en=0
+[846484] [tree] 慢拍补挂脚本树 hwnd=000107e4 (第 1 次尝试)
+[846484] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[846500] [chk] battle checks ini=0/0 -> chk=0/0
+[847218] [chk] battle checks ini=0/0 -> chk=0/0
+[848250] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[848515] [chk] battle checks ini=0/0 -> chk=0/0
+[857812] [chk] battle checks ini=0/0 -> chk=0/0
+[857812] [chk] 账号 nono02 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[857812] [pos] 账号 nono02 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[859812] [chk] battle checks ini=0/0 -> chk=0/0
+[862062] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[862062] [linepos] hook 0x47A12D -> (240,160) stub=02310000  x1=235 y1=165 start=5 line=1
+[862062] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[862062] [Loader] 单步热键: 钩子已装 hook=00820773 (只对本实例前台生效)
+[864062] [ui] posbtn x=68 w=77 textW=72 CLIP
+[864078] [chk] 52 快照 hwnd=00010902 name=[�Զ��糡] chk=0 en=0
+[864078] [chk] 53 快照 hwnd=00010904 name=[��ħ����] chk=0 en=0
+[864328] [tree] 慢拍补挂脚本树 hwnd=0001096c (第 1 次尝试)
+[864343] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[864343] [chk] battle checks ini=0/0 -> chk=0/0
+[866078] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[866359] [chk] battle checks ini=0/0 -> chk=0/0
+[876218] [chk] battle checks ini=0/0 -> chk=0/0
+[876218] [chk] 账号 nono03 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[876218] [pos] 账号 nono03 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[878218] [chk] battle checks ini=0/0 -> chk=0/0
+[886359] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[886359] [linepos] hook 0x47A12D -> (240,160) stub=020d0000  x1=235 y1=165 start=5 line=1
+[886359] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[886359] [Loader] 单步热键: 钩子已装 hook=03ba0765 (只对本实例前台生效)
+[888953] [ui] posbtn x=68 w=77 textW=72 CLIP
+[888968] [chk] 52 快照 hwnd=00010a8e name=[�Զ��糡] chk=0 en=0
+[888968] [chk] 53 快照 hwnd=00010a90 name=[��ħ����] chk=0 en=0
+[889218] [tree] 慢拍补挂脚本树 hwnd=00010af8 (第 1 次尝试)
+[889218] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[889234] [chk] battle checks ini=0/0 -> chk=0/0
+[890968] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[891265] [chk] battle checks ini=0/0 -> chk=0/0
+[900562] [chk] battle checks ini=0/0 -> chk=0/0
+[900562] [chk] 账号 nono04 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[900562] [pos] 账号 nono04 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[902578] [chk] battle checks ini=0/0 -> chk=0/0
+[965953] [okpos] okX=365 okY=285 -> 0x46F495=011D016D
+[965953] [linepos] hook 0x47A12D -> (240,160) stub=007f0000  x1=235 y1=165 start=5 line=1
+[965953] [Loader] 单步热键配置: vk=0x79 mods=0 (0=关闭)
+[965953] [Loader] 单步热键: 钩子已装 hook=02420a6f (只对本实例前台生效)
+[969015] [ui] posbtn x=68 w=77 textW=72 CLIP
+[969031] [chk] 52 快照 hwnd=00010c18 name=[�Զ��糡] chk=0 en=0
+[969031] [chk] 53 快照 hwnd=00010c1a name=[��ħ����] chk=0 en=0
+[969296] [tree] 慢拍补挂脚本树 hwnd=00010c84 (第 1 次尝试)
+[969312] [chk] 激活 52/53 -> 战斗托管/战斗调试 (ini battle=0 alt=0)
+[969312] [chk] battle checks ini=0/0 -> chk=0/0
+[971046] [chk] four ini 0/0/0/0 -> chk 0/0/0/0
+[971328] [chk] battle checks ini=0/0 -> chk=0/0
+[980109] [chk] battle checks ini=0/0 -> chk=0/0
+[980109] [chk] 账号 nono05 应用勾选 recv=0 send=0 console=0 autorun=0 battle=0 alt=0 (dbg 公共=0) script=
+[980109] [pos] 账号 nono05 恢复布局 game/luna, console=0 dbg现在=0 pendCon=0 pendDbg=0
+[982140] [chk] battle checks ini=0/0 -> chk=0/0

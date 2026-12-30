@@ -1,0 +1,50 @@
+luna_net_all —— 全兼容版（Win7 / Win8 / Win10 / Win11）
+=====================================================
+
+跟 luna_net 的区别
+------------------
+只有三个 dll 不一样（都是同源码重编，功能与 luna_net 完全一致）：
+    luna_loader.dll          （根目录）
+    lib\luna_loader.dll      （旧包里遗留的副本，一并换掉，防止被误加载）
+    lib\luna_core.dll
+这些都是用 MinGW-w64 i686 **msvcrt** 工具链重编的，只依赖 msvcrt.dll。
+
+luna_net（旧）：依赖 api-ms-win-crt-*.dll → 要求 Win10+，Win7 会报
+                "找不到 api-ms-win-crt-runtime-l1-1-0.dll"
+luna_net_all ：只依赖 msvcrt.dll（Windows 自带）+ 系统 DLL，Win7 直接跑
+
+不需要装任何运行库，不需要附带 libgcc_s_dw2-1.dll / libwinpthread-1.dll，
+也不需要 VC++ 运行库。
+
+发包前必做
+----------
+删掉  lib\luna_net.token
+   这是本机登录缓存（内含加密的账号密码）。别人机器上解不开、没用，
+   但没必要跟着包走。删掉后对方第一次打开要手输一次账号密码。
+
+还能用旧包吗
+------------
+可以，但要在 luna.exe 同级补两个文件：
+    libgcc_s_dw2-1.dll     <- C:\mingw32\bin\libgcc_s_dw2-1.dll
+    libwinpthread-1.dll    <- C:\mingw32\bin\libwinpthread-1.dll
+不推荐：补完这两个，后面可能还会缺下一个（这就是改出 luna_net_all 的原因）。
+
+已验证
+------
+2026-11-03 本机实测：pub 账号登录 rc=0，1.9 秒进游戏，寻路/打码正常。
+
+已知边界
+--------
+1) Windows XP 不支持（用到了 bcrypt.dll，XP 没有这个 DLL）。
+   需要 XP 的话要再改一处随机数实现，另说。
+
+2) 下面这几个文件**不是**本工具编译的，仍依赖 UCRT（api-ms-win-crt-*.dll），
+   在没装 UCRT 补丁的老 Win7 上会加载失败，但不影响主功能：
+       lib\win.dll            第三方 lua 扩展，脚本里 require("win") 才加载
+       lib\str.dll            同上，require("str")
+       lib\出票工具.exe        附带小工具
+       lib\CDKEY工具.exe       附带小工具
+   主功能（登录 / 寻路 / 打码 / 战托）只用 luna_loader.dll + lib\luna_core.dll，
+   这两个已全部改成 msvcrt，Win7 裸机可直接跑。
+   老 Win7 想用 win.dll 那类脚本，装一次 KB2999226（UCRT 更新）即可，
+   Windows Update 一般会自动装。

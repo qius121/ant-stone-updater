@@ -1,0 +1,56 @@
+[15:00:52] ==== full_run v3 start ====
+[15:00:52] step0 ini left untouched (47/48/69/70 by ini, 52/53 after login)
+[15:00:52] step0b usrinfo loaded: 账号长度=7 主机=13 副机=1
+[15:00:52] step1 assa launched pid=16672
+[15:00:52] step1 assa pid=16672
+[15:00:52] step1 btn77 = "启动石器" (初始化完成, 用时 0.4 秒)
+[15:00:52] step1 controls found: btn77 id9 id70 id13 id14 id18 id81 lb106
+[15:00:53] step1 auto-script id70 = 0 (left untouched)
+[15:00:53] step1: launch+login only -- no lua switch id9, no script list, no script run
+[15:00:53] step1 assa focus=False
+[15:00:53] step2 btn77 BM_CLICK posted=True
+[15:00:54] step2 btn77 = "隐藏窗口" (8001 初始化完成, 用时 1.3 秒)
+[15:00:54] step2 按父子关系认出 game pid=9228  (父 luna pid=16672)
+[15:00:54] step2 game focus=True
+[15:00:54] step3 addr_acc=72675960 addr_pwd=72723032
+[15:00:54] step3 w_acc ok_8
+[15:00:54] step3 w_pwd ok_13
+[15:00:54] step3_acc verified
+[15:00:54] step3_pwd verified
+[15:00:54] step4 item[0]=「活动互动」1线                    活动电信1线,活动联通1线,活动移动1线,活动海外1线
+[15:00:54] step4 item[1]=「摆摊交易」4线                    摆摊电信4线,摆摊联通4线,摆摊移动4线,摆摊海外4线
+[15:00:54] step4 item[2]=练级挂机5线                    族战电信5线,族战联通5线,石器移动5线,石器海外5线
+[15:00:54] step4 item[3]=练级挂机6线                    石器电信6线,石器联通6线,石器移动6线,石器海外6线
+[15:00:54] step4 item[4]=「庄园族战」2线                    族战电信2线,族战联通2线,族战移动2线,族战海外2线
+[15:00:54] step4 item[5]=练级挂机7线                    石器挂机7线
+[15:00:54] step4 item[6]=练级挂机8线                    石器电信8线,石器联通8线
+[15:00:54] step4 item[7]=练级挂机13                    电信 13专线,联通 13专线,移动 13专线,海外 13专线
+[15:00:54] step4 item[8]=「双号副本」3线                    石器电信3线,石器联通3线,石器移动3线,石器海外3线
+[15:00:54] step4 item[9]=「练级副本」9线                    石器电信9线,石器联通9线
+[15:00:54] step4 item[10]=10 19 20线                    挂机 10专线,备用 10专线,电信 19专线,其他 19专线,电信 20专线,其他 20专线
+[15:00:54] step4 item[11]=11 21 22线                    挂机 11专线,备用 11专线,电信 21专线,其他 21专线,电信 22专线,其他 22专线,电信 23专线,其他 23专线
+[15:00:54] step4 item[12]=全球加速12                    电信 12专线,联通 12专线,移动 12专线,港澳台 12线,美国 12专线
+[15:00:54] step4 item[13]=14 16 17 18                    电信 14专线,联通移动14线,移动 14专线,海外 14专线,电信 16专线,联通 16专线,移动 16专线,海外 16专线,电信 17专线,联通 17专线,移动 17专线,海外 17专线,电信 18专线,联通 18专线,移动 18专线
+[15:00:54] step4 item[14]=公司专线15                    公司电信15,公司联通15,「活动互动」1线,「摆摊交易」4线
+[15:00:54] step4 select index=7 (host 13) of 15
+[15:00:55] step4 count=15 set=7 notify_sel=True notify_close=True cur=7
+[15:00:55] step4b item[0]=电信 13专线
+[15:00:55] step4b item[1]=联通 13专线
+[15:00:55] step4b item[2]=移动 13专线
+[15:00:55] step4b item[3]=海外 13专线
+[15:00:55] step4b 条目里没有 1, 退回序号 0
+[15:00:55] step4b 副机=1 -> index 0 set=0 of 4
+[15:00:55] step5 w_acc2 ok_8
+[15:00:55] step5 w_pwd2 ok_13
+[15:00:55] step5_acc verified
+[15:00:55] step5_pwd verified
+[15:00:55] auto-login id81 check 0 -> 1 (第1次点击, 用时 0.2 秒)
+[15:00:55] step6 waiting in-game: mem GAME@0x4630DF0==3/WORLD@0x4630DD8==9 (300ms 一轮, 最长 240 秒)
+[15:00:57] step6 in-game by mem: GAME=3 WORLD=9 (用时 2.5 秒)
+[15:00:57] step6 in game
+[15:01:00] auto-fight id13 check 0 -> 1 (第1次点击, 用时 0.2 秒)
+[15:01:00] fast-fight id14 check 0 -> 1 (第1次点击, 用时 0.2 秒)
+[15:01:00] auto-KNPC id18 check 0 -> 1 (第1次点击, 用时 0.2 秒)
+[15:01:00] step8 asserts: auto-script id70=0 (ini-driven, no login gate), lua id9=0 (must be 0: not clicked, list not populated)
+[15:01:00] step8 ini enabled left untouched whole run
+==== full_run v3 done ====

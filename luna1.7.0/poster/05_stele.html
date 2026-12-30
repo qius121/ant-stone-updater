@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LUNA · 05 金石拓片 · 东方极简</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:900px;height:1350px;overflow:hidden;position:relative;color:#25211c;
+ font-family:"KaiTi","STKaiti","SimSun",serif;
+ background:radial-gradient(circle at 30% 20%,#f6efdd,#e9dfc6 70%,#e1d5b9 100%)}
+.fiber{position:absolute;inset:0;opacity:.5;
+ background:repeating-linear-gradient(92deg,rgba(120,95,55,.035) 0 1px,transparent 1px 7px),
+            repeating-linear-gradient(3deg,rgba(120,95,55,.028) 0 1px,transparent 1px 9px)}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 100px rgba(120,95,55,.2)}
+.border{position:absolute;inset:40px 48px;border:1px solid rgba(60,50,35,.55);
+ box-shadow:inset 0 0 0 5px rgba(246,239,221,.6),inset 0 0 0 6px rgba(60,50,35,.28)}
+.moon{position:absolute;left:96px;top:110px;width:246px;height:246px;border-radius:50%;
+ background:radial-gradient(circle at 40% 38%,rgba(255,252,238,.9),rgba(214,203,174,.55) 72%,rgba(180,168,138,.15) 100%);
+ box-shadow:0 0 0 1px rgba(80,70,50,.18),0 0 60px rgba(255,250,230,.7)}
+.moon:after{content:"";position:absolute;inset:16px;border-radius:50%;border:1px solid rgba(80,70,50,.12)}
+.hills{position:absolute;left:0;right:0;top:950px;height:230px;opacity:.38}
+.title-v{position:absolute;right:96px;top:104px;writing-mode:vertical-rl;text-orientation:upright;
+ font-size:110px;line-height:1.18;letter-spacing:18px;font-weight:700;color:#211d18}
+.sub-v{position:absolute;right:224px;top:132px;writing-mode:vertical-rl;
+ font-size:19px;letter-spacing:7px;color:#5a4c39;line-height:2}
+.en-v{position:absolute;right:270px;top:142px;writing-mode:vertical-rl;
+ font:12px/2 Consolas,monospace;letter-spacing:4px;color:#8a7758}
+.verse{position:absolute;left:110px;top:392px;width:360px;font-size:18px;line-height:1.95;
+ letter-spacing:3px;color:#3a3327}
+.verse b{font-size:24px;letter-spacing:5px;color:#211d18;font-weight:700}
+.verse .ink{color:#8a7758;font-size:13.5px;letter-spacing:2px;line-height:1.75}
+.cols{position:absolute;left:110px;right:330px;top:730px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;
+ border-top:1px solid rgba(60,50,35,.5);padding-top:18px}
+.cols div{writing-mode:vertical-rl;font-size:15.5px;letter-spacing:5px;line-height:1.9;height:210px;color:#332d23}
+.cols div span{color:#a8342a;font-size:13px;letter-spacing:2px}
+.seal{position:absolute;right:106px;bottom:186px;width:92px;height:92px;background:#a8342a;color:#f6efdd;
+ display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1.05;letter-spacing:0;
+ writing-mode:vertical-rl;transform:rotate(3deg);box-shadow:0 0 0 4px rgba(168,52,42,.18)}
+.line{position:absolute;left:110px;right:110px;bottom:150px;height:1px;background:rgba(60,50,35,.5)}
+.foot{position:absolute;left:110px;right:110px;bottom:88px;display:flex;justify-content:space-between;gap:20px;
+ font:10.5px/1.8 "SimSun",serif;letter-spacing:.8px;color:#6f6049;white-space:nowrap}
+.foot b{color:#211d18;font-weight:700}
+</style>
+</head>
+<body>
+<div class="fiber"></div><div class="vig"></div><div class="border"></div>
+<div class="moon"></div>
+<svg class="hills" viewBox="0 0 900 300" preserveAspectRatio="none">
+  <path d="M0 250 C120 180 180 215 260 165 C330 122 400 190 470 160 C560 120 640 200 720 170 C790 145 850 185 900 165 L900 300 L0 300Z" fill="rgba(70,66,55,.13)"/>
+  <path d="M0 275 C140 235 210 255 300 220 C390 188 470 245 560 215 C650 188 740 240 820 215 C860 203 880 210 900 205 L900 300 L0 300Z" fill="rgba(70,66,55,.2)"/>
+  <path d="M0 292 C160 268 260 282 360 262 C470 240 570 280 680 258 C780 240 850 268 900 255 L900 300 L0 300Z" fill="rgba(70,66,55,.26)"/>
+</svg>
+
+<div class="title-v">露娜</div>
+<div class="sub-v">石器时代 · 游戏内 Lua 脚本引擎</div>
+<div class="en-v">LUNA / v1.6.8 / LUA 5.5.1 / IN-PROCESS</div>
+
+<div class="verse">
+  <b>月落游戏里，<br>脚本自生光。</b><br><br>
+  <span class="ink">以 DLL 注入之法，置 Lua 解释器于游戏进程。<br>
+  读内存、发封包、观人物与战场，俱在掌中。<br>
+  脚本以 UTF-8 书之，中文可直入其码。<br>
+  与 assa 共存互补，四向互通，旧稿不必改。<br>
+  规则与模型在云，网格只驻内存；<br>
+  C 写 32 位之 DLL，网络往来皆异步。</span>
+</div>
+
+<div class="cols">
+  <div><span>壹</span>　双向互通</div>
+  <div><span>贰</span>　跨图寻路</div>
+  <div><span>叁</span>　战斗托管</div>
+  <div><span>肆</span>　发包读写</div>
+  <div><span>伍</span>　实时数据</div>
+  <div><span>陆</span>　断点单步</div>
+</div>
+
+<div class="seal">露娜</div>
+<div class="line"></div>
+<div class="foot">
+  <span><b>v1.6.8</b>　·　编辑器 1.1.5　·　Lua 5.5.1　·　Win 7–11　·　msvcrt only</span>
+  <span>据随包 docs/ 与实机截图 · 内部技术资料</span>
+</div>
+</body>
+</html>

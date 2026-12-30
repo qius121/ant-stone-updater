@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LUNA · 04 复古报纸广告</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:900px;height:1350px;overflow:hidden;position:relative;color:#251f16;
+ font-family:"SimSun","Songti SC","Microsoft YaHei",serif;
+ background:#efe0b9}
+.paper{position:absolute;inset:0;
+ background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.42),transparent 40%),
+            radial-gradient(circle at 85% 75%,rgba(160,120,50,.13),transparent 45%),
+            repeating-linear-gradient(0deg,rgba(120,90,40,.035) 0 1px,transparent 1px 5px)}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(110,80,30,.28)}
+.sheet{position:absolute;inset:30px 46px;border:3px double #3b3020;padding:0 32px 20px}
+.issue{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3b3020;
+ padding:12px 0 9px;font-size:12px;letter-spacing:2px}
+.issue b{font-size:14px;letter-spacing:4px}
+.masthead{text-align:center;padding:20px 0 14px;border-bottom:5px double #3b3020;position:relative}
+h1{font:900 106px/1 "KaiTi","STKaiti","SimSun",serif;letter-spacing:22px;text-indent:22px}
+.mastsub{font-size:15px;letter-spacing:6px;margin-top:8px}
+.mastsub em{font-style:normal;color:#a62c1b;font-weight:700}
+.dateline{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:1.5px;
+ border-bottom:1px solid #3b3020;padding:6px 0 8px}
+.cols{display:grid;grid-template-columns:1.08fr .92fr;gap:0;margin-top:14px}
+.left{padding-right:24px;border-right:1px solid #3b3020}
+.right{padding-left:24px}
+h2{font:700 21px/1.4 "KaiTi","SimSun",serif;letter-spacing:3px;border-bottom:2px solid #3b3020;
+ padding-bottom:6px;margin-bottom:10px}
+p{font-size:13.5px;line-height:1.85;text-align:justify;text-indent:2em;margin-bottom:9px}
+p .hl{color:#a62c1b;font-weight:700}
+.drop{float:left;font:700 56px/.9 "KaiTi",serif;color:#a62c1b;margin:5px 9px 0 0}
+.list{list-style:none;font-size:13px;line-height:1.75}
+.list li{border-bottom:1px dotted #9a8863;padding:3px 0;display:flex;gap:10px}
+.list li b{color:#a62c1b;font-family:"KaiTi",serif;font-size:15px;min-width:26px}
+.list li span{color:#4a3f2c;font-size:11.5px;margin-left:auto;white-space:nowrap}
+.panel{margin-top:12px;border:1px solid #3b3020;padding:9px 11px;background:rgba(255,255,255,.22)}
+.panel .cap{font-size:10.5px;letter-spacing:2px;color:#6b5837;margin-bottom:6px}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px}
+.chk span:before{content:"☑ ";color:#a62c1b;font-weight:700}
+.chk .off:before{content:"☐ ";color:#6b5837}
+.seal{position:absolute;right:26px;top:56px;width:90px;height:90px;border:4px double #a62c1b;
+ border-radius:50%;color:#a62c1b;transform:rotate(-13deg);display:flex;flex-direction:column;
+ align-items:center;justify-content:center;font-family:"KaiTi",serif;line-height:1.3;
+ box-shadow:inset 0 0 0 3px #efe0b9,inset 0 0 0 5px #a62c1b;opacity:.88}
+.seal b{font-size:24px;letter-spacing:3px;text-indent:3px}
+.seal small{font-size:9px;letter-spacing:1px;margin-top:4px}
+.slogan{margin-top:14px;background:#a62c1b;color:#f7e9c6;text-align:center;padding:11px 0;
+ font:700 30px/1.3 "KaiTi","SimSun",serif;letter-spacing:9px;text-indent:9px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border:2px solid #3b3020}
+.steps div{padding:9px 12px;border-right:1px solid #3b3020}
+.steps div:last-child{border:0}
+.steps b{font:700 16px/1.4 "KaiTi",serif;color:#a62c1b;letter-spacing:2px}
+.steps p{font-size:11.5px;line-height:1.65;text-indent:0;margin:4px 0 0;text-align:left}
+.foot{display:flex;justify-content:space-between;margin-top:10px;border-top:1px solid #3b3020;
+ padding-top:8px;font-size:10.5px;letter-spacing:1px;color:#665538}
+</style>
+</head>
+<body>
+<div class="paper"></div><div class="vig"></div>
+<div class="sheet">
+  <div class="issue"><span>石 器 时 代 · 脚 本 专 刊</span><b>第 168 号</b><span>随包 docs/ 辑录</span></div>
+  <div class="masthead">
+    <h1>露 娜</h1>
+    <div class="mastsub">游 戏 内 Lua 脚 本 引 擎 &nbsp;·&nbsp; <em>v1.6.8</em></div>
+    <div class="seal"><b>LUNA</b><small>脚本引擎 · 壹枚</small></div>
+  </div>
+  <div class="dateline"><span>「 把 Lua 装进石器时代 」</span><span>Lua 5.5.1 &nbsp;·&nbsp; Windows 7 及以上通用</span></div>
+
+  <div class="cols">
+    <div class="left">
+      <h2>缘　起</h2>
+      <p><span class="drop">露</span>娜者，为《石器时代》而作之脚本引擎也。以 DLL 注入之法，将 Lua 解释器嵌入游戏进程，脚本遂与游戏同处一室：<span class="hl">读内存、发封包、察人物宠物、观地图战场</span>，皆在本地直取，不必假手于外。</p>
+      <p>脚本以 <span class="hl">UTF-8</span> 书写，中文可直接入码；与游戏通信时，引擎自动转换 GBK。官方 Lua 5.5.1 之外，另增 <span class="hl">!=</span> 与 <span class="hl">!</span> 二别名，老脚本一字不改照旧可跑。</p>
+      <p>其与 assa 乃<span class="hl">共存互补</span>，非取而代之：asc 管界面与原指令，Lua 管复杂逻辑；<span class="hl">/lua:</span>、<span class="hl">ASC 直写 Lua</span>、<span class="hl">runasc()</span>、<span class="hl">doasc()</span> 四路互通，文件与片段两皆可传。</p>
+      <p>跨图寻路用 A* 最短路，自动过传点，门边按服分记；战斗由 battle_char / battle_pet 逐回合接管；识别之重活置于云端，客户端只管执行。此所谓「重者在云，轻者在手」。</p>
+      <div class="panel">
+        <div class="cap">主控面板 · 实机所见（局部）</div>
+        <div class="chk">
+          <span>主控 / 副控 / 战兄</span><span>lua / asc 双模式</span>
+          <span>自动登陆</span><span>自动战斗</span>
+          <span>显示发包</span><span>显示收包</span>
+          <span>资料显示</span><span>脚本制作</span>
+          <span>刷新脚本</span><span>Dbg View</span>
+          <span>运行 / 暂停 / 停止</span><span>单步调试 F10</span>
+        </div>
+      </div>
+    </div>
+    <div class="right">
+      <h2>六 般 本 领</h2>
+      <ul class="list">
+        <li><b>壹</b> 双向互通<span>四向互调</span></li>
+        <li><b>贰</b> 跨图寻路<span>A* · 自动过传点</span></li>
+        <li><b>叁</b> 战斗托管<span>逐回合决策</span></li>
+        <li><b>肆</b> 发包与内存<span>send / peek / poke</span></li>
+        <li><b>伍</b> 实时数据表<span>14 类随包刷新</span></li>
+        <li><b>陆</b> 断点与单步<span>editer 调试</span></li>
+      </ul>
+      <h2 style="margin-top:22px">编 辑 与 分 发</h2>
+      <p style="text-indent:0;font-size:13.5px"><b>Lite_XL\editer.exe</b>：语义高亮、指令树、悬浮提示、断点单步、变量面板、日志页，双击文件树即运行。</p>
+      <p style="text-indent:0;font-size:13.5px">脚本可加密保存（GSPRO-LUA-ENC-1），票据按机器码与限期签发；续期只换日期，脚本密文一字不动。</p>
+      <p style="text-indent:0;font-size:13.5px">核心以 C 写就，为 32 位 DLL；网络调用一律异步，规则与识别模型留在云端，寻路网格只驻内存。全兼容补丁仅依赖 <b>msvcrt.dll</b>，Win7 至 Win11 通用，XP 不在支持之列。</p>
+      <div class="panel" style="margin-top:14px">
+        <div class="cap">实机屏显 · 控制台摘录</div>
+        <div style="font:12.5px/1.9 Consolas,"SimSun",monospace;color:#3b3020">
+          [Luna] Luna v1.6.8 decode 就绪<br>
+          assa_luna: 发现游戏 PID 8820<br>
+          跨图寻路: 路线规划完成 2000 → 2005<br>
+          [send_dec C #97] #40: 9050,9050
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slogan">一纸脚本　走遍全图</div>
+  <div class="steps">
+    <div><b>一 · 放脚本</b><p>.lua 存入 script\，UTF-8 编码，中文可直接写。</p></div>
+    <div><b>二 · 双击跑</b><p>editer 文件树双击即运行，或脚本面板勾选 lua。</p></div>
+    <div><b>三 · 看输出</b><p>游戏屏 / 控制台 / luna_out.txt，排障先看日志。</p></div>
+  </div>
+  <div class="foot"><span>本页据随包说明、API 文档、更新日志与实机截图辑成</span><span>内部技术资料 · 账号凭据概不刊载</span></div>
+</div>
+</body>
+</html>

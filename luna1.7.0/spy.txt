@@ -1,0 +1,10 @@
+[Luna][asc-exit] native=0x476DA0 this=0086b630 button=00000000 before= after=
+[Luna][asc-exit] native=0x476DA0 this=0086b630 button=00000000 before= after=
+[Luna][asc-exit] native=0x476DA0 this=0086b630 button=00000000 before= after=
+[Luna][asc-exit] native=0x476DA0 this=007fc9f8 button=00000000 before= after=
+[Luna][asc-exit] native=0x476DA0 this=007fc9f8 button=00000000 before= after=
+[Luna][asc-exit] native=0x476DA0 this=007fc9f8 button=00000000 before= after=
+[Luna][asc-exit] native=0x476DA0 this=007fc9f8 button=00000000 before= after=
+[Luna][asc-exit] native=0x476DA0 this=007fc9f8 button=00000000 before= after=
+[Luna][asc-exit] native=0x476DA0 this=007fc9f8 button=00000000 before= after=
+[Luna][asc-exit] native=0x476DA0 this=007fc9f8 button=00000000 before= after=

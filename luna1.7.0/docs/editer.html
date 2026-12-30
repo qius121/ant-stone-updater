@@ -1,0 +1,592 @@
+<!DOCTYPE html []>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Luna docs" />
+    <title>editer(Luna 脚本编辑器)使用说明</title>
+    <style type="text/css">
+
+/* Avoid page breaks inside the most common attributes, especially for exports (i.e. PDF) */
+td, h1, h2, h3, h4, h5, p, ul, ol, li {
+    page-break-inside: avoid;
+}
+
+        </style>
+  </head>
+  <body>
+<h1>editer(Luna 脚本编辑器)使用说明</h1>
+<blockquote>
+<p><strong>这是什么</strong>:<code>Lite_XL\editer.exe</code> —— 用来写 Luna / ASSA 脚本的编辑器。
+界面基于开源项目 Lite XL 深度定制,<strong>Windows 版</strong>,双击即用,不用装任何依赖。</p>
+<p>配套的 API 文档在同目录:<code>Luna_API.md</code>(总览)、<code>Path_API.md</code>(寻路)、
+<code>Set_API.md</code>(设置)、<code>Battle_API.md</code>(战斗)、<code>Assa_API.md</code>(ASSA 指令)。</p>
+</blockquote>
+<hr />
+<h2>一、界面总览</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│ 菜单条: 文件 编辑 查看 脚本 调试 主题 关于                         │
+│ 工具栏: 新建 打开 保存 配置 加密 解密 格式 折叠 │ 悬停 参考 菜色    │
+│         │ 行号 指令 文件 日志                                    │
+├──────────┬──────────────────────────────────────┬───────────────┤
+│ 指令树   │  标签页(lua / asc) + 编辑区            │  文件树       │
+│ 内存     │                                      │  script/      │
+│ 封包     │                                      │   ├ battle    │
+│ 战斗     │                                      │   ├ lua_test  │
+│ 系统     │                                      │   └ ...       │
+│ 数据表   │                                      │               │
+│ 状态     ├──────────────────────────────────────┴───────────────┤
+│ 对话框   │ 日志 │ 变量                                           │
+│ 走路     ├──────────────────────────────────────────────────────┤
+│ 说话     │ 状态栏: 文件名 行列 缩进 语言 编码 luna:状态 PID        │
+│ 设置     │                                                      │
+│ asc互通  │                                                      │
+└──────────┴──────────────────────────────────────────────────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>左栏 指令树</strong></td>
+<td>全部命令按分类列出,点一条看说明</td>
+</tr>
+<tr>
+<td><strong>右栏 文件树</strong></td>
+<td><code>script\</code> 目录,双击直接运行脚本</td>
+</tr>
+<tr>
+<td><strong>底部 日志/变量</strong></td>
+<td>调试时看游戏输出、看当前作用域变量</td>
+</tr>
+<tr>
+<td><strong>状态栏</strong></td>
+<td>光标位置、缩进、当前语言、编码、luna 状态</td>
+</tr>
+</tbody>
+</table>
+<p>工具栏右侧四个按钮 <strong>行号 / 指令 / 文件 / 日志</strong> 各自控制对应面板的显示与隐藏。</p>
+<hr />
+<h2>二、功能</h2>
+<h3>1. 语义高亮 ★</h3>
+<p>不只是"关键字一种颜色",而是按<strong>语义</strong>分色,一眼能看出代码在干什么:</p>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>颜色</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lua 语言关键字 <code>local</code> <code>function</code> <code>if</code></td>
+<td>蓝</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Lua 标准库</strong> <code>pairs</code> <code>table</code> <code>string</code></td>
+<td>棕灰</td>
+<td>模块名和它的成员还分两档</td>
+</tr>
+<tr>
+<td><strong>Luna API</strong> <code>clear</code> <code>con</code> <code>path.*</code> <code>unit.*</code></td>
+<td>粉紫</td>
+<td>命名空间和它的成员也分两档</td>
+</tr>
+<tr>
+<td>局部变量</td>
+<td>浅蓝</td>
+<td></td>
+</tr>
+<tr>
+<td>全局变量</td>
+<td>青蓝</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>表的字段</strong> <code>stu.age</code></td>
+<td>比表名<strong>浅一档</strong></td>
+<td>一眼看出"这个字段属于前面的表"</td>
+</tr>
+<tr>
+<td>函数<strong>定义</strong></td>
+<td>黄</td>
+<td></td>
+</tr>
+<tr>
+<td>函数<strong>调用</strong></td>
+<td>青</td>
+<td>定义处和调用处颜色不同</td>
+</tr>
+<tr>
+<td>括号 <code>()</code> <code>[]</code> <code>{}</code></td>
+<td><strong>三种色系</strong>(黄/蓝/绿)</td>
+<td>同一类括号再按嵌套层数加深</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 括号引号自动配对 + 成对删除 ★</h3>
+<ul>
+<li>敲 <code>(</code> <code>{</code> <code>[</code> <code>"</code> <code>'</code> → <strong>自动补另一半</strong>,光标停在中间</li>
+<li>光标右边已经是闭合符 → 直接跳过(不重复插)</li>
+<li>引号前是单词字符 → 不配对(避免 <code>don't</code> 变成 <code>don''t</code>)</li>
+<li>有选区时敲开符号 → 用一对符号把选区包起来</li>
+<li><strong>成对删除</strong>:光标夹在 <code>(|)</code> 中间时按退格/删除 → <strong>两个一起删</strong>
+  (只在<strong>空对</strong>时触发,不影响正常改代码)</li>
+<li>开关:设置 → 插件 → Auto Pair → 成对删除</li>
+</ul>
+<h3>3. 指令树 ★</h3>
+<p>左栏那棵树,收录了 Luna API 和 ASSA 指令,按分类列出:</p>
+<pre><code>内存   module_base   base = module_base()      获取模块基址
+战斗   redirect      redirect('H\|12')         下一条人物战斗指令改 cmd
+走路   path.walk     path.walk(80,80)          走路执行器:自动节奏/等战/过传点跨图
+</code></pre>
+<p>点一下就能看到说明,不用去翻文档。</p>
+<h3>4. 悬浮提示 + 代码补全 ★</h3>
+<p>鼠标悬停在任意标识符上,弹出说明(参数、返回值、示例);
+Luna API、ASSA 指令、还有 Lua 关键字都有。</p>
+<p>同时提供:</p>
+<ul>
+<li><strong>Tab 补全</strong> —— 输入时给出候选</li>
+<li><strong>智能缩进 / 格式化</strong> —— <code>shift+alt+f</code> 整篇格式化</li>
+</ul>
+<h3>5. 代码折叠 + 缩进参考线 ★</h3>
+<ul>
+<li><code>if / for / while / function</code> 等块按缩进判定可折叠,行号槽点有三角</li>
+<li><code>ctrl+f9</code> 折叠/展开当前块</li>
+<li>缩进参考线是 VSCode 式:<strong>外层最亮、向里渐暗</strong>,可开关(菜单「查看 → 缩进参考线」)</li>
+</ul>
+<h3>6. 调试 6 件套 ★</h3>
+<p>工具栏那排按钮:</p>
+<table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调试</td>
+<td>进断点调试模式</td>
+</tr>
+<tr>
+<td>运行</td>
+<td>直接跑当前脚本</td>
+</tr>
+<tr>
+<td>单步</td>
+<td>步过一行</td>
+</tr>
+<tr>
+<td>步入</td>
+<td>步进函数体</td>
+</tr>
+<tr>
+<td>步出</td>
+<td>跳出函数</td>
+</tr>
+<tr>
+<td>停止</td>
+<td>停掉</td>
+</tr>
+</tbody>
+</table>
+<p>配套:</p>
+<ul>
+<li><strong>断点</strong> —— 点行号区打点(红点),菜单「调试 → 切换断点」</li>
+<li><strong>断点页</strong> —— 底部「断点」页签,列出<strong>所有</strong>断点和行号,按文件分组
+  (详见下方 §13)</li>
+<li><strong>变量面板</strong> —— 底部「变量」页签看当前作用域,还能<strong>内联展开到代码里</strong>
+  (菜单「调试 → 变量查看」)</li>
+</ul>
+<h3>7. 跟游戏联动 ★</h3>
+<p>编辑器能直接驱动游戏里的 Luna 引擎:</p>
+<ul>
+<li>右栏文件树<strong>双击脚本即运行</strong></li>
+<li>菜单「脚本」:运行脚本 / 停止运行 / 重新加载 / 查询 luna 状态</li>
+<li>状态栏右下角显示 luna 状态:游戏没起是 <code>luna: 空闲</code>,起了显示 PID</li>
+<li>游戏里的输出实时回到底部「<strong>输出</strong>」页签(与「日志」分开,详见 §13)</li>
+</ul>
+<blockquote>
+<p><strong>前提</strong>:游戏必须在运行(assa 已注入 Luna)。
+第一次跑可以先在游戏里点 assa 主界面的 <strong>ID31 按钮</strong> 拉起编辑器。</p>
+</blockquote>
+<h3>8. 主题 ★</h3>
+<p>内置 55 套配色,菜单「主题」分页切换:</p>
+<ul>
+<li><strong>暗色 (VSCode)</strong> <code>vscode-dark</code> ← 默认</li>
+<li>亮色 (oxocarbon) / 高比 (focus) / 护眼 (flexoki_light) / 下一套 …</li>
+</ul>
+<h3>9. 字体分组缩放 ★</h3>
+<p>编辑器有 4 组字体(正文 / 注释 / 字符串 / 代码),每组能单独缩放:</p>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctrl+alt+=</code> / <code>ctrl+alt+-</code> / <code>ctrl+alt+0</code></td>
+<td>第 1 组放大 / 缩小 / 重置</td>
+</tr>
+<tr>
+<td><code>ctrl+alt+shift+=</code> / <code>-</code> / <code>0</code></td>
+<td>第 2 组</td>
+</tr>
+<tr>
+<td><code>ctrl+alt+m</code> / <code>ctrl+alt+n</code> / <code>ctrl+alt+b</code></td>
+<td>第 3 组</td>
+</tr>
+<tr>
+<td><code>ctrl+=</code> / <code>ctrl+-</code> / <code>ctrl+0</code></td>
+<td>代码字体</td>
+</tr>
+<tr>
+<td><code>ctrl+滚轮</code></td>
+<td>跟着滚轮缩放代码字体</td>
+</tr>
+</tbody>
+</table>
+<p>菜单「查看 → 放大 / 缩小 / 字号重置」是全局的。</p>
+<h3>10. 编码处理 ★★</h3>
+<p>Luna 脚本有 GBK 和 UTF-8 两种,编辑器两边都支持:</p>
+<ul>
+<li>菜单「脚本 → 转换编码」/「按编码重新载入」</li>
+<li>状态栏右下角显示当前文件的编码</li>
+<li><strong>中文路径也能正常打开和保存</strong>(Windows 下路径转码已处理)</li>
+</ul>
+<h3>11. 加密 / 解密 ★</h3>
+<p>工具栏「加密」「解密」,对脚本文件做保护:</p>
+<ul>
+<li>选中文件 → 工具栏「加密」/「解密」</li>
+<li>文件树里右键也有「加密 / 解密」</li>
+<li>后端是 <code>Lite_XL\user\crypto.exe</code></li>
+</ul>
+<h3>12. 其它</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>菜色按钮(给工具栏按钮上色)</td>
+<td>工具栏「菜色」</td>
+</tr>
+<tr>
+<td>悬浮提示开关</td>
+<td>工具栏「悬停」</td>
+</tr>
+<tr>
+<td>行号显示开关</td>
+<td>工具栏「行号」</td>
+</tr>
+<tr>
+<td>无边框标题栏</td>
+<td>菜单「查看 → 无边框标题栏」</td>
+</tr>
+<tr>
+<td>菜单分组折叠</td>
+<td>右键菜单</td>
+</tr>
+<tr>
+<td>根目录管理</td>
+<td>菜单「关于 → 添加根目录 / 替换根目录」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>13. 输出页 / 断点页 ★</h3>
+<p>底部那排页签从「日志 / 变量」变成「<strong>日志 / 变量 / 输出 / 断点</strong>」四页。</p>
+<h4>输出页</h4>
+<p>游戏里脚本的 <code>con()</code> 和 <code>log.*</code> 输出,<strong>单独</strong>进这一页,不再和插件自身的日志混在一起。</p>
+<ul>
+<li><strong>最新在最上</strong>(和日志面板一致,新输出顶替旧输出)</li>
+<li>按来源上色:<code>[error]</code> 红 / <code>[warn]</code> 黄 / <code>[info]</code> / <code>[debug]</code> 暗 / <code>[con]</code> 强调色</li>
+<li>最多留 <strong>2000 行</strong>,超出丢最旧的</li>
+<li>只收新增:编辑器启动时从 <code>luna_out.txt</code> 末尾开始,<strong>不回放历史</strong></li>
+</ul>
+<p><strong>选中与复制</strong>(和日志栏那一套同一做法):</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左键点一行</td>
+<td>选中它(高亮)</td>
+</tr>
+<tr>
+<td>左键<strong>按住拖动</strong></td>
+<td>框选多行</td>
+</tr>
+<tr>
+<td><code>Shift</code> + 点</td>
+<td>从上一次的选区末端扩选</td>
+</tr>
+<tr>
+<td>点空白处</td>
+<td>取消选区</td>
+</tr>
+<tr>
+<td><code>Ctrl+C</code></td>
+<td>复制选中(按显示顺序,最新在前)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>右键菜单</strong>(四项):</p>
+<table>
+<thead>
+<tr>
+<th>菜单项</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全选</td>
+<td>选中全部输出行</td>
+</tr>
+<tr>
+<td>复制</td>
+<td>复制选中的多行;没框选时复制光标那一行</td>
+</tr>
+<tr>
+<td>复制行</td>
+<td>只复制右键点中的那一行</td>
+</tr>
+<tr>
+<td>清空</td>
+<td>清空输出页(之后新输出照常进来)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>高亮会跟着右键走;但<strong>已经框选了多行时右键不动选区</strong>,免得「复制」把整块选中冲掉。</p>
+<p><code>print()</code> / <code>cout()</code> 不进这里 —— 它们是往游戏画面打字的,不是日志。</p>
+</blockquote>
+<h4>断点页</h4>
+<p>列出<strong>所有</strong>断点和行号,按文件分组;关掉编辑器再开<strong>还在</strong>(存 <code>user/bp_state.lua</code>)。</p>
+<p>每行格式:<code>x</code>　行号　<code>[文件名]</code>　行内容</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点行号区</td>
+<td>加断点,同时记进 <code>bp_state.lua</code></td>
+</tr>
+<tr>
+<td><strong>单击</strong>断点行</td>
+<td>选中高亮那一行</td>
+</tr>
+<tr>
+<td>点断点行最左边的 <strong><code>x</code></strong></td>
+<td>删掉这条断点 + 删掉记录</td>
+</tr>
+<tr>
+<td><strong>双击</strong>断点行</td>
+<td>选中它,上面代码区跳到那一行(文件没开就先打开)</td>
+</tr>
+</tbody>
+</table>
+<p>两点说明:</p>
+<ul>
+<li>记录 = <strong>此刻真正生效的断点</strong>。行号区点掉断点,记录也会同步删掉。</li>
+<li>打开文件时按<strong>指纹(文件字节数 + 行数)</strong>校验,对得上才把断点恢复回去。
+  文件改过 → 行号会漂,宁缺勿错不恢复;断点页里那行会压暗并标
+  「断点已失效 · 文件改过」。这种情况重新点一次行号区即可。</li>
+</ul>
+<p>涉及文件:<code>user/plugins/assa_layout.lua</code>(两个视图)、
+<code>user/plugins/code_fold.lua</code>(断点持久化 + 对外口)、
+<code>user/plugins/assa_luna.lua</code>(输出改道)。</p>
+<hr />
+<h2>三、快捷键</h2>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctrl+shift+p</code></td>
+<td>命令面板</td>
+</tr>
+<tr>
+<td><code>ctrl+p</code></td>
+<td>按文件名搜索</td>
+</tr>
+<tr>
+<td><code>ctrl+f</code> / <code>ctrl+h</code></td>
+<td>查找 / 替换</td>
+</tr>
+<tr>
+<td><code>ctrl+s</code></td>
+<td>保存</td>
+</tr>
+<tr>
+<td><code>ctrl+z</code> / <code>ctrl+y</code></td>
+<td>撤销 / 重做</td>
+</tr>
+<tr>
+<td><code>ctrl+f9</code></td>
+<td>折叠 / 展开当前块</td>
+</tr>
+<tr>
+<td><code>shift+alt+f</code></td>
+<td>格式化</td>
+</tr>
+<tr>
+<td><code>ctrl+alt+=</code> 等</td>
+<td>字体分组缩放(见上表)</td>
+</tr>
+<tr>
+<td><code>ctrl+滚轮</code></td>
+<td>代码字体缩放</td>
+</tr>
+<tr>
+<td><code>esc</code></td>
+<td>关菜单 / 收起子菜单</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>四、脚本放哪</h2>
+<pre><code>&lt;根目录&gt;\
+├── script\              ← 你的脚本放这里(文件树显示的就是它)
+│   ├── battle\
+│   ├── lua_test\
+│   └── ...
+├── lib\                 ← 核心配置(luna.ini / 密钥 / 地图缓存)
+├── docs\                ← 本套文档
+├── Mission.txt          ← 石器时代全攻略(情报)
+└── Lite_XL\
+    ├── editer.exe        ← 编辑器本体
+    └── user\            ← 你的设置 + 插件 + 状态(见下)
+</code></pre>
+<p><code>Lite_XL\user\</code> 里放的是<strong>你自己的东西</strong>,可以整个目录拷走/备份:</p>
+<table>
+<thead>
+<tr>
+<th>文件/目录</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_settings.lua</code></td>
+<td>设置(主题等)</td>
+</tr>
+<tr>
+<td><code>plugins\</code></td>
+<td>插件</td>
+</tr>
+<tr>
+<td><code>init.lua</code></td>
+<td>启动时执行的脚本(字体等)</td>
+</tr>
+<tr>
+<td><code>*.lua</code>(散的那些)</td>
+<td>各插件的持久化状态(开关、展开状态、断点…)</td>
+</tr>
+<tr>
+<td><code>*_debug.txt</code></td>
+<td>排障日志(见下)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>五、常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因 / 怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跑脚本没反应</td>
+<td>游戏没起?状态栏看 <code>luna:</code> 是不是「空闲」;起来了看 PID 有没有</td>
+</tr>
+<tr>
+<td>中文乱码</td>
+<td>菜单「脚本 → 按编码重新载入」换 GBK / UTF-8 试试</td>
+</tr>
+<tr>
+<td>悬浮提示不弹</td>
+<td>工具栏「悬停」开关被关了</td>
+</tr>
+<tr>
+<td>字体太大/太小</td>
+<td><code>ctrl+0</code> 重置代码字体;菜单「查看 → 字号重置」</td>
+</tr>
+<tr>
+<td>改了设置不生效</td>
+<td>存盘即生效;菜单「文件 → 用户配置」能直接改 <code>init.lua</code></td>
+</tr>
+<tr>
+<td>找不到某个日志</td>
+<td>日志都在 <code>Lite_XL\user\</code> 下,见下表</td>
+</tr>
+</tbody>
+</table>
+<h3>排障日志</h3>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Lite_XL\user\menu_debug.txt</code></td>
+<td>插件加载到哪一步崩了</td>
+</tr>
+<tr>
+<td><code>Lite_XL\user\font_debug.txt</code></td>
+<td>字体/字号</td>
+</tr>
+<tr>
+<td><code>Lite_XL\user\utf8_debug.txt</code>、<code>utf8_fix_log.txt</code></td>
+<td>中文编码</td>
+</tr>
+<tr>
+<td><code>Lite_XL\user\theme_debug.txt</code></td>
+<td>主题</td>
+</tr>
+<tr>
+<td><code>Lite_XL\user\luna_ctl_debug.txt</code></td>
+<td>跟游戏的管道通信</td>
+</tr>
+<tr>
+<td><code>Lite_XL\user\luna_ps_debug.txt</code></td>
+<td>PowerShell 侧</td>
+</tr>
+<tr>
+<td><code>Lite_XL\user\error.txt</code></td>
+<td>其它报错</td>
+</tr>
+</tbody>
+</table>
+<p>遇到问题把 <code>Lite_XL\user\</code> 整个目录打包发出来,基本能定位。</p></body>
+</html>

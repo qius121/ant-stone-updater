@@ -1,0 +1,3012 @@
+<!DOCTYPE html []>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Luna docs" />
+    <title>Win.dll API 接口一览表</title>
+    <style type="text/css">
+
+/* Avoid page breaks inside the most common attributes, especially for exports (i.e. PDF) */
+td, h1, h2, h3, h4, h5, p, ul, ol, li {
+    page-break-inside: avoid;
+}
+
+        </style>
+  </head>
+  <body>
+<h1>Win.dll API 接口一览表</h1>
+<h3>win.dll模块功能介绍:</h3>
+<ul>
+<li>1.内置了utils模块具体功能请看utils_api.md</li>
+<li>2.内置了str模块具体功能请看str_api.md</li>
+<li>3.本文档只介绍win.dll模块的api和使用方法</li>
+</ul>
+<h2>导入及使用说明</h2>
+<ul>
+<li>库导入方法1(根目录下): 'local win = require(&quot;win&quot;)'</li>
+<li>库导入方法2(根目录下): local win = package.loadlib(&quot;win.dll&quot;, &quot;luaopen_win&quot;)()</li>
+<li>库导入方法3(script目录下): local win = package.loadlib(&quot;./script/win.dll&quot;, &quot;luaopen_win&quot;)()</li>
+<li>win窗口操作方法功能调用示例: 'win.msgbox(&quot;Hello, World!&quot;, &quot;Win.dll 弹窗&quot;, 0)'</li>
+<li>utils方法调用示例: cout('hello world'), 其它方法要加utils:前缀</li>
+<li>str方法调用: local str = win.str</li>
+<li>local s = str:init('12345,上山打老虎') -- 初始化字符串对象</li>
+<li>cout(s.self) -- 输出字符串对象</li>
+<li>cout(s.split(',')) -- 输出字符串对象的split方法</li>
+<li>cout(s[7]) -- 输出字符串对象的第7个字符</li>
+<li>cout('a' * 5) -- 输出字符乘法结果 输出aaaaaaaa</li>
+</ul>
+<h2>win.dll 全 API 速查表（共 84 个）</h2>
+<table>
+<thead>
+<tr>
+  <th>函数名</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>简单说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.msgbox(text, caption[, type])</code></td>
+  <td>text(消息), caption(标题), type(按钮类型,0默认)</td>
+  <td>number: 点击按钮ID(1=OK,2=Cancel...)</td>
+  <td>模态消息弹窗(MessageBoxW)</td>
+</tr>
+<tr>
+  <td><code>win.find_window(title)</code></td>
+  <td>title(窗口标题,UTF-8)</td>
+  <td>number: HWND,未找到返回0</td>
+  <td>按标题查找顶层窗口(FindWindowW)</td>
+</tr>
+<tr>
+  <td><code>win.get_top_hwnd()</code></td>
+  <td>无</td>
+  <td>number: HWND</td>
+  <td>获取当前Z序顶部窗口(GetTopWindow)</td>
+</tr>
+<tr>
+  <td><code>win.get_next_hwnd(hwnd)</code></td>
+  <td>hwnd(起始窗口句柄)</td>
+  <td>number: 下一个兄弟HWND,无则返回0</td>
+  <td>Z序下一个窗口(GW_HWNDNEXT)</td>
+</tr>
+<tr>
+  <td><code>win.is_window_visible(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>boolean: 是否可见</td>
+  <td>判断窗口是否具有WS_VISIBLE样式</td>
+</tr>
+<tr>
+  <td><code>win.get_class_name(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>string: 窗口类名</td>
+  <td>获取窗口注册类名(GetClassNameW)</td>
+</tr>
+<tr>
+  <td><code>win.get_window_pid(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>number: PID</td>
+  <td>获取窗口所属进程ID(GetWindowThreadProcessId)</td>
+</tr>
+<tr>
+  <td><code>win.get_foregroundhwnd()</code></td>
+  <td>无</td>
+  <td>number: 当前前台HWND</td>
+  <td>获取前台窗口(GetForegroundWindow)</td>
+</tr>
+<tr>
+  <td><code>win.enum_all_windows()</code></td>
+  <td>无</td>
+  <td>table: {hwnd,title,classname,pid,visible}</td>
+  <td>枚举所有顶层窗口,最多2048条(EnumWindows)</td>
+</tr>
+<tr>
+  <td><code>win.get_window_title(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>string: 窗口标题</td>
+  <td>读取窗口标题(GetWindowTextW)</td>
+</tr>
+<tr>
+  <td><code>win.set_window_title(hwnd, newTitle)</code></td>
+  <td>hwnd, newTitle(新标题)</td>
+  <td>boolean: 是否成功</td>
+  <td>修改窗口标题(SetWindowTextW)</td>
+</tr>
+<tr>
+  <td><code>win.show_window(hwnd, cmd)</code></td>
+  <td>hwnd, cmd(显示命令,0-9)</td>
+  <td>boolean: 之前是否可见</td>
+  <td>显示/隐藏窗口(ShowWindow)</td>
+</tr>
+<tr>
+  <td><code>win.set_foreground(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>boolean: 是否成功</td>
+  <td>设为前台窗口(SetForegroundWindow)</td>
+</tr>
+<tr>
+  <td><code>win.set_top_most(hwnd, enable)</code></td>
+  <td>hwnd, enable(true置顶/false取消)</td>
+  <td>无</td>
+  <td>始终置顶(HWND_TOPMOST)</td>
+</tr>
+<tr>
+  <td><code>win.min_window(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>无</td>
+  <td>最小化(SW_MINIMIZE)</td>
+</tr>
+<tr>
+  <td><code>win.max_window(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>无</td>
+  <td>最大化(SW_MAXIMIZE)</td>
+</tr>
+<tr>
+  <td><code>win.restore_window(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>无</td>
+  <td>还原窗口(SW_RESTORE)</td>
+</tr>
+<tr>
+  <td><code>win.close_window(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>无</td>
+  <td>同步WM_CLOSE关闭(SendMessageW)</td>
+</tr>
+<tr>
+  <td><code>win.post_close(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>无</td>
+  <td>异步WM_CLOSE关闭(PostMessageW)</td>
+</tr>
+<tr>
+  <td><code>win.get_window_rect(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>成功: left,top,right,bottom 四个number&lt;br&gt;失败: 四个nil</td>
+  <td>窗口外框屏幕坐标(GetWindowRect)</td>
+</tr>
+<tr>
+  <td><code>win.set_window_pos(hwnd, x, y, w, h)</code></td>
+  <td>hwnd, x,y(左上角), w,h(宽高)</td>
+  <td>无</td>
+  <td>移动缩放窗口</td>
+</tr>
+<tr>
+  <td><code>win.get_cursor_pos()</code></td>
+  <td>无</td>
+  <td>number: x, y</td>
+  <td>鼠标屏幕坐标(GetCursorPos)</td>
+</tr>
+<tr>
+  <td><code>win.set_cursor_pos(x, y)</code></td>
+  <td>x, y(目标坐标)</td>
+  <td>boolean: 是否成功</td>
+  <td>设置鼠标位置(SetCursorPos)</td>
+</tr>
+<tr>
+  <td><code>win.get_clipboard()</code></td>
+  <td>无</td>
+  <td>string: 剪贴板文本; 失败返回nil</td>
+  <td>读取CF_UNICODETEXT</td>
+</tr>
+<tr>
+  <td><code>win.set_clipboard(text)</code></td>
+  <td>text(要写入的UTF-8文本)</td>
+  <td>boolean: 是否成功</td>
+  <td>写入剪贴板(清空旧内容)</td>
+</tr>
+<tr>
+  <td><code>win.keybd(vk[, flags])</code></td>
+  <td>vk(虚拟键码), flags(可选,默认0)</td>
+  <td>boolean: 始终true</td>
+  <td>模拟按键(按下+10ms+弹起,keybd_event)</td>
+</tr>
+<tr>
+  <td><code>win.send_message(hwnd, msg[, wP[, lP]])</code></td>
+  <td>hwnd, msg(消息ID), wP/lP(默认0)</td>
+  <td>number: LRESULT</td>
+  <td>同步发消息(SendMessageW)</td>
+</tr>
+<tr>
+  <td><code>win.post_message(hwnd, msg[, wP[, lP]])</code></td>
+  <td>同上</td>
+  <td>boolean: 是否投递成功</td>
+  <td>异步投消息(PostMessageW)</td>
+</tr>
+<tr>
+  <td><code>win.mouse_click(btn)</code></td>
+  <td>btn(1左键/2右键/3中键)</td>
+  <td>boolean: 是否成功</td>
+  <td>完整鼠标点击(mouse_event)</td>
+</tr>
+<tr>
+  <td><code>win.mouse_down(btn)</code></td>
+  <td>btn(1/2/3)</td>
+  <td>boolean: 始终true</td>
+  <td>鼠标按下(用于拖拽)</td>
+</tr>
+<tr>
+  <td><code>win.mouse_up(btn)</code></td>
+  <td>btn(1/2/3)</td>
+  <td>boolean: 始终true</td>
+  <td>鼠标松开</td>
+</tr>
+<tr>
+  <td><code>win.mouse_double_click()</code></td>
+  <td>无</td>
+  <td>boolean: 始终true</td>
+  <td>左键双击(间隔120ms)</td>
+</tr>
+<tr>
+  <td><code>win.get_pid_by_name(exeName)</code></td>
+  <td>exeName(进程名,如&quot;StoneCat.exe&quot;)</td>
+  <td>number: PID; 未找到返回nil</td>
+  <td>进程快照遍历查找</td>
+</tr>
+<tr>
+  <td><code>win.kill_process(pid)</code></td>
+  <td>pid(进程ID)</td>
+  <td>boolean: 是否成功</td>
+  <td>强制结束(TerminateProcess)</td>
+</tr>
+<tr>
+  <td><code>win.client_to_screen(hwnd, x, y)</code></td>
+  <td>hwnd, x,y(客户区坐标)</td>
+  <td>成功: x,y; 失败: nil,nil</td>
+  <td>客户区→屏幕坐标(ClientToScreen)</td>
+</tr>
+<tr>
+  <td><code>win.screen_to_client(hwnd, x, y)</code></td>
+  <td>hwnd, x,y(屏幕坐标)</td>
+  <td>成功: x,y; 失败: nil,nil</td>
+  <td>屏幕→客户区坐标(ScreenToClient)</td>
+</tr>
+<tr>
+  <td><code>win.beep(frequency, duration)</code></td>
+  <td>frequency(Hz,37-32767), duration(ms)</td>
+  <td>boolean: 始终true</td>
+  <td>主板蜂鸣器(Beep,阻塞)</td>
+</tr>
+<tr>
+  <td><code>win.sleep(ms)</code></td>
+  <td>ms(毫秒数)</td>
+  <td>boolean: 始终true</td>
+  <td>阻塞线程睡眠(Sleep)</td>
+</tr>
+<tr>
+  <td><code>win.perf_counter()</code></td>
+  <td>无</td>
+  <td>number: 秒(double)</td>
+  <td>高精度计时器(QueryPerformanceCounter)</td>
+</tr>
+<tr>
+  <td><code>win.get_ntp_time()</code></td>
+  <td>无</td>
+  <td>number: Unix时间戳(带小数); 失败nil</td>
+  <td>阿里云NTP(203.107.6.88:123,超时2s)</td>
+</tr>
+<tr>
+  <td><code>win.play_audio(file_path)</code></td>
+  <td>file_path(mp3/wav路径,UTF-8)</td>
+  <td>boolean: 是否成功</td>
+  <td>MCI异步播放,自动关闭上一条</td>
+</tr>
+<tr>
+  <td><code>win.stop_audio()</code></td>
+  <td>无</td>
+  <td>boolean: 始终true</td>
+  <td>停止并关闭当前音频</td>
+</tr>
+<tr>
+  <td><code>win.shell_execute([verb,] file[, params[, dir[, showCmd]]])</code></td>
+  <td>verb(&quot;open&quot;/&quot;runas&quot;/nil), file, params/dir/showCmd默认nil/1</td>
+  <td>number: HINSTANCE,≤32失败</td>
+  <td>ShellExecuteW封装</td>
+</tr>
+<tr>
+  <td><code>win.read_mem(pid, addr, len)</code></td>
+  <td>pid, addr(64位地址), len(1-4096字节)</td>
+  <td>成功: string(原始字节); 失败nil</td>
+  <td>ReadProcessMemory</td>
+</tr>
+<tr>
+  <td><code>win.write_mem(pid, addr, data)</code></td>
+  <td>pid, addr(64位地址), data(1-4096字节串)</td>
+  <td>boolean: 是否完整写入</td>
+  <td>WriteProcessMemory</td>
+</tr>
+<tr>
+  <td><code>win.unload()</code></td>
+  <td>无</td>
+  <td>boolean: 是否成功</td>
+  <td>FreeLibrary卸载自身DLL</td>
+</tr>
+<tr>
+  <td><code>win.get_async_key_state(vk)</code></td>
+  <td>vk(虚拟键码)</td>
+  <td>boolean: 是否正被按下</td>
+  <td>检测按键按下状态(GetAsyncKeyState)</td>
+</tr>
+<tr>
+  <td><code>win.message_beep(type)</code></td>
+  <td>type(提示音类型,0/16/32/48/64)</td>
+  <td>boolean: 是否成功</td>
+  <td>播放系统提示音(MessageBeep)</td>
+</tr>
+<tr>
+  <td><code>win.flash_window_ex(hwnd[, count[, rate]])</code></td>
+  <td>hwnd, count(闪烁次数,默认5), rate(间隔ms,默认200)</td>
+  <td>boolean: 是否成功</td>
+  <td>窗口标题栏闪烁提醒(FlashWindowEx)</td>
+</tr>
+<tr>
+  <td><code>win.set_window_alpha(hwnd, alpha)</code></td>
+  <td>hwnd, alpha(透明度0-255)</td>
+  <td>boolean: 是否成功</td>
+  <td>设置窗口透明度(WS_EX_LAYERED)</td>
+</tr>
+<tr>
+  <td><code>win.get_system_metrics(idx)</code></td>
+  <td>idx(系统指标索引)</td>
+  <td>number: 对应指标值</td>
+  <td>获取系统规格(GetSystemMetrics)</td>
+</tr>
+<tr>
+  <td><code>win.get_system_info()</code></td>
+  <td>无</td>
+  <td>table: {核心数,架构,页大小,处理器等级...}</td>
+  <td>获取CPU/系统详细信息</td>
+</tr>
+<tr>
+  <td><code>win.get_memory_status()</code></td>
+  <td>无</td>
+  <td>table: {总物理内存,可用内存,总虚拟内存,可用虚拟内存}</td>
+  <td>获取内存使用状态(字节)</td>
+</tr>
+<tr>
+  <td><code>win.get_smbios_info()</code></td>
+  <td>无</td>
+  <td>table: {bios_serial, board_serial}</td>
+  <td>获取BIOS/主板序列号(SMBIOS)</td>
+</tr>
+<tr>
+  <td><code>win.get_volume_serial()</code></td>
+  <td>无</td>
+  <td>number: C盘卷序列号</td>
+  <td>获取系统盘卷序列号</td>
+</tr>
+<tr>
+  <td><code>win.get_physical_disk_sn()</code></td>
+  <td>无</td>
+  <td>table: {disk0=&quot;SN&quot;, disk1=&quot;SN&quot;, ...}</td>
+  <td>获取物理硬盘序列号(最多16个)</td>
+</tr>
+<tr>
+  <td><code>win.get_mac_address()</code></td>
+  <td>无</td>
+  <td>table: {[&quot;网卡描述&quot;]=&quot;XX:XX:XX:XX:XX:XX&quot;}</td>
+  <td>获取所有网卡MAC地址</td>
+</tr>
+<tr>
+  <td><code>win.crc32_str(text, salt)</code></td>
+  <td>text(原始文本), salt(盐值)</td>
+  <td>number: CRC32校验值(无符号整数)</td>
+  <td>计算带盐值的CRC32校验</td>
+</tr>
+<tr>
+  <td><code>win.get_mainboard_uuid()</code></td>
+  <td>无</td>
+  <td>string: UUID格式(&quot;XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX&quot;)</td>
+  <td>获取主板UUID(SMBIOS Type 1)</td>
+</tr>
+<tr>
+  <td><code>win.md5_hex(text)</code></td>
+  <td>text(原始文本)</td>
+  <td>string: 32位小写MD5(hex格式)</td>
+  <td>计算文本MD5哈希值</td>
+</tr>
+<tr>
+  <td><code>win.find_window_ex(parent[, childAfter[, class[, title]]])</code></td>
+  <td>parent(父窗口句柄), childAfter(起始子窗口), class(类名), title(标题)</td>
+  <td>number: 子窗口HWND; 未找到返回nil</td>
+  <td>查找子窗口/控件(FindWindowExW)</td>
+</tr>
+<tr>
+  <td><code>win.enum_child_windows(parent)</code></td>
+  <td>parent(父窗口句柄)</td>
+  <td>table: {hwnd,class,title,ctrlID,visible,enabled}</td>
+  <td>枚举所有子窗口(EnumChildWindows,最多1024个)</td>
+</tr>
+<tr>
+  <td><code>win.get_control_text(hwnd)</code></td>
+  <td>hwnd(控件句柄)</td>
+  <td>string: 控件文本</td>
+  <td>获取控件文本(支持长文本,GetWindowTextLengthW+GetWindowTextW)</td>
+</tr>
+<tr>
+  <td><code>win.set_control_text(hwnd, text)</code></td>
+  <td>hwnd(控件句柄), text(新文本UTF-8)</td>
+  <td>boolean: 是否成功</td>
+  <td>设置控件文本(SetWindowTextW)</td>
+</tr>
+<tr>
+  <td><code>win.click_control(hwnd)</code></td>
+  <td>hwnd(控件句柄)</td>
+  <td>boolean: 是否成功</td>
+  <td>点击控件中心(自动计算坐标+WM_LBUTTONDOWN/UP)</td>
+</tr>
+<tr>
+  <td><code>win.get_parent_window(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>number: 父窗口HWND; 无父窗口返回0</td>
+  <td>获取父窗口句柄(GetParent)</td>
+</tr>
+<tr>
+  <td><code>win.is_window_enabled(hwnd)</code></td>
+  <td>hwnd(窗口句柄)</td>
+  <td>boolean: 是否可用</td>
+  <td>判断窗口是否可用(IsWindowEnabled)</td>
+</tr>
+<tr>
+  <td><code>win.enable_window(hwnd, enable)</code></td>
+  <td>hwnd(窗口句柄), enable(true启用/false禁用)</td>
+  <td>boolean: 之前是否已启用</td>
+  <td>启用或禁用窗口(EnableWindow)</td>
+</tr>
+<tr>
+  <td><code>win.create_process(cmdline[, workDir[, showFlag]])</code></td>
+  <td>cmdline(命令行), workDir(工作目录), showFlag(显示标志)</td>
+  <td>成功: pid, processHandle&lt;br&gt;失败: nil, nil</td>
+  <td>创建进程(CreateProcessW)</td>
+</tr>
+<tr>
+  <td><code>win.wait_for_process(handle_or_pid[, timeout])</code></td>
+  <td>handle_or_pid(进程句柄/PID), timeout(超时ms,默认INFINITE)</td>
+  <td>成功: exitCode, false&lt;br&gt;超时: nil, true&lt;br&gt;错误: nil, false</td>
+  <td>等待进程结束(WaitForSingleObject)</td>
+</tr>
+<tr>
+  <td><code>win.get_process_path(pid)</code></td>
+  <td>pid(进程ID)</td>
+  <td>string: 进程完整路径; 失败返回nil</td>
+  <td>获取进程可执行文件路径(QueryFullProcessImageNameW)</td>
+</tr>
+<tr>
+  <td><code>win.suspend_process(pid)</code></td>
+  <td>pid(进程ID)</td>
+  <td>boolean: 是否全部挂起成功</td>
+  <td>挂起进程所有线程(SuspendThread)</td>
+</tr>
+<tr>
+  <td><code>win.resume_process(pid)</code></td>
+  <td>pid(进程ID)</td>
+  <td>boolean: 是否全部恢复成功</td>
+  <td>恢复进程所有线程(ResumeThread)</td>
+</tr>
+<tr>
+  <td><code>win.enum_processes()</code></td>
+  <td>无</td>
+  <td>table: {pid,ppid,threadCount,priority,exeName,path,...}</td>
+  <td>增强版进程枚举(含完整路径)</td>
+</tr>
+<tr>
+  <td><code>win.enum_all_child_windows(parent, callback)</code></td>
+  <td>parent(父窗口句柄), callback(回调函数)</td>
+  <td>无</td>
+  <td>枚举子窗口(回调版本,返回false停止)</td>
+</tr>
+<tr>
+  <td><code>win.close_handle(handle)</code></td>
+  <td>handle(Windows句柄)</td>
+  <td>无</td>
+  <td>关闭句柄(CloseHandle)</td>
+</tr>
+<tr>
+  <td><code>win.sha256_hex(text)</code></td>
+  <td>text(原始文本)</td>
+  <td>string: 64位小写SHA256(hex格式)</td>
+  <td>计算文本SHA256哈希值(带内置盐)</td>
+</tr>
+<tr>
+  <td><code>win.open(file[, dir[, show]])</code></td>
+  <td>file(要打开的文件/URL), dir(工作目录), show(窗口显示)</td>
+  <td>number: HINSTANCE,≤32失败</td>
+  <td>ShellExecuteW简化版,固定使用&quot;open&quot;动词</td>
+</tr>
+<tr>
+  <td><code>win.create_process_bypass(cmdline[, workDir[, showFlag]])</code></td>
+  <td>cmdline(命令行), workDir(工作目录), showFlag(显示标志)</td>
+  <td>成功: pid, processHandle&lt;br&gt;失败: nil, NTSTATUS</td>
+  <td>绕过hook走ntdll底层API创建进程(ZwCreateUserProcess)</td>
+</tr>
+<tr>
+  <td><code>win.create_process_com(file[, workDir[, verb[, showFlag]]])</code></td>
+  <td>file(要执行的文件), workDir(工作目录), verb(操作动词), showFlag(显示标志)</td>
+  <td>成功: true, result&lt;br&gt;失败: nil, HRESULT</td>
+  <td>通过COM Shell.Application创建进程,绕过常规hook</td>
+</tr>
+<tr>
+  <td><code>win.set_english_ime()</code></td>
+  <td>无</td>
+  <td>boolean: 始终true</td>
+  <td>切换为英语输入法,关闭当前IME并全局禁用IME</td>
+</tr>
+<tr>
+  <td><code>win.set_chinese_ime()</code></td>
+  <td>无</td>
+  <td>boolean: 始终true</td>
+  <td>还原中文输入法,恢复IME启用并设置当前窗口IME为打开状态</td>
+</tr>
+<tr>
+  <td><code>win.disable_ime()</code></td>
+  <td>无</td>
+  <td>boolean: 始终true</td>
+  <td>保存当前窗口IME上下文并解除关联,彻底禁用IME输入</td>
+</tr>
+<tr>
+  <td><code>win.enable_ime()</code></td>
+  <td>无</td>
+  <td>boolean: 始终true</td>
+  <td>恢复之前disable_ime保存的IME上下文,重新启用输入法</td>
+</tr>
+</tbody>
+</table>
+<h2>所有api分类速查表(共 84 个)</h2>
+<table>
+<thead>
+<tr>
+  <th>分类</th>
+  <th>函数名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>对话框</strong></td>
+  <td>win.msgbox</td>
+</tr>
+<tr>
+  <td><strong>窗口查找与信息</strong></td>
+  <td>win.find_window, win.get_top_hwnd, win.get_next_hwnd, win.is_window_visible, win.get_class_name, win.get_window_pid, win.get_foregroundhwnd, win.enum_all_windows, <strong>win.find_window_ex</strong>, <strong>win.enum_child_windows</strong>, <strong>win.get_parent_window</strong>, <strong>win.is_window_enabled</strong></td>
+</tr>
+<tr>
+  <td><strong>窗口标题</strong></td>
+  <td>win.get_window_title, win.set_window_title</td>
+</tr>
+<tr>
+  <td><strong>窗口状态控制</strong></td>
+  <td>win.show_window, win.set_foreground, win.set_top_most, win.min_window, win.max_window, win.restore_window, win.close_window, win.post_close, win.flash_window_ex, win.set_window_alpha, <strong>win.enable_window</strong></td>
+</tr>
+<tr>
+  <td><strong>控件操作</strong></td>
+  <td><strong>win.get_control_text</strong>, <strong>win.set_control_text</strong>, <strong>win.click_control</strong></td>
+</tr>
+<tr>
+  <td><strong>窗口尺寸与位置</strong></td>
+  <td>win.get_window_rect, win.set_window_pos</td>
+</tr>
+<tr>
+  <td><strong>鼠标光标</strong></td>
+  <td>win.get_cursor_pos, win.set_cursor_pos</td>
+</tr>
+<tr>
+  <td><strong>剪贴板</strong></td>
+  <td>win.get_clipboard, win.set_clipboard</td>
+</tr>
+<tr>
+  <td><strong>键盘操作</strong></td>
+  <td>win.keybd, win.get_async_key_state</td>
+</tr>
+<tr>
+  <td><strong>窗口消息</strong></td>
+  <td>win.send_message, win.post_message</td>
+</tr>
+<tr>
+  <td><strong>鼠标模拟</strong></td>
+  <td>win.mouse_click, win.mouse_down, win.mouse_up, win.mouse_double_click</td>
+</tr>
+<tr>
+  <td><strong>进程操作</strong></td>
+  <td>win.get_pid_by_name, win.kill_process, <strong>win.create_process</strong>, <strong>win.wait_for_process</strong>, <strong>win.get_process_path</strong>, <strong>win.suspend_process</strong>, <strong>win.resume_process</strong>, <strong>win.enum_processes</strong>, <strong>win.create_process_bypass</strong>, <strong>win.create_process_com</strong></td>
+</tr>
+<tr>
+  <td><strong>坐标转换</strong></td>
+  <td>win.client_to_screen, win.screen_to_client</td>
+</tr>
+<tr>
+  <td><strong>系统工具</strong></td>
+  <td>win.beep, win.message_beep, win.sleep, win.perf_counter, win.get_ntp_time</td>
+</tr>
+<tr>
+  <td><strong>音频播放</strong></td>
+  <td>win.play_audio, win.stop_audio</td>
+</tr>
+<tr>
+  <td><strong>Shell执行</strong></td>
+  <td>win.shell_execute, <strong>win.open</strong></td>
+</tr>
+<tr>
+  <td><strong>进程内存读写</strong></td>
+  <td>win.read_mem, win.write_mem</td>
+</tr>
+<tr>
+  <td><strong>DLL管理</strong></td>
+  <td>win.unload</td>
+</tr>
+<tr>
+  <td><strong>系统信息获取</strong></td>
+  <td>win.get_system_metrics, win.get_system_info, win.get_memory_status</td>
+</tr>
+<tr>
+  <td><strong>硬件标识</strong></td>
+  <td>win.get_smbios_info, win.get_volume_serial, win.get_physical_disk_sn, win.get_mac_address, win.get_mainboard_uuid</td>
+</tr>
+<tr>
+  <td><strong>哈希算法</strong></td>
+  <td>win.crc32_str, win.md5_hex, <strong>win.sha256_hex</strong></td>
+</tr>
+<tr>
+  <td><strong>句柄管理</strong></td>
+  <td><strong>win.close_handle</strong></td>
+</tr>
+<tr>
+  <td><strong>高级枚举</strong></td>
+  <td><strong>win.enum_all_child_windows</strong></td>
+</tr>
+<tr>
+  <td><strong>输入法控制</strong></td>
+  <td><strong>win.set_english_ime</strong>, <strong>win.set_chinese_ime</strong>, <strong>win.disable_ime</strong>, <strong>win.enable_ime</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>api详细分类介绍</h2>
+<h3>1. 对话框</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.msgbox(text, caption[, type])</code></td>
+  <td><code>text</code> (string): 消息内容&lt;br&gt;<code>caption</code> (string): 标题&lt;br&gt;<code>type</code> (number, 可选): 按钮类型 &lt;br&gt;<code>MB_OK</code>(0)默认，只有<code>确定</code>按钮</td>
+  <td><code>number</code>: 用户点击的按钮 ID（如 1=OK, 2=Cancel）</td>
+  <td>调用 Windows <code>MessageBoxW</code> 弹出模态对话框</td>
+</tr>
+</tbody>
+</table>
+<p><strong>type 常用值：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>常量名（自行定义）</th>
+  <th>值</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MB_OK</td>
+  <td>0</td>
+  <td>仅&quot;确定&quot;按钮</td>
+</tr>
+<tr>
+  <td>MB_OKCANCEL</td>
+  <td>1</td>
+  <td>确定 + 取消</td>
+</tr>
+<tr>
+  <td>MB_ABORTRETRYIGNORE</td>
+  <td>2</td>
+  <td>中止 + 重试 + 忽略</td>
+</tr>
+<tr>
+  <td>MB_YESNO</td>
+  <td>3</td>
+  <td>是 + 否 + 取消</td>
+</tr>
+<tr>
+  <td>MB_YESNO</td>
+  <td>4</td>
+  <td>是 + 否</td>
+</tr>
+<tr>
+  <td>MB_RETRYCANCEL</td>
+  <td>5</td>
+  <td>取消 + 重试</td>
+</tr>
+<tr>
+  <td>MB_YESNO</td>
+  <td>6</td>
+  <td>是 + 否 + 取消</td>
+</tr>
+<tr>
+  <td>MB_ICONERROR</td>
+  <td>16</td>
+  <td>错误图标 (X)</td>
+</tr>
+<tr>
+  <td>MB_ICONQUESTION</td>
+  <td>32</td>
+  <td>问题图标 (？)</td>
+</tr>
+<tr>
+  <td>MB_ICONWARNING</td>
+  <td>48</td>
+  <td>警告图标 (!)</td>
+</tr>
+<tr>
+  <td>MB_ICONINFORMATION</td>
+  <td>64</td>
+  <td>信息图标 (i)</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 窗口查找与信息</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.find_window(title)</code></td>
+  <td><code>title</code> (string): 窗口标题（UTF-8）</td>
+  <td><code>number</code>: 窗口句柄 HWND（整数，未找到返回 0）</td>
+  <td>按标题查找顶层窗口（封装 <code>FindWindowW</code>）</td>
+</tr>
+<tr>
+  <td><code>win.get_top_hwnd()</code></td>
+  <td>无</td>
+  <td><code>number</code>: HWND</td>
+  <td>获取当前 Z 序最顶部的窗口（<code>GetTopWindow(NULL)</code>）</td>
+</tr>
+<tr>
+  <td><code>win.get_next_hwnd(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 起始窗口句柄</td>
+  <td><code>number</code>: 下一个兄弟窗口的 HWND，若无则返回 0</td>
+  <td>获取 Z 序中的下一个窗口（<code>GW_HWNDNEXT</code>）</td>
+</tr>
+<tr>
+  <td><code>win.is_window_visible(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td><code>boolean</code>: 是否可见</td>
+  <td>判断窗口是否具有 <code>WS_VISIBLE</code> 样式</td>
+</tr>
+<tr>
+  <td><code>win.get_class_name(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td><code>string</code>: 窗口类名（UTF-8）</td>
+  <td>获取窗口注册类名（<code>GetClassNameW</code>）</td>
+</tr>
+<tr>
+  <td><code>win.get_window_pid(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td><code>number</code>: 进程 ID (PID)</td>
+  <td>获取创建该窗口的进程 ID（<code>GetWindowThreadProcessId</code>）</td>
+</tr>
+<tr>
+  <td><code>win.get_foregroundhwnd()</code></td>
+  <td>无</td>
+  <td><code>number</code>: 当前前台窗口 HWND</td>
+  <td>获取用户当前正在操作的窗口句柄（<code>GetForegroundWindow</code>）</td>
+</tr>
+<tr>
+  <td><code>win.enum_all_windows()</code></td>
+  <td>无</td>
+  <td><code>table</code>: 顶层窗口数组，每个元素为 <code>{hwnd, title, classname, pid, visible}</code></td>
+  <td>枚举系统所有顶层窗口（封装 <code>EnumWindows</code>），最多返回 2048 条</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3. 窗口标题</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_window_title(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td><code>string</code>: 窗口标题（UTF-8）</td>
+  <td>读取窗口标题文本（<code>GetWindowTextW</code>）</td>
+</tr>
+<tr>
+  <td><code>win.set_window_title(hwnd, newTitle)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄&lt;br&gt;<code>newTitle</code> (string): 新标题（UTF-8）</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>修改窗口标题（<code>SetWindowTextW</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>4. 窗口状态控制</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.show_window(hwnd, cmd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄&lt;br&gt;<code>cmd</code> (number): 显示命令</td>
+  <td><code>boolean</code>: 之前是否可见</td>
+  <td>通用窗口显示/隐藏（<code>ShowWindow</code>）</td>
+</tr>
+<tr>
+  <td><code>win.set_foreground(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>将窗口置顶为前台焦点（<code>SetForegroundWindow</code>）</td>
+</tr>
+<tr>
+  <td><code>win.set_top_most(hwnd, enable)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄&lt;br&gt;<code>enable</code> (boolean): <code>true</code>=置顶，<code>false</code>=取消置顶</td>
+  <td>无</td>
+  <td>设置 / 取消窗口始终置顶（<code>HWND_TOPMOST</code>）</td>
+</tr>
+<tr>
+  <td><code>win.min_window(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td>无</td>
+  <td>最小化窗口（<code>SW_MINIMIZE</code>）</td>
+</tr>
+<tr>
+  <td><code>win.max_window(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td>无</td>
+  <td>最大化窗口（<code>SW_MAXIMIZE</code>）</td>
+</tr>
+<tr>
+  <td><code>win.restore_window(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td>无</td>
+  <td>还原窗口（从最小化/最大化恢复，<code>SW_RESTORE</code>）</td>
+</tr>
+<tr>
+  <td><code>win.close_window(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td>无</td>
+  <td><strong>同步</strong>发送 <code>WM_CLOSE</code> 关闭窗口（<code>SendMessageW</code>）</td>
+</tr>
+<tr>
+  <td><code>win.post_close(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td>无</td>
+  <td><strong>异步</strong>发送 <code>WM_CLOSE</code> 关闭窗口（<code>PostMessageW</code>），不阻塞</td>
+</tr>
+</tbody>
+</table>
+<p><strong>showwindow 的 cmd 常用值：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>值</th>
+  <th>常量</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>SW_HIDE</td>
+  <td>隐藏窗口</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>SW_SHOWNORMAL</td>
+  <td>正常显示（并激活）</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>SW_SHOWMINIMIZED</td>
+  <td>最小化</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>SW_SHOWMAXIMIZED</td>
+  <td>最大化</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>SW_SHOW</td>
+  <td>显示（不改变大小/位置）</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>SW_RESTORE</td>
+  <td>还原</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>5. 窗口尺寸与位置</h3>
+<p>| 函数 | 参数 | 返回值 | 说明 |
+|------|------|--------|------|
+| <code>win.get_window_rect(hwnd)</code> | <code>hwnd</code> (number): 窗口句柄 | 成功：4 个 <code>number</code> → <code>left, top, right, bottom</code>&lt;br&gt;失败：4 个 <code>nil</code> | 获取窗口外框在屏幕坐标中的矩形（<code>GetWindowRect</code>） |
+| <code>win.set_window_pos(hwnd, x, y, w, h)</code> | <code>hwnd</code> (number): 窗口句柄&lt;br&gt;<code>x</code>, <code>y</code> (number): 左上角坐标&lt;br&gt;<code>w</code>, <code>h</code> (number): 宽和高 | 无 | 移动并缩放窗口（使用 <code>SWP_NOZORDER | SWP_NOACTIVATE</code>） |</p>
+<hr />
+<h3>6. 鼠标光标</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_cursor_pos()</code></td>
+  <td>无</td>
+  <td><code>number</code> x, <code>number</code> y</td>
+  <td>获取当前鼠标光标屏幕坐标（<code>GetCursorPos</code>）</td>
+</tr>
+<tr>
+  <td><code>win.set_cursor_pos(x, y)</code></td>
+  <td><code>x</code> (number): 目标 X&lt;br&gt;<code>y</code> (number): 目标 Y</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>设置鼠标光标位置（<code>SetCursorPos</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>7. 剪贴板</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_clipboard()</code></td>
+  <td>无</td>
+  <td><code>string</code>: 剪贴板文本（UTF-8），失败或为空返回 <code>nil</code></td>
+  <td>读取剪贴板中的 Unicode 文本（<code>CF_UNICODETEXT</code>）</td>
+</tr>
+<tr>
+  <td><code>win.set_clipboard(text)</code></td>
+  <td><code>text</code> (string): 要写入的文本（UTF-8）</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>将文本写入剪贴板，会先清空旧内容</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>8. 键盘模拟</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.keybd(vk[, flags])</code></td>
+  <td><code>vk</code> (number): 虚拟键码 (Virtual Key Code)&lt;br&gt;<code>flags</code> (number, 可选): 扩展标志，默认 0</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>模拟一次完整的按键（按下 + 等待 10ms + 弹起），底层调用 <code>keybd_event</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>常用虚拟键码（十进制）：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>按键</th>
+  <th>键码</th>
+  <th>按键</th>
+  <th>键码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Enter</td>
+  <td>13</td>
+  <td>Esc</td>
+  <td>27</td>
+</tr>
+<tr>
+  <td>Space</td>
+  <td>32</td>
+  <td>Tab</td>
+  <td>9</td>
+</tr>
+<tr>
+  <td>Backspace</td>
+  <td>8</td>
+  <td>Delete</td>
+  <td>46</td>
+</tr>
+<tr>
+  <td>↑</td>
+  <td>38</td>
+  <td>↓</td>
+  <td>40</td>
+</tr>
+<tr>
+  <td>←</td>
+  <td>37</td>
+  <td>→</td>
+  <td>39</td>
+</tr>
+<tr>
+  <td>A–Z</td>
+  <td>65–90</td>
+  <td>0–9</td>
+  <td>48–57</td>
+</tr>
+<tr>
+  <td>F1–F12</td>
+  <td>112–123</td>
+  <td>Ctrl</td>
+  <td>17</td>
+</tr>
+<tr>
+  <td>Shift</td>
+  <td>16</td>
+  <td>Alt</td>
+  <td>18</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>完整列表参考 MSDN: <a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes">Virtual-Key Codes</a></p>
+</blockquote>
+<hr />
+<h3>9. 窗口消息</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.send_message(hwnd, msg[, wParam[, lParam]])</code></td>
+  <td><code>hwnd</code> (number): 目标窗口&lt;br&gt;<code>msg</code> (number): 消息 ID&lt;br&gt;<code>wParam</code> (number, 可选): 默认 0&lt;br&gt;<code>lParam</code> (number, 可选): 默认 0</td>
+  <td><code>number</code>: LRESULT 返回值</td>
+  <td><strong>同步</strong>发送消息（<code>SendMessageW</code>），会等目标窗口处理完毕才返回</td>
+</tr>
+<tr>
+  <td><code>win.post_message(hwnd, msg[, wParam[, lParam]])</code></td>
+  <td>同上</td>
+  <td><code>boolean</code>: 是否投递成功</td>
+  <td><strong>异步</strong>投递消息（<code>PostMessageW</code>），立即返回不等待处理</td>
+</tr>
+</tbody>
+</table>
+<p><strong>常用消息常量（十进制）：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>消息</th>
+  <th>值</th>
+  <th>消息</th>
+  <th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>WM_CLOSE</td>
+  <td>16</td>
+  <td>WM_DESTROY</td>
+  <td>2</td>
+</tr>
+<tr>
+  <td>WM_PAINT</td>
+  <td>15</td>
+  <td>WM_SIZE</td>
+  <td>5</td>
+</tr>
+<tr>
+  <td>WM_MOVE</td>
+  <td>3</td>
+  <td>WM_QUIT</td>
+  <td>18</td>
+</tr>
+<tr>
+  <td>WM_USER</td>
+  <td>1024</td>
+  <td>--</td>
+  <td>--</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>10. 鼠标模拟</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.mouse_click(btn)</code></td>
+  <td><code>btn</code> (number): 1=左键，2=右键，3=中键</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>模拟一次完整的鼠标点击（按下 + 10ms + 弹起），底层 <code>mouse_event</code></td>
+</tr>
+<tr>
+  <td><code>win.mouse_down(btn)</code></td>
+  <td><code>btn</code> (number): 1=左键，2=右键，3=中键</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>只模拟鼠标按键<strong>按下</strong>（用于拖拽等场景）</td>
+</tr>
+<tr>
+  <td><code>win.mouse_up(btn)</code></td>
+  <td><code>btn</code> (number): 1=左键，2=右键，3=中键</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>只模拟鼠标按键<strong>松开</strong>（与 <code>mouse_down</code> 配对使用）</td>
+</tr>
+<tr>
+  <td><code>win.mouse_double_click()</code></td>
+  <td>无</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>模拟左键<strong>双击</strong>（两次 click 间隔 120ms）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ 使用前建议先 <code>setcursorpos</code> 把鼠标移到目标位置。<code>mouse_event</code> 在某些反作弊/游戏环境下可能被拦截。</p>
+</blockquote>
+<hr />
+<h3>11. 进程操作</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_pid_by_name(exeName)</code></td>
+  <td><code>exeName</code> (string): 进程可执行文件名，如 <code>&quot;StoneCat.exe&quot;</code></td>
+  <td><code>number</code>: PID，未找到返回 <code>nil</code></td>
+  <td>通过 <code>CreateToolhelp32Snapshot</code> 遍历进程查找</td>
+</tr>
+<tr>
+  <td><code>win.kill_process(pid)</code></td>
+  <td><code>pid</code> (number): 进程 ID</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>强制结束进程（<code>TerminateProcess</code>），使用 <code>PROCESS_TERMINATE</code> 权限</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <code>killprocess</code> 会立即终止目标进程，不执行清理，请谨慎使用。</p>
+</blockquote>
+<hr />
+<h3>12. 坐标转换</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.client_to_screen(hwnd, x, y)</code></td>
+  <td><code>hwnd</code> (number): 目标窗口&lt;br&gt;<code>x</code>, <code>y</code> (number): 客户区坐标</td>
+  <td>成功：<code>number</code> x, <code>number</code> y&lt;br&gt;失败（无效 hwnd）：<code>nil</code>, <code>nil</code></td>
+  <td>将窗口客户区坐标转换为屏幕绝对坐标（<code>ClientToScreen</code>）</td>
+</tr>
+<tr>
+  <td><code>win.screen_to_client(hwnd, x, y)</code></td>
+  <td><code>hwnd</code> (number): 目标窗口&lt;br&gt;<code>x</code>, <code>y</code> (number): 屏幕坐标</td>
+  <td>成功：<code>number</code> x, <code>number</code> y&lt;br&gt;失败（无效 hwnd）：<code>nil</code>, <code>nil</code></td>
+  <td>将屏幕坐标转换为窗口客户区坐标（<code>ScreenToClient</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>13. 系统工具</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.beep(frequency, duration)</code></td>
+  <td><code>frequency</code> (number): 频率 Hz（约 37–32767）&lt;br&gt;<code>duration</code> (number): 持续毫秒数</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>使主板蜂鸣器发声（<code>Beep</code>），<strong>注意：会阻塞调用线程</strong></td>
+</tr>
+<tr>
+  <td><code>win.sleep(ms)</code></td>
+  <td><code>ms</code> (number): 毫秒数</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>阻塞当前线程睡眠指定毫秒数（封装 <code>Sleep</code>）</td>
+</tr>
+<tr>
+  <td><code>win.perf_counter()</code></td>
+  <td>无</td>
+  <td><code>number</code>: 当前高精度计时器值（秒，double）</td>
+  <td>基于 <code>QueryPerformanceCounter</code>，精度远高于 <code>os.clock()</code>，适用于性能计时/帧间隔测量</td>
+</tr>
+<tr>
+  <td><code>win.get_ntp_time()</code></td>
+  <td>无</td>
+  <td><code>number</code>: Unix 时间戳（秒，带小数）；失败返回 <code>nil</code></td>
+  <td>从阿里云 NTP 服务器（<code>203.107.6.88:123</code>）获取网络时间，超时 2000ms</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>14. 音频播放</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.play_audio(file_path)</code></td>
+  <td><code>file_path</code> (string): 音频文件路径（UTF-8），支持 <code>.mp3</code> / <code>.wav</code></td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>使用 Windows MCI 接口异步播放音频，内部自动关闭上一条音频并创建别名 <code>audio_alias</code>，<strong>不会阻塞主线程</strong></td>
+</tr>
+<tr>
+  <td><code>win.stop_audio()</code></td>
+  <td>无</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>停止并关闭当前播放的音频（<code>stop audio_alias</code> + <code>close audio_alias</code>）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <code>playaudio</code> 内部会先 <code>stop</code> + <code>close</code> 上一次的音频再播放新的，因此不支持同时播放多条音频。</p>
+</blockquote>
+<p><strong>音频示例：</strong></p>
+<pre><code class="language-lua">local win = require(&quot;win&quot;)
+-- 播放背景音乐
+win.playaudio(&quot;BGM/start.mp3&quot;)
+win.sleep(5000)
+win.stopaudio()
+</code></pre>
+<hr />
+<h3>15. Shell 执行</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.shell_execute([verb,] file[, params[, dir[, showCmd]]])</code></td>
+  <td><code>verb</code> (string, 可选): 操作动词，如 <code>&quot;open&quot;</code> / <code>&quot;runas&quot;</code> / <code>NULL</code>&lt;br&gt;<code>file</code> (string): 要执行的文件或 URL（UTF-8）&lt;br&gt;<code>params</code> (string, 可选): 命令行参数，默认 <code>NULL</code>&lt;br&gt;<code>dir</code> (string, 可选): 工作目录，默认 <code>NULL</code>&lt;br&gt;<code>showCmd</code> (number, 可选): 窗口显示命令，默认 <code>SW_SHOWNORMAL</code>(1)</td>
+  <td><code>number</code>: <code>HINSTANCE</code> 句柄，值 ≤ 32 表示失败</td>
+  <td>封装 <code>ShellExecuteW</code>，可打开文件、启动程序、打开 URL、以管理员权限运行等</td>
+</tr>
+<tr>
+  <td><code>win.open(file[, dir[, show]])</code></td>
+  <td><code>file</code> (string): 要打开的文件/URL/程序（UTF-8）&lt;br&gt;<code>dir</code> (string, 可选): 工作目录&lt;br&gt;<code>show</code> (number, 可选): 窗口显示命令，默认 <code>SW_SHOWNORMAL</code>(1)</td>
+  <td><code>number</code>: <code>HINSTANCE</code> 句柄，值 ≤ 32 表示失败</td>
+  <td><code>shell_execute</code> 的简化版，固定使用 <code>&quot;open&quot;</code> 动词，不支持传参（无 params）。适合快速打开文件、URL 或启动程序</td>
+</tr>
+</tbody>
+</table>
+<p><strong>showCmd 常用值：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>值</th>
+  <th>常量</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>SW_HIDE</td>
+  <td>隐藏窗口</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>SW_SHOWNORMAL</td>
+  <td>正常显示</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>SW_SHOWMAXIMIZED</td>
+  <td>最大化</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>SW_SHOWMINNOACTIVE</td>
+  <td>最小化但不激活</td>
+</tr>
+</tbody>
+</table>
+<p><strong>常用 verb：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>verb</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>open</code></td>
+  <td>默认操作，打开/执行目标</td>
+</tr>
+<tr>
+  <td><code>runas</code></td>
+  <td>以管理员权限运行（UAC 提权）</td>
+</tr>
+<tr>
+  <td><code>explore</code></td>
+  <td>用资源管理器打开目录</td>
+</tr>
+<tr>
+  <td><code>print</code></td>
+  <td>打印文件</td>
+</tr>
+<tr>
+  <td><code>NULL</code></td>
+  <td>使用文件默认关联操作</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 打开记事本
+win.shellexecute(&quot;notepad.exe&quot;)
+-- 打开网址
+win.shellexecute(&quot;open&quot;, &quot;https://www.baidu.com&quot;)
+-- 以管理员权限运行
+win.shellexecute(&quot;runas&quot;, &quot;C:/tools/app.exe&quot;)
+</code></pre>
+<hr />
+<h3>16. 进程内存读写</h3>
+<p>| 函数 | 参数 | 返回值 | 说明 |
+|------|------|--------|------|
+| <code>win.read_mem(pid, addr, len)</code> | <code>pid</code> (number): 目标进程 ID&lt;br&gt;<code>addr</code> (number): 目标内存地址（64 位整数）&lt;br&gt;<code>len</code> (number): 要读取的字节数，范围 1–4096 | 成功：<code>string</code>（原始字节串，可用 <code>string.byte</code> 解析）&lt;br&gt;失败：<code>nil</code> | 打开进程（<code>PROCESS_VM_READ</code>）后调用 <code>ReadProcessMemory</code> 读取原始内存 |
+| <code>win.write_mem(pid, addr, data)</code> | <code>pid</code> (number): 目标进程 ID&lt;br&gt;<code>addr</code> (number): 目标内存地址（64 位整数）&lt;br&gt;<code>data</code> (string): 要写入的原始字节串，长度 1–4096 | <code>boolean</code>: 是否完整写入 | 打开进程（<code>PROCESS_VM_WRITE | PROCESS_VM_OPERATION</code>）后调用 <code>WriteProcessMemory</code> 写入 |</p>
+<p><strong>使用示例：</strong></p>
+<pre><code class="language-lua">-- 读取进程 PID=1234 中地址 0x00401000 的 4 字节
+local data = win.readmem(1234, 0x00401000, 4)
+if data then
+    local b1, b2, b3, b4 = string.byte(data, 1, 4)
+    print(string.format(&quot;%02X %02X %02X %02X&quot;, b1, b2, b3, b4))
+end
+-- 写入 4 字节 (NOP 指令补丁示例)
+win.writemem(1234, 0x00401000, string.char(0x90, 0x90, 0x90, 0x90))
+</code></pre>
+<blockquote>
+<p>⚠️ 目标进程必须允许当前用户访问（权限完整性级别不能低于目标）。地址和长度超出有效范围时读取/写入会失败。单次最大 4096 字节。部分游戏有反作弊保护，可能拦截读写。</p>
+</blockquote>
+<hr />
+<h3>17. DLL 管理</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.unload()</code></td>
+  <td>无</td>
+  <td><code>boolean</code>: 是否成功卸载</td>
+  <td>对自身 DLL 调用 <code>FreeLibrary</code> 减少引用计数。注意：卸载后当前 Lua 状态无法再调用任何 <code>win.*</code> 函数，一般用于脚本退出前的资源清理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>类型映射说明</h2>
+<table>
+<thead>
+<tr>
+  <th>C 类型</th>
+  <th>Lua 类型</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>HWND</code> / <code>DWORD</code></td>
+  <td><code>number</code>（整数）</td>
+  <td>通过 <code>lua_pushinteger</code> 传递，Lua 侧当作普通整数使用</td>
+</tr>
+<tr>
+  <td><code>const char*</code> (UTF-8)</td>
+  <td><code>string</code></td>
+  <td>Lua 传入 UTF-8 字符串，内部自动 <code>MultiByteToWideChar</code></td>
+</tr>
+<tr>
+  <td><code>wchar_t*</code></td>
+  <td><code>string</code></td>
+  <td>返回时自动 <code>WideCharToMultiByte</code> 转回 UTF-8</td>
+</tr>
+<tr>
+  <td><code>BOOL</code></td>
+  <td><code>boolean</code></td>
+  <td>0 → <code>false</code>，非 0 → <code>true</code></td>
+</tr>
+<tr>
+  <td>失败情况</td>
+  <td><code>nil</code> / <code>false</code></td>
+  <td>部分函数失败时返回 <code>nil</code>，部分返回 <code>false</code>，见各函数说明</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<hr />
+<h3>18. 键盘状态检测</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_async_key_state(vk)</code></td>
+  <td><code>vk</code> (number): 虚拟键码</td>
+  <td><code>boolean</code>: 当前是否正被按下</td>
+  <td>检测按键是否处于按下状态（<code>GetAsyncKeyState</code>），非阻塞式轮询</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 检测Shift键是否被按下
+if win.get_async_key_state(16) then
+    print(&quot;Shift键被按下&quot;)
+end
+</code></pre>
+<hr />
+<h3>19. 系统提示与窗口特效</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.message_beep(type)</code></td>
+  <td><code>type</code> (number): 提示音类型</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>播放系统默认提示音（<code>MessageBeep</code>）</td>
+</tr>
+<tr>
+  <td><code>win.flash_window_ex(hwnd[, count[, rate]])</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄&lt;br&gt;<code>count</code> (number, 可选): 闪烁次数，默认5&lt;br&gt;<code>rate</code> (number, 可选): 间隔ms，默认200</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>窗口标题栏闪烁（<code>FlashWindowEx</code>），用于任务栏提醒用户</td>
+</tr>
+<tr>
+  <td><code>win.set_window_alpha(hwnd, alpha)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄&lt;br&gt;<code>alpha</code> (number): 透明度 0(完全透明)~255(不透明)</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>设置窗口透明度（需开启<code>WS_EX_LAYERED</code>样式）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>message_beep 常用类型：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>值</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>简单蜂鸣</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td>手形图标 + 错误音</td>
+</tr>
+<tr>
+  <td>32</td>
+  <td>问号图标 + 问题音</td>
+</tr>
+<tr>
+  <td>48</td>
+  <td>感叹号 + 警告音</td>
+</tr>
+<tr>
+  <td>64</td>
+  <td>信息图标 + 信息音</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 窗口闪烁提醒
+win.flash_window_ex(hwnd, 5, 200)
+-- 设置半透明
+win.set_window_alpha(hwnd, 128)
+-- 播放提示音
+win.message_beep(64)
+</code></pre>
+<hr />
+<h3>20. 系统信息获取</h3>
+<h4>20.1 系统度量</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_system_metrics(idx)</code></td>
+  <td><code>idx</code> (number): 系统指标索引</td>
+  <td><code>number</code>: 对应指标值</td>
+  <td>获取系统规格（<code>GetSystemMetrics</code>），如屏幕尺寸、边框宽度等</td>
+</tr>
+</tbody>
+</table>
+<p><strong>常用索引值：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>索引</th>
+  <th>常量</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>SM_CXSCREEN</td>
+  <td>主显示器宽度(像素)</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>SM_CYSCREEN</td>
+  <td>主显示器高度(像素)</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td>SM_CXSMALLICON</td>
+  <td>小图标宽度</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td>SM_CYSMALLICON</td>
+  <td>小图标高度</td>
+</tr>
+</tbody>
+</table>
+<h4>20.2 系统硬件信息</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_system_info()</code></td>
+  <td>无</td>
+  <td><code>table</code>: {dwNumberOfProcessors, dwProcessorType, wProcessorArchitecture, dwPageSize, dwActiveProcessorMask, dwAllocationGranularity, wProcessorLevel, wProcessorRevision}</td>
+  <td>获取CPU和系统架构详细信息</td>
+</tr>
+<tr>
+  <td><code>win.get_memory_status()</code></td>
+  <td>无</td>
+  <td><code>table</code>: {ullTotalPhys, ullAvailPhys, ullTotalVirtual, ullAvailVirtual}</td>
+  <td>获取内存使用状态（字节）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local info = win.get_system_info()
+print(&quot;CPU核心数:&quot;, info.dwNumberOfProcessors)
+print(&quot;处理器架构:&quot;, info.wProcessorArchitecture) -- 0=x86, 9=AMD64
+
+local mem = win.get_memory_status()
+print(&quot;总物理内存:&quot;, math.floor(mem.ullTotalPhys / 1024 / 1024), &quot;MB&quot;)
+print(&quot;可用内存:&quot;, math.floor(mem.ullAvailPhys / 1024 / 1024), &quot;MB&quot;)
+</code></pre>
+<hr />
+<h3>21. 硬件标识与序列号(授权/指纹用途)</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_smbios_info()</code></td>
+  <td>无</td>
+  <td><code>table</code>: {bios_serial, board_serial}</td>
+  <td>从SMBIOS读取BIOS序列号和主板序列号</td>
+</tr>
+<tr>
+  <td><code>win.get_volume_serial()</code></td>
+  <td>无</td>
+  <td><code>number</code>: C盘卷序列号</td>
+  <td>获取系统盘卷序列号（<code>GetVolumeInformationA</code>）</td>
+</tr>
+<tr>
+  <td><code>win.get_physical_disk_sn()</code></td>
+  <td>无</td>
+  <td><code>table</code>: {disk0=&quot;SN1&quot;, disk1=&quot;SN2&quot;, ...}</td>
+  <td>遍历获取所有物理硬盘序列号（最多16个）</td>
+</tr>
+<tr>
+  <td><code>win.get_mac_address()</code></td>
+  <td>无</td>
+  <td><code>table</code>: {[&quot;网卡描述&quot;]=&quot;XX:XX:XX:XX:XX:XX&quot;, ...}</td>
+  <td>获取所有网卡的MAC地址</td>
+</tr>
+<tr>
+  <td><code>win.get_mainboard_uuid()</code></td>
+  <td>无</td>
+  <td><code>string</code>: UUID格式（如&quot;XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX&quot;）</td>
+  <td>获取主板UUID（从SMBIOS Type 1解析）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ 这些函数主要用于<strong>机器指纹识别/软件授权</strong>场景。部分虚拟机环境下可能返回空值或虚拟化特征值。</p>
+</blockquote>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local smbios = win.get_smbios_info()
+print(&quot;BIOS序列号:&quot;, smbios.bios_serial or &quot;未获取&quot;)
+print(&quot;主板序列号:&quot;, smbios.board_serial or &quot;未获取&quot;)
+
+print(&quot;C盘序列号:&quot;, win.get_volume_serial())
+
+local disks = win.get_physical_disk_sn()
+for k,v in pairs(disks) do
+    print(k, v)
+end
+
+local macs = win.get_mac_address()
+for desc, mac in pairs(macs) do
+    print(desc, &quot;=&gt;&quot;, mac)
+end
+
+print(&quot;主板UUID:&quot;, win.get_mainboard_uuid())
+</code></pre>
+<hr />
+<h3>22. 哈希与校验算法</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.crc32_str(text, salt)</code></td>
+  <td><code>text</code> (string): 原始文本&lt;br&gt;<code>salt</code> (string): 盐值</td>
+  <td><code>number</code>: CRC32校验值（无符号整数）</td>
+  <td>计算 <code>&quot;text\|salt&quot;</code> 的CRC32，用于生成设备指纹或完整性校验</td>
+</tr>
+<tr>
+  <td><code>win.md5_hex(text)</code></td>
+  <td><code>text</code> (string): 原始文本</td>
+  <td><code>string</code>: 32位小写MD5哈希（hex格式）</td>
+  <td>计算文本的MD5摘要，纯C实现无依赖</td>
+</tr>
+<tr>
+  <td><code>win.sha256_hex(text)</code></td>
+  <td><code>text</code> (string): 原始文本</td>
+  <td><code>string</code>: 64位小写SHA256哈希（hex格式）</td>
+  <td>计算文本的SHA256摘要，<strong>内置固定盐值</strong>（盐写在C代码内部，Lua侧不可见），纯C实现</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- CRC32带盐值（适合做设备指纹）
+local crc = win.crc32_str(&quot;我的电脑&quot;, &quot;secret_salt_2024&quot;)
+print(string.format(&quot;CRC32: %08X&quot;, crc))
+
+-- MD5哈希
+local hash = win.md5_hex(&quot;hello world&quot;)
+print(&quot;MD5:&quot;, hash) -- 输出: 5eb63bbbe01eeed093cb22bb8f5acdc3
+
+-- SHA256哈希（带内置盐）
+local hash256 = win.sha256_hex(&quot;hello world&quot;)
+print(&quot;SHA256:&quot;, hash256) -- 输出: 64位hex字符串，含内置盐计算
+</code></pre>
+<hr />
+<hr />
+<h3>23. 窗口增强操作（子窗口与控件）</h3>
+<h4>23.1 查找子窗口</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.find_window_ex(parent[, childAfter[, class[, title]]])</code></td>
+  <td><code>parent</code> (number): 父窗口句柄，0表示桌面&lt;br&gt;<code>childAfter</code> (number, 可选): 起始子窗口，0表示从头开始&lt;br&gt;<code>class</code> (string, 可选): 窗口类名（UTF-8）&lt;br&gt;<code>title</code> (string, 可选): 窗口标题（UTF-8）</td>
+  <td><code>number</code>: 子窗口 HWND；未找到返回 <code>nil</code></td>
+  <td>查找符合条件的子窗口/控件（封装 <code>FindWindowExW</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local parent = win.find_window(&quot;记事本&quot;)
+if parent then
+    -- 查找类名为&quot;Edit&quot;的编辑框
+    local edit = win.find_window_ex(parent, 0, &quot;Edit&quot;, nil)
+    if edit then
+        local text = win.get_control_text(edit)
+        print(&quot;编辑框内容:&quot;, text)
+    end
+    
+    -- 查找标题为&quot;打开&quot;的按钮
+    local btn = win.find_window_ex(parent, 0, nil, &quot;打开&quot;)
+end
+</code></pre>
+<h4>23.2 枚举子窗口</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.enum_child_windows(parent)</code></td>
+  <td><code>parent</code> (number): 父窗口句柄</td>
+  <td><code>table</code>: 子窗口数组，每个元素为 <code>{hwnd, class, title, ctrlID, visible, enabled}</code></td>
+  <td>枚举指定窗口的所有子窗口（<code>EnumChildWindows</code>），最多返回 1024 个</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值结构说明：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>索引</th>
+  <th>字段名</th>
+  <th>类型</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>hwnd</td>
+  <td>number</td>
+  <td>子窗口句柄</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>class</td>
+  <td>string</td>
+  <td>窗口类名</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>title</td>
+  <td>string</td>
+  <td>窗口标题/文本</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>ctrlID</td>
+  <td>number</td>
+  <td>控件ID（<code>GWLP_ID</code>）</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>visible</td>
+  <td>boolean</td>
+  <td>是否可见</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>enabled</td>
+  <td>boolean</td>
+  <td>是否可用</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local hwnd = win.find_window(&quot;计算器&quot;)
+if hwnd then
+    local children = win.enum_child_windows(hwnd)
+    print(&quot;子窗口数量:&quot;, #children)
+    for i, child in ipairs(children) do
+        print(string.format(&quot;[%d] hwnd=%d class=%s title=%s id=%d visible=%s enabled=%s&quot;,
+            i, child[1], child[2], child[3], child[4], child[5], tostring(child[6]), tostring(child[7])))
+    end
+end
+</code></pre>
+<h4>23.3 控件文本操作</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_control_text(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 控件句柄</td>
+  <td><code>string</code>: 控件文本（UTF-8）；空控件返回空字符串</td>
+  <td>获取控件文本（先调用 <code>GetWindowTextLengthW</code> 获取长度，再分配缓冲区读取，支持长文本）</td>
+</tr>
+<tr>
+  <td><code>win.set_control_text(hwnd, text)</code></td>
+  <td><code>hwnd</code> (number): 控件句柄&lt;br&gt;<code>text</code> (string): 要设置的文本（UTF-8）</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>设置控件文本（<code>SetWindowTextW</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local hwnd = win.find_window(&quot;记事本&quot;)
+if hwnd then
+    local edit = win.find_window_ex(hwnd, 0, &quot;Edit&quot;, nil)
+    if edit then
+        -- 读取当前内容
+        local content = win.get_control_text(edit)
+        print(&quot;当前内容:&quot;, content)
+        
+        -- 设置新内容
+        win.set_control_text(edit, &quot;这是通过API设置的新内容&quot;)
+    end
+end
+</code></pre>
+<h4>23.4 控件点击操作</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.click_control(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 控件句柄</td>
+  <td><code>boolean</code>: 是否成功</td>
+  <td>自动计算控件中心坐标，并发送 <code>WM_LBUTTONDOWN</code> + <code>WM_LBUTTONUP</code> 消息模拟点击</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实现原理：</strong></p>
+<ol>
+<li>调用 <code>GetWindowRect</code> 获取控件屏幕坐标</li>
+<li>计算中心点 <code>(left + width/2, top + height/2)</code></li>
+<li>将屏幕坐标转换为客户区坐标（<code>ScreenToClient</code>）</li>
+<li>发送鼠标按下和松开消息（间隔 10ms）</li>
+</ol>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local hwnd = win.find_window(&quot;记事本&quot;)
+if hwnd then
+    -- 查找&quot;保存&quot;按钮并点击
+    local btnSave = win.find_window_ex(hwnd, 0, 0, &quot;保存&quot;)
+    if btnSave then
+        win.click_control(btnSave)
+    end
+end
+</code></pre>
+<blockquote>
+<p>⚠️ <code>click_control</code> 发送的是窗口消息，不是真实的鼠标事件。某些程序可能不响应这种模拟方式。</p>
+</blockquote>
+<h4>23.5 窗口父子关系与状态</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_parent_window(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td><code>number</code>: 父窗口 HWND；无父窗口返回 0</td>
+  <td>获取父窗口句柄（<code>GetParent</code>）</td>
+</tr>
+<tr>
+  <td><code>win.is_window_enabled(hwnd)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄</td>
+  <td><code>boolean</code>: 是否可用（非灰色状态）</td>
+  <td>判断窗口是否处于启用状态（<code>IsWindowEnabled</code>）</td>
+</tr>
+<tr>
+  <td><code>win.enable_window(hwnd, enable)</code></td>
+  <td><code>hwnd</code> (number): 窗口句柄&lt;br&gt;<code>enable</code> (boolean): <code>true</code>=启用，<code>false</code>=禁用</td>
+  <td><code>boolean</code>: 之前是否已启用</td>
+  <td>启用或禁用指定窗口（<code>EnableWindow</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local hwnd = win.find_window(&quot;某个应用&quot;)
+if hwnd then
+    -- 获取父窗口
+    local parent = win.get_parent_window(hwnd)
+    print(&quot;父窗口句柄:&quot;, parent)
+    
+    -- 检查窗口是否可用
+    if not win.is_window_enabled(hwnd) then
+        print(&quot;窗口已被禁用，正在启用...&quot;)
+        win.enable_window(hwnd, true)
+    end
+    
+    -- 禁用某个按钮（如防止重复点击）
+    local btn = win.find_window_ex(hwnd, 0, nil, &quot;提交&quot;)
+    if btn then
+        win.enable_window(btn, false)  -- 灰色禁用
+        win.sleep(3000)
+        win.enable_window(btn, true)   -- 重新启用
+    end
+end
+</code></pre>
+<h4>23.6 回调式子窗口枚举</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.enum_all_child_windows(parent, callback)</code></td>
+  <td><code>parent</code> (number): 父窗口句柄&lt;br&gt;<code>callback</code> (function): 回调函数 <code>function(hwnd) -&gt; boolean</code></td>
+  <td>无</td>
+  <td>枚举子窗口，对每个子窗口调用回调函数。回调返回 <code>false</code> 时停止枚举</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local hwnd = win.find_window(&quot;资源管理器&quot;)
+if hwnd then
+    print(&quot;开始枚举子窗口:&quot;)
+    win.enum_all_child_windows(hwnd, function(child_hwnd)
+        local cls = win.get_class_name(child_hwnd)
+        local title = win.get_window_title(child_hwnd)
+        print(string.format(&quot;  hwnd=%d class=%s title=%s&quot;, child_hwnd, cls or &quot;&quot;, title or &quot;&quot;))
+        return true  -- 继续枚举下一个
+        -- return false  -- 取消注释可提前停止枚举
+    end)
+end
+</code></pre>
+<blockquote>
+<p>💡 <strong>使用场景</strong>：当你需要在枚举过程中进行复杂逻辑判断或提前终止时，使用回调版本更灵活。</p>
+</blockquote>
+<hr />
+<h3>24. 进程增强操作</h3>
+<h4>24.1 创建进程</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.create_process(cmdline[, workDir[, showFlag]])</code></td>
+  <td><code>cmdline</code> (string): 命令行（UTF-8），如 <code>&quot;notepad.exe test.txt&quot;</code>&lt;br&gt;<code>workDir</code> (string, 可选): 工作目录&lt;br&gt;<code>showFlag</code> (number, 可选): 窗口显示标志，默认 <code>SW_SHOWNORMAL</code>(1)</td>
+  <td>成功：<code>pid</code> (number), <code>processHandle</code> (number)&lt;br&gt;失败：<code>nil</code>, <code>nil</code></td>
+  <td>创建新进程（<code>CreateProcessW</code>），返回 PID 和进程句柄</td>
+</tr>
+</tbody>
+</table>
+<p><strong>showFlag 常用值：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>值</th>
+  <th>常量</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>SW_HIDE</td>
+  <td>隐藏窗口</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>SW_SHOWNORMAL</td>
+  <td>正常显示</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>SW_SHOWMAXIMIZED</td>
+  <td>最大化显示</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>SW_SHOWMINNOACTIVE</td>
+  <td>最小化但不激活</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 打开记事本
+local pid, handle = win.create_process(&quot;notepad.exe&quot;)
+if pid then
+    print(&quot;进程已创建, PID =&quot;, pid)
+    print(&quot;进程句柄 =&quot;, handle)
+    
+    -- 等待用户关闭记事本
+    local exitCode, timedOut = win.wait_for_process(handle, 10000)
+    if timedOut then
+        print(&quot;10秒内未关闭&quot;)
+    else
+        print(&quot;进程已退出, 退出码 =&quot;, exitCode)
+    end
+    
+    -- 关闭句柄
+    win.close_handle(handle)
+else
+    print(&quot;创建进程失败&quot;)
+end
+
+-- 以特定工作目录启动程序
+local pid2, h2 = win.create_process(&quot;cmd.exe /c dir&quot;, &quot;C:\\&quot;, 0)
+</code></pre>
+<h4>24.2 等待进程结束</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.wait_for_process(handle_or_pid[, timeout])</code></td>
+  <td><code>handle_or_pid</code> (number): 进程句柄（&gt;65536）或 PID（≤65536）&lt;br&gt;<code>timeout</code> (number, 可选): 超时时间（毫秒），默认 <code>INFINITE</code>（无限等待）</td>
+  <td>成功：<code>exitCode</code> (number), <code>false</code> (boolean)&lt;br&gt;超时：<code>nil</code>, <code>true</code>&lt;br&gt;错误：<code>nil</code>, <code>false</code></td>
+  <td>等待进程退出（<code>WaitForSingleObject</code> + <code>GetExitCodeProcess</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值说明：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>场景</th>
+  <th>返回值1</th>
+  <th>返回值2</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>进程正常退出</td>
+  <td>退出码（number）</td>
+  <td><code>false</code></td>
+  <td>成功获取退出码</td>
+</tr>
+<tr>
+  <td>超时未退出</td>
+  <td><code>nil</code></td>
+  <td><code>true</code></td>
+  <td>达到超时时间</td>
+</tr>
+<tr>
+  <td>句柄/PID无效</td>
+  <td><code>nil</code></td>
+  <td><code>false</code></td>
+  <td>无法打开进程或句柄无效</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 方式1：使用PID等待（内部会临时打开进程）
+local pid = win.get_pid_by_name(&quot;notepad.exe&quot;)
+if pid then
+    local code, timeout = win.wait_for_process(pid, 5000)  -- 等待5秒
+    if timeout then
+        print(&quot;Notepad仍在运行&quot;)
+    else
+        print(&quot;Notepad已退出, 代码=&quot;, code)
+    end
+end
+
+-- 方式2：使用句柄等待（推荐，更高效）
+local pid, handle = win.create_process(&quot;calc.exe&quot;)
+if handle then
+    win.sleep(2000)
+    local code = win.wait_for_process(handle)  -- 无限等待
+    print(&quot;计算器退出码:&quot;, code)
+    win.close_handle(handle)
+end
+</code></pre>
+<h4>24.3 获取进程路径</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.get_process_path(pid)</code></td>
+  <td><code>pid</code> (number): 进程 ID</td>
+  <td><code>string</code>: 进程可执行文件的完整路径（UTF-8）；失败返回 <code>nil</code></td>
+  <td>获取进程的完整文件路径（<code>QueryFullProcessImageNameW</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 查找并显示记事本的完整路径
+local pid = win.get_pid_by_name(&quot;notepad.exe&quot;)
+if pid then
+    local path = win.get_process_path(pid)
+    if path then
+        print(&quot;Notepad路径:&quot;, path)  -- 输出类似: C:\Windows\System32\notepad.exe
+    else
+        print(&quot;无法获取路径（权限不足或进程已退出）&quot;)
+    end
+end
+
+-- 结合枚举进程使用
+local processes = win.enum_processes()
+for _, proc in ipairs(processes) do
+    local pid = proc[1]
+    local name = proc[5] or &quot;Unknown&quot;
+    local path = proc[6] or &quot;N/A&quot;
+    if name ~= &quot;Unknown&quot; then
+        print(string.format(&quot;PID=%-8d Name=%-30s Path=%s&quot;, pid, name, path))
+    end
+end
+</code></pre>
+<h4>24.4 进程挂起与恢复</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.suspend_process(pid)</code></td>
+  <td><code>pid</code> (number): 进程 ID</td>
+  <td><code>boolean</code>: 所有线程是否都挂起成功</td>
+  <td>挂起进程的所有线程（遍历 <code>TH32CS_SNAPTHREAD</code>，对每个线程调用 <code>SuspendThread</code>）</td>
+</tr>
+<tr>
+  <td><code>win.resume_process(pid)</code></td>
+  <td><code>pid</code> (number): 进程 ID</td>
+  <td><code>boolean</code>: 所有线程是否都恢复成功</td>
+  <td>恢复进程的所有线程（<code>ResumeThread</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⚠️ 重要提示：</strong></p>
+<ul>
+<li>挂起进程会导致其完全冻结（UI无响应、网络超时等）</li>
+<li>恢复前请确保不会造成数据不一致</li>
+<li>需要足够的权限（通常需要管理员权限或相同用户上下文）</li>
+</ul>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local pid = win.get_pid_by_name(&quot;some_game.exe&quot;)
+if pid then
+    print(&quot;正在挂起进程...&quot;)
+    local ok = win.suspend_process(pid)
+    if ok then
+        print(&quot;✓ 进程已挂起（游戏暂停）&quot;)
+        win.sleep(5000)  -- 暂停5秒
+        
+        print(&quot;正在恢复进程...&quot;)
+        ok = win.resume_process(pid)
+        if ok then
+            print(&quot;✓ 进程已恢复（游戏继续）&quot;)
+        else
+            print(&quot;✗ 恢复失败&quot;)
+        end
+    else
+        print(&quot;✗ 挂起失败（权限不足？）&quot;)
+    end
+end
+</code></pre>
+<h4>24.5 增强版进程枚举</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.enum_processes()</code></td>
+  <td>无</td>
+  <td><code>table</code>: 进程信息数组，每个元素包含详细信息</td>
+  <td>枚举系统所有进程（<code>CreateToolhelp32Snapshot</code>），比 <code>get_pid_by_name</code> 返回更多信息</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值结构说明（每个元素）：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>索引</th>
+  <th>字段名</th>
+  <th>类型</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>pid</td>
+  <td>number</td>
+  <td>进程 ID</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>ppid</td>
+  <td>number</td>
+  <td>父进程 ID</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>threadCount</td>
+  <td>number</td>
+  <td>线程数</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>priority</td>
+  <td>number</td>
+  <td>基础优先级</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>exeName</td>
+  <td>string</td>
+  <td>可执行文件名（UTF-8）</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>path</td>
+  <td>string</td>
+  <td>完整路径（UTF-8）；无法获取时为 <code>nil</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">local processes = win.enum_processes()
+print(&quot;系统进程总数:&quot;, #processes)
+
+-- 查找所有Node.js进程
+local node_processes = {}
+for _, proc in ipairs(processes) do
+    local pid, ppid, threads, prio, name, path = proc[1], proc[2], proc[3], proc[4], proc[5], proc[6]
+    
+    -- 只显示有名称的进程
+    if name and name ~= &quot;&quot; then
+        if name:match(&quot;node%.exe&quot;) then
+            table.insert(node_processes, {
+                pid = pid,
+                name = name,
+                path = path or &quot;N/A&quot;,
+                threads = threads
+            })
+        end
+        
+        -- 格式化输出前20个进程
+        if #node_processes &lt;= 20 then
+            print(string.format(&quot;PID=%-8d PPID=%-8d Threads=%-3d Prio=%-3d %-25s %s&quot;,
+                pid, ppid, threads, prio, name, path or &quot;&quot;))
+        end
+    end
+end
+
+print(&quot;\n找到 Node.js 进程数:&quot;, #node_processes)
+
+-- 高级用法：构建进程树
+print(&quot;\n=== 进程树示例 ===&quot;)
+for _, proc in ipairs(processes) do
+    if proc[2] == 0 then  -- ppid=0 表示系统进程或孤儿进程
+        print(string.format(&quot;[根进程] PID=%d Name=%s&quot;, proc[1], proc[5] or &quot;System&quot;))
+    end
+end
+</code></pre>
+<p><strong>对比旧版 <code>get_pid_by_name</code>：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>特性</th>
+  <th><code>get_pid_by_name</code></th>
+  <th><code>enum_processes</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>返回信息</td>
+  <td>仅 PID</td>
+  <td>完整信息（PID、PPID、线程数、优先级、名称、路径）</td>
+</tr>
+<tr>
+  <td>用途</td>
+  <td>快速查找单个进程</td>
+  <td>批量分析/监控系统进程</td>
+</tr>
+<tr>
+  <td>性能</td>
+  <td>更快（找到即返回）</td>
+  <td>较慢（遍历所有进程）</td>
+</tr>
+<tr>
+  <td>适用场景</td>
+  <td>知道进程名，只需PID</td>
+  <td>需要详细进程信息或批量处理</td>
+</tr>
+</tbody>
+</table>
+<h4>24.6 绕过Hook创建进程（ntdll底层）</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.create_process_bypass(cmdline[, workDir[, showFlag]])</code></td>
+  <td><code>cmdline</code> (string): 命令行（UTF-8）&lt;br&gt;<code>workDir</code> (string, 可选): 工作目录&lt;br&gt;<code>showFlag</code> (number, 可选): 窗口显示标志，默认 1</td>
+  <td>成功：<code>pid</code> (number), <code>processHandle</code> (number)&lt;br&gt;失败：<code>nil</code>, <code>NTSTATUS</code> (number)</td>
+  <td>绕过用户层hook，直接调用 <code>ntdll.dll</code> 的 <code>ZwCreateUserProcess</code> 底层API创建进程。<strong>不会被常规的 <code>CreateProcessW</code> Hook拦截</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>实现原理：</strong></p>
+<ol>
+<li>动态加载 <code>ntdll.dll</code> 获取 <code>RtlInitUnicodeString</code>、<code>RtlCreateProcessParametersEx</code>、<code>RtlDestroyProcessParameters</code>、<code>ZwCreateUserProcess</code> 函数指针</li>
+<li>使用 <code>RtlCreateProcessParametersEx</code> 手动构造进程参数块</li>
+<li>通过 <code>ZwCreateUserProcess</code> 直接从内核模式创建进程，绕过用户态的 API Hook</li>
+</ol>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 绕过Hook启动Notepad
+local pid, handle = win.create_process_bypass(&quot;notepad.exe&quot;)
+if pid then
+    print(&quot;绕过Hook创建成功, PID =&quot;, pid)
+    win.wait_for_process(handle, 5000)
+    win.close_handle(handle)
+else
+    print(&quot;创建失败, NTSTATUS =&quot;, handle)
+end
+
+-- 带工作目录和隐藏窗口
+local pid2, h2 = win.create_process_bypass(&quot;cmd.exe /c whoami&quot;, &quot;C:\\Windows\\Temp&quot;, 0)
+</code></pre>
+<blockquote>
+<p>⚠️ <strong>注意事项</strong>：需要 <code>ntdll.dll</code> 存在（始终存在）。函数指针获取失败时会返回 <code>nil, &quot;ntdll func missing&quot;</code>。此API创建的子进程继承了当前进程的安全上下文，适用于反作弊/安全软件环境下需要绕过Hook的场景。</p>
+</blockquote>
+<h4>24.7 通过COM组件创建进程（Shell.Application）</h4>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.create_process_com(file[, workDir[, verb[, showFlag]]])</code></td>
+  <td><code>file</code> (string): 要执行的文件路径（UTF-8）&lt;br&gt;<code>workDir</code> (string, 可选): 工作目录&lt;br&gt;<code>verb</code> (string, 可选): 操作动词，如 <code>&quot;open&quot;</code> / <code>&quot;runas&quot;</code>&lt;br&gt;<code>showFlag</code> (number, 可选): 窗口显示标志，默认 1</td>
+  <td>成功：<code>true</code> (boolean), <code>result</code> (number)&lt;br&gt;失败：<code>nil</code>, <code>HRESULT</code> (number)</td>
+  <td>通过 COM 接口 <code>Shell.Application</code> 的 <code>ShellExecute</code> 方法创建进程。<strong>绕过常规 Win32 API Hook，走COM调度路径</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>实现原理：</strong></p>
+<ol>
+<li>通过 <code>CLSIDFromProgID(&quot;Shell.Application&quot;)</code> 获取 Shell 对象的 CLSID</li>
+<li>使用 <code>CoCreateInstance</code> 创建 IDispatch 接口实例</li>
+<li>通过 <code>Invoke</code> 调用 <code>ShellExecute</code> 方法执行目标文件</li>
+</ol>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 方式1：默认打开
+local ok, result = win.create_process_com(&quot;notepad.exe&quot;)
+if ok then
+    print(&quot;COM创建成功, result =&quot;, result)
+else
+    print(&quot;COM创建失败, HRESULT =&quot;, result)
+end
+
+-- 方式2：以管理员权限运行
+local ok2, r2 = win.create_process_com(&quot;C:\\tools\\admin_tool.exe&quot;, nil, &quot;runas&quot;)
+
+-- 方式3：指定工作目录和隐藏窗口
+local ok3, r3 = win.create_process_com(&quot;myapp.exe&quot;, &quot;C:\\work&quot;, &quot;open&quot;, 0)
+</code></pre>
+<blockquote>
+<p>⚠️ <strong>注意事项</strong>：初次调用会自动初始化 COM (<code>CoInitializeEx</code>)。与 <code>shell_execute</code> 不同，<code>create_process_com</code> 走 IDispatch 调度而非直接 Win32 API 调用。返回值模型为 <code>(bool, result)</code>，成功时第一个返回值为 <code>true</code>。</p>
+</blockquote>
+<hr />
+<h3>25. 句柄管理</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.close_handle(handle)</code></td>
+  <td><code>handle</code> (number): Windows 内核对象句柄</td>
+  <td>无</td>
+  <td>关闭指定的句柄并释放相关资源（<code>CloseHandle</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>重要说明：</strong></p>
+<ul>
+<li>⚠️ <strong>仅关闭通过 <code>create_process</code> 返回的句柄或其他你明确拥有的句柄</strong></li>
+<li>❌ <strong>不要关闭</strong>窗口句柄（HWND）、<code>find_window</code> 返回的值等</li>
+<li>✅ <strong>应该关闭</strong>：<code>create_process</code> 返回的 processHandle、文件句柄等内核对象</li>
+<li>调用后句柄立即失效，后续使用会导致未定义行为</li>
+</ul>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 正确用法：关闭创建进程返回的句柄
+local pid, hProcess = win.create_process(&quot;notepad.exe&quot;)
+if hProcess then
+    -- 使用句柄做一些操作...
+    local code = win.wait_for_process(hProcess, 5000)
+    
+    -- 操作完成后关闭句柄释放资源
+    win.close_handle(hProcess)
+    print(&quot;句柄已关闭&quot;)
+end
+
+-- 错误用法示例（不要这样做！）：
+-- local hwnd = win.find_window(&quot;记事本&quot;)
+-- win.close_handle(hwnd)  -- ❌ 这是窗口句柄，不能这样关闭！
+</code></pre>
+<p><strong>何时需要手动关闭句柄：</strong></p>
+<ol>
+<li>✅ <code>create_process</code> 返回的 <code>processHandle</code> - 使用完毕后必须关闭</li>
+<li>✅ 通过 WinAPI 自行打开的文件/进程/线程/事件等内核对象句柄</li>
+<li>❌ 窗口句柄（HWND）- 由系统管理，不需要也不应该手动关闭</li>
+<li>❌ 其他 win.* 函数返回的 HWND 值</li>
+</ol>
+<hr />
+<h2>新增 API 使用注意事项</h2>
+<h3>🔒 权限要求</h3>
+<ol>
+<li><p><strong><code>suspend_process</code> / <code>resume_process</code></strong>：需要足够的权限访问目标进程的所有线程，通常要求：</p>
+<ul>
+<li>相同安全上下文（同一用户）</li>
+<li>或管理员权限（UAC 提权）</li>
+<li>部分系统关键进程（如 <code>csrss.exe</code>）即使管理员也无法挂起</li>
+</ul>
+</li>
+<li><p><strong><code>get_process_path</code></strong>：需要 <code>PROCESS_QUERY_INFORMATION</code> 权限</p>
+<ul>
+<li>普通用户可以查询自己的进程</li>
+<li>查询其他用户的进程可能需要提升权限</li>
+</ul>
+</li>
+<li><p><strong><code>create_process</code></strong>：以调用者的权限运行</p>
+<ul>
+<li>如需管理员权限，结合 <code>shell_execute(&quot;runas&quot;, ...)</code> 使用</li>
+</ul>
+</li>
+</ol>
+<h3>⚡ 性能建议</h3>
+<ol>
+<li><p><strong><code>enum_processes</code> vs <code>get_pid_by_name</code></strong>：</p>
+<ul>
+<li>只需查找单个进程 → 用 <code>get_pid_by_name</code>（更快）</li>
+<li>需要批量信息或进程树 → 用 <code>enum_processes</code></li>
+</ul>
+</li>
+<li><p><strong><code>enum_child_windows</code> vs <code>enum_all_child_windows</code></strong>：</p>
+<ul>
+<li>需要完整数据表格 → 用 <code>enum_child_windows</code>（返回 table）</li>
+<li>需要在枚举过程中动态过滤/中断 → 用 <code>enum_all_child_windows</code>（回调版本）</li>
+</ul>
+</li>
+<li><p><strong><code>wait_for_process</code> 的参数选择</strong>：</p>
+<ul>
+<li>传入 <strong>句柄</strong>（&gt;65536）→ 更高效，无需重复 OpenProcess</li>
+<li>传入 <strong>PID</strong>（≤65556）→ 方便，但每次调用都会临时打开/关闭进程</li>
+</ul>
+</li>
+</ol>
+<h3>🎯 典型应用场景</h3>
+<p><strong>场景1：自动化测试 - 操作第三方应用界面</strong></p>
+<pre><code class="language-lua">local win = require(&quot;win&quot;)
+
+-- 1. 找到目标窗口
+local hwnd = win.find_window(&quot;目标应用标题&quot;)
+if not hwnd then return end
+
+-- 2. 查找并填写输入框
+local edit = win.find_window_ex(hwnd, 0, &quot;Edit&quot;, nil)
+if edit then
+    win.set_control_text(edit, &quot;自动填入的内容&quot;)
+end
+
+-- 3. 点击确定按钮
+local btnOK = win.find_window_ex(hwnd, 0, nil, &quot;确定&quot;)
+if btnOK then
+    win.click_control(btnOK)
+end
+</code></pre>
+<p><strong>场景2：进程监控与管理</strong></p>
+<pre><code class="language-lua">-- 启动一个子进程并监控
+local pid, hProc = win.create_process(&quot;worker.exe&quot;, &quot;C:\\work&quot;, 0)
+if hProc then
+    -- 主循环：定期检查进程状态
+    for i = 1, 60 do  -- 最多监控60次（约1分钟）
+        local exitCode, timedOut = win.wait_for_process(hProc, 1000)  -- 每秒检查一次
+        if not timedOut then
+            print(&quot;进程正常退出, 代码:&quot;, exitCode)
+            break
+        end
+        
+        -- 可以在这里做其他事情...
+        print(&quot;进程仍在运行... 已等待&quot;, i, &quot;秒&quot;)
+    end
+    
+    -- 如果超时强制结束
+    local _, stillRunning = win.wait_for_process(hProc, 0)
+    if stillRunning then
+        print(&quot;超时，强制结束进程&quot;)
+        win.kill_process(pid)
+    end
+    
+    win.close_handle(hProc)
+end
+</code></pre>
+<p><strong>场景3：游戏暂停/继续（调试用途）</strong></p>
+<pre><code class="language-lua">local GAME_NAME = &quot;TargetGame.exe&quot;
+local pid = win.get_pid_by_name(GAME_NAME)
+
+if pid then
+    -- 按F10键切换暂停/继续
+    while true do
+        if win.get_async_key_state(121) then  -- F10键码
+            print(&quot;切换暂停状态...&quot;)
+            -- 这里可以实现状态切换逻辑
+            win.suspend_process(pid)
+            win.sleep(3000)
+            win.resume_process(pid)
+            
+            -- 防止连续触发
+            win.sleep(500)
+        end
+        win.sleep(100)
+    end
+end
+</code></pre>
+<hr />
+<h3>26. 输入法控制（IME）</h3>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>参数</th>
+  <th>返回值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>win.set_english_ime()</code></td>
+  <td>无</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>切换为英语输入法：先关闭当前前台窗口的 IME 打开状态（<code>ImmSetOpenStatus(FALSE)</code>），再全局禁用 IME（<code>ImmDisableIME(-1)</code>）</td>
+</tr>
+<tr>
+  <td><code>win.set_chinese_ime()</code></td>
+  <td>无</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>还原中文输入法：先全局启用 IME（<code>ImmDisableIME(0)</code>），再将当前前台窗口的 IME 设为打开状态（<code>ImmSetOpenStatus(TRUE)</code>）</td>
+</tr>
+<tr>
+  <td><code>win.disable_ime()</code></td>
+  <td>无</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>彻底禁用指定窗口的 IME：保存当前前台窗口的原始 IME 上下文（<code>ImmGetContext</code> + <code>ImmAssociateContext(NULL)</code>），解除 IME 与窗口的关联。<strong>调用后即使切换输入法也不会在该窗口中输入中文</strong></td>
+</tr>
+<tr>
+  <td><code>win.enable_ime()</code></td>
+  <td>无</td>
+  <td><code>boolean</code>: 始终 <code>true</code></td>
+  <td>恢复 <code>disable_ime</code> 禁用的 IME：将之前保存的 IME 上下文重新关联回原窗口（<code>ImmAssociateContext(hwnd, saved_imc)</code>），并设置 IME 为打开状态</td>
+</tr>
+</tbody>
+</table>
+<p><strong>作用区别：</strong></p>
+<table>
+<thead>
+<tr>
+  <th>函数</th>
+  <th>作用范围</th>
+  <th>效果</th>
+  <th>是否有状态记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>set_english_ime</code></td>
+  <td>全局 + 当前窗口</td>
+  <td>关闭中文输入，全局禁用IME</td>
+  <td>无（每次独立执行）</td>
+</tr>
+<tr>
+  <td><code>set_chinese_ime</code></td>
+  <td>全局 + 当前窗口</td>
+  <td>恢复中文输入，启用IME</td>
+  <td>无（每次独立执行）</td>
+</tr>
+<tr>
+  <td><code>disable_ime</code></td>
+  <td>单个窗口（解除关联）</td>
+  <td>彻底禁止该窗口接收IME输入，即使切换输入法也无效</td>
+  <td>有（保存上下文到全局变量）</td>
+</tr>
+<tr>
+  <td><code>enable_ime</code></td>
+  <td>单个窗口（恢复关联）</td>
+  <td>恢复之前 <code>disable_ime</code> 保存的IME上下文</td>
+  <td>有（读取之前保存的上下文）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <code>disable_ime</code> 和 <code>enable_ime</code> 是配对使用的，内部使用全局变量保存状态。<strong>单窗口单实例</strong>：同一时间只能对一个窗口进行 disable/enable 操作。第二次调用 <code>disable_ime</code> 会覆盖之前的保存状态。</p>
+</blockquote>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">-- 场景1：自动化脚本中临时切换到英文避免输入法干扰
+win.set_english_ime()
+win.sleep(2000)
+-- 执行需要英文输入的操作...
+win.set_chinese_ime()
+
+-- 场景2：特定窗口中彻底禁用中文输入
+-- （用户在游戏/应用中不想被输入法打断）
+win.disable_ime()
+win.sleep(10000)  -- 10秒内该窗口无法输入中文
+win.enable_ime()
+</code></pre>
+<p><strong>底层实现说明：</strong></p>
+<ul>
+<li><code>set_english_ime</code> / <code>set_chinese_ime</code> 使用 <code>ImmSetOpenStatus</code> 控制输入法开关 + <code>ImmDisableIME</code> 全局控制</li>
+<li><code>disable_ime</code> / <code>enable_ime</code> 使用 <code>ImmAssociateContext</code> 将窗口与 IME 解除/恢复关联，效果更彻底</li>
+<li>全局变量 <code>g_saved_imc</code> 和 <code>g_ime_hwnd</code> 存储 <code>disable_ime</code> 时的状态</li>
+</ul>
+<h2>注意事项</h2>
+<ol>
+<li><strong>句柄是整数</strong>：所有 <code>HWND</code> 在 Lua 中以整数形式传递，<strong>不要</strong>对其进行算术运算。</li>
+<li><strong>字符串编码</strong>：所有传入和传出的字符串都是 <strong>UTF-8</strong>。如果你的 Lua 脚本使用 GBK/ANSI 编码保存，会出现乱码，请确认脚本文件编码。</li>
+<li><strong>权限</strong>：部分操作（如 <code>setforeground</code>、<code>findwindow</code> 查找管理员权限窗口）在 UAC 或 Session 隔离下可能失败，此时返回值会表示失败（<code>false</code> 或 <code>0</code>）。</li>
+<li><strong>keybd 限制</strong>：<code>keybd_event</code> 在某些游戏/反作弊环境下可能被拦截。</li>
+<li><strong>setclipboard 内存管理</strong>：C 层已将内存所有权交给系统剪贴板，无需（也不能）在 Lua 侧释放。</li>
+<li><strong>线程安全</strong>：所有函数均非线程安全，请勿在多线程 Lua 环境中并发调用。</li>
+</ol>
+<h2>库函数调用示例</h2>
+<pre><code class="language-lua">local win = require(&quot;win&quot;)
+
+function win.enumwindow(filterVisible, skip_taskbar, skip_uwp)
+    filterVisible = filterVisible or false
+    skip_taskbar = skip_taskbar ~= false
+    skip_uwp = skip_uwp ~= false
+
+    local skipClasses = {
+        [&quot;Shell_TrayWnd&quot;] = true,
+        [&quot;Windows.UI.Core.CoreWindow&quot;] = true,
+        [&quot;ApplicationFrameWindow&quot;] = true,
+        [&quot;WTWindow&quot;] = true,
+    }
+
+    local ret = {}
+    local h = win.gettophwnd()
+    local MAX = 256
+    local cnt = 0
+    while h ~= 0 and cnt &lt; MAX do
+        local ok = true
+        if filterVisible then
+            ok = win.iswindowvisible(h)
+        end
+
+        local cls = win.getclassname(h)
+        local title = win.getwindowtitle(h)
+
+        local skip = false
+        if skip_taskbar and skipClasses[cls] then
+            skip = true
+        end
+        if skip_uwp then
+            if cls == &quot;Windows.UI.Core.CoreWindow&quot; or cls == &quot;ApplicationFrameWindow&quot; or cls == &quot;WTWindow&quot; then
+                skip = true
+            end
+        end
+
+        if ok and not skip then
+            table.insert(ret, {
+                hwnd = h,
+                title = title,
+                class = cls
+            })
+        end
+
+        h = win.getnexthwnd(h)
+        cnt = cnt + 1
+    end
+    return ret
+end
+
+print(&quot;==========1.窗口枚举测试==========&quot;)
+local list = win.enumwindow(true, true, true)
+print(&quot;应用窗口数量：&quot;,#list)
+for i,v in ipairs(list) do
+    print(i, string.format(&quot;%d&quot;, v.hwnd), v.title, v.class)
+end
+
+-- 拿到StoneCat窗口
+local sc_hwnd = nil
+for _,v in ipairs(list) do
+    if v.class == &quot;StoneCat&quot; then
+        sc_hwnd = v.hwnd
+        break
+    end
+end
+if not sc_hwnd then
+    print(&quot;未找到StoneCat窗口，终止后面窗口相关测试&quot;)
+    return
+end
+print(&quot;\nStoneCat hwnd = &quot;..sc_hwnd)
+
+print(&quot;\n==========2.getwindowpid 获取进程PID==========&quot;)
+local pid = win.getwindowpid(sc_hwnd)
+print(&quot;StoneCat PID = &quot;..pid)
+
+print(&quot;\n==========3.getwindowrect 窗口坐标==========&quot;)
+local l,t,r,b = win.getwindowrect(sc_hwnd)
+print(string.format(&quot;left=%d top=%d right=%d bottom=%d 宽=%d 高=%d&quot;,l,t,r,b,r-l,b-t))
+
+print(&quot;\n==========4.getwindowtitle 读取窗口标题==========&quot;)
+local curTitle = win.getwindowtitle(sc_hwnd)
+print(&quot;当前标题：&quot;..curTitle)
+
+print(&quot;\n==========5.iswindowvisible 窗口可见性==========&quot;)
+local vis = win.iswindowvisible(sc_hwnd)
+print(&quot;窗口可见：&quot;..tostring(vis))
+
+print(&quot;\n==========6.getcursorpos 获取鼠标坐标==========&quot;)
+local mx,my = win.getcursorpos()
+print(string.format(&quot;鼠标当前 x=%d y=%d&quot;,mx,my))
+
+print(&quot;\n==========7.剪贴板读写测试==========&quot;)
+--写剪贴板
+local okSetClip = win.setclipboard(&quot;测试文本123 abc 中文&quot;)
+print(&quot;写入剪贴板结果：&quot;..tostring(okSetClip))
+--读剪贴板
+local clipText = win.getclipboard()
+print(&quot;读取剪贴板内容：[&quot;..tostring(clipText)..&quot;]&quot;)
+
+print(&quot;\n==========8.msgbox弹窗测试==========&quot;)
+win.msgbox(&quot;这是msgbox测试弹窗&quot;,&quot;提示&quot;,0)
+
+--==================== 下面是会改变窗口状态的，需要测试把--去掉 ====================
+print(&quot;\n----- 1.setwindowpos 移动窗口测试(250,250,800,600) -----&quot;)
+win.setwindowpos(sc_hwnd,250,250,800,600)
+
+print(&quot;\n----- 2.settopmost 置顶 -----&quot;)
+win.settopmost(sc_hwnd,true)
+os.execute(&quot;timeout /t 1 /nobreak &gt;nul&quot;)
+win.settopmost(sc_hwnd,false)
+
+print(&quot;\n----- 3.minwindow最小化 + restore还原 -----&quot;)
+win.minwindow(sc_hwnd)
+os.execute(&quot;timeout /t 1 /nobreak &gt;nul&quot;)
+win.restorewindow(sc_hwnd)
+
+print(&quot;\n----- 4.maxwindow最大化 + restore还原 -----&quot;)
+win.maxwindow(sc_hwnd)
+os.execute(&quot;timeout /t 1 /nobreak &gt;nul&quot;)
+win.restorewindow(sc_hwnd)
+
+print(&quot;\n----- 5.setwindowtitle 修改标题，测试完改回去 -----&quot;)
+win.setwindowtitle(sc_hwnd,&quot;【测试修改标题】&quot;)
+os.execute(&quot;timeout /t 1 /nobreak &gt;nul&quot;)
+win.setwindowtitle(sc_hwnd,curTitle)
+
+print(&quot;\n----- 6.setcursorpos 设置鼠标位置 -----&quot;)
+win.setcursorpos(400,300)
+
+print(&quot;\n----- 7.keybd简单按键(回车键) -----&quot;)
+win.keybd(13)
+
+print(&quot;\n----- 8.closewindow关闭窗口（谨慎！会关掉StoneCat） -----&quot;)
+win.closewindow(sc_hwnd)
+
+print(&quot;\n==========9.getforegroundhwnd 前台窗口==========&quot;)
+local fg = win.getforegroundhwnd()
+print(&quot;当前前台 hwnd = &quot;..tostring(fg))
+
+print(&quot;\n==========10.enumallwindows 枚举所有窗口(前5个可见)==========&quot;)
+local all = win.enumallwindows()
+local show_cnt = 0
+for _,w in ipairs(all) do
+    local hwnd, title, cls, pid, vis = w[1], w[2], w[3], w[4], w[5]
+    if vis and title and title ~= &quot;&quot; then
+        print(string.format(&quot;  hwnd:%-10d pid:%-8d class=%s  【%s】&quot;, hwnd, pid, cls or &quot;&quot;, title))
+        show_cnt = show_cnt + 1
+        if show_cnt &gt;= 5 then break end
+    end
+end
+print(&quot;总共枚举出 &quot;..#all..&quot; 个顶层窗口&quot;)
+
+print(&quot;\n----- 11.clienttoscreen / screentoclient 坐标转换 -----&quot;)
+local fg2 = win.getforegroundhwnd()
+if fg2 ~= 0 then
+    local sx, sy = win.clienttoscreen(fg2, 0, 0)
+    print(&quot;前台窗口 client(0,0) → screen(&quot;..sx..&quot;, &quot;..sy..&quot;)&quot;)
+    local cx, cy = win.screentoclient(fg2, sx, sy)
+    print(&quot;screen(&quot;..sx..&quot;, &quot;..sy..&quot;) → client(&quot;..cx..&quot;, &quot;..cy..&quot;)&quot;)
+end
+
+print(&quot;\n----- 12.beep 蜂鸣测试 800Hz 200ms -----&quot;)
+win.beep(800, 200)
+win.beep(1200, 200)
+
+print(&quot;\n----- 13.以下为 sendmessage/postmessage 示例（只读，不关闭窗口） -----&quot;)
+print(&quot;向 StoneCat 发送 WM_NULL(0) 探测消息：&quot;)
+local sc_hwnd3 = win.findwindow(curTitle)
+if sc_hwnd3 and sc_hwnd3 ~= 0 then
+    local ret = win.sendmessage(sc_hwnd3, 0, 0, 0)
+    print(&quot;  sendmessage WM_NULL 返回值=&quot;..tostring(ret))
+    local ok = win.postmessage(sc_hwnd3, 0, 0, 0)
+    print(&quot;  postmessage WM_NULL ok=&quot;..tostring(ok))
+else
+    print(&quot;  未找到 StoneCat 窗口，跳过消息测试&quot;)
+end
+
+print(&quot;\n----- 14.以下为进程/鼠标/close/postclose 测试（默认注释，取消后慎用） -----&quot;)
+
+win.msgbox('1秒后,将自动打开易语言', &quot;鼠标双击测试&quot;, 0)
+local x,y = win.getcursorpos()
+print(&quot;鼠标当前位置：&quot;,x,y)
+win.setcursorpos(20,440)
+sleep(1000)
+-- 左键双击
+win.mousedoubleclick()
+-- win.mouseclick(1)
+-- win.mouseclick(1)
+win.setcursorpos(x,y) --移动鼠标
+sleep(5000)
+win.msgbox('\n请检查是否自动打开易语言', &quot;鼠标双击测试&quot;, 0)
+print(&quot;\n请检查左键双击是否完成&quot;)
+-- 右键单击
+-- win.mouseclick(2)
+-- 拆分按下松开，用于拖拽
+-- win.mousedown(1)
+-- sleep(1000)
+-- win.mouseup(1)
+
+print(&quot;\n----- 15. killprocess 进程杀死示例 ⚠️慎用 -----&quot;)
+win.msgbox('3秒后,将自动关闭易语言', &quot;关闭进程测试&quot;, 0)
+sleep(3000)
+local pid = win.getpidbyname(&quot;e.exe&quot;)
+if pid then
+	print(&quot;-- win.killprocess(pid) 传入进程PID强制结束进程&quot;)
+	local ok = win.killprocess(pid)
+	print(&quot;kill result:&quot;, ok)
+end
+
+print(&quot;\n=====全部只读接口测试完成，修改类接口请手动打开注释测试=====&quot;)
+</code></pre>
+  </body>
+</html>

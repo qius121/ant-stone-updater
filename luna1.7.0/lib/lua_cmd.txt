@@ -1,0 +1,85 @@
+# lua指令 | 格式: 分类|命令|示例|说明 ; 按API名排序(同前缀相邻) ; 源: docs
+# 说明简短(底部说明条要将就中窗宽度); \|=字面竖线; GBK
+数据表|#unit||单位总数(运算符)
+数据表|bag||随身仓表(item/pet)
+战斗|battle||战场数据表(20位)
+战斗|btn(btn\|行[,dlgid[,unitid]])||点对话框按钮并关窗
+数据表|char||人物属性表(进图建)
+数据表|chat||聊天记录(近50条)
+系统|clear()||清Luna控制台
+对话|close()||销毁当前对话框
+系统|cls()||清屏幕消息
+系统|cout(...)||屏幕输出(随机色/表)
+数据表|daily||任务日志表(1..n)
+数据表|daily:find(name:str)||按名找任务条目
+数据表|daily:state(name:str)||按名查任务状态
+数据表|dialog||对话框表(66包)
+数据表|dialog[n:int]||第n行对话文本
+数据表|dialog:close()||清空对话框数据
+数据表|dialog:contains(text:str)||对话内容含字串?
+系统|doasc(code:str)||让assa执行asc代码
+系统|exit()||结束脚本线程
+系统|GAME()||状态地址原始值
+数据表|game||会话状态表
+内存|gbk2utf8(str:str)||GBK转UTF8
+数据表|getdaily([timeout:int])||取任务日志(包121/120)
+走路|goto_npc(name[,mapid][,time])||全局:找人/怪并对话
+对话|hasdlg()||有对话框?(同isdialog)
+状态|isbattle()||是否战斗中
+对话|isdialog()||有对话框?
+对话|isdlg()||有对话框?(同isdialog)
+状态|isnormal()||是否平时(与isbattle互反)
+数据表|item||物品表(装备+背包)
+系统|loadset(path:str)||读回.SET设置
+系统|log.debug(...)||彩色日志-调试(亮白)
+系统|log.error(...)||彩色日志-错误(亮红)
+系统|log.info(...)||彩色日志-普通(亮青)
+系统|log.warn(...)||彩色日志-警告(亮黄)
+数据表|magic||已学魔法表
+数据表|map||地图表(46C包)
+内存|module_base([name:str])||取模块基址
+走路|move(x:int, y:int)||游戏内走路(写内存)
+数据表|npc||固定NPC表(只读)
+走路|path.down(id[,cb])||预生成寻路缓存
+走路|path.find(tx:int, ty:int)||A*寻路→路点表
+走路|path.gen([floor:bool])||重建该图寻路缓存
+走路|path.info()||当前图寻路信息
+走路|path.ispass(x:int, y:int)||格子可通行?
+走路|path.map(id[,x,y[,step[,delay]]][,cb])||跨图长途寻路
+走路|path.npc(name:str)||找NPC并对话
+走路|path.npc(x,y,name[,mapid])||去坐标找NPC对话
+走路|path.opt([step:int[,delay:int]])||设默认步长/延迟
+走路|path.say(tx,ty[,dir[,text]])||寻路到点转向说话
+走路|path.state()||走路状态
+走路|path.stop()||停止当前寻路
+走路|path.team(name:str, dist:int)||寻路组队贴身
+走路|path.walk(tx,ty[,step[,delay[,to[,cb]]]])||走路执行器(自动节奏)
+走路|walkto x,y[,地图号]||长途智能寻路(等价path.walk/path.map)
+内存|peek(addr:int [, type:str])||读内存
+数据表|pet||宠物表(5槽0-4)
+数据表|equip||宠物装备表[宠][格]
+内存|poke(addr:int, val, [, type:str])||写内存
+系统|print /lua:文件名||触发script下lua
+系统|print(...)||屏幕输出(单色)
+内存|readbyte(addr:int)||读2字节有符号
+内存|readint(addr:int)||读4字节整数
+内存|readstr(addr:int, len:int)||读字符串(GBK→UTF8)
+封包|recv_packet||最新收包字符串
+战斗|redirected()||已改道回合数
+系统|runasc(name:str)||让assa执行.asc脚本
+系统|saveset(path:str)||保存设置为.SET
+对话|say(text:str, color:int)||游戏内说话(包35)
+封包|send(id:int, ...)||发封包
+系统|set(key:str, val...)||写assa战斗设置
+数据表|skill||人物技能表
+系统|sleep(ms:int)||延迟毫秒
+数据表|team||队伍表(5槽0-4)
+系统|TIME()||在线时长H:时_M:分
+系统|timer()||计时器.hour/.min/.sec/.ms
+数据表|unit||周围单位表(动态)
+数据表|unit.n||单位总数(字段)
+数据表|unit:find(name:id [, mapid:int])||查单位:名模糊/ID精确
+内存|utf82gbk(str:str)||UTF8转GBK
+系统|WORLD()||状态地址原始值
+内存|writeint(addr:int, val:int)||写4字节整数
+内存|writestr(addr:int, str:str)||写字符串(UTF8→GBK)

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LUNA · 03 瑞士国际主义网格</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:900px;height:1350px;overflow:hidden;background:#f4f2ec;color:#111;
+ font-family:"Microsoft YaHei","Arial",sans-serif;position:relative}
+.red{color:#e1251b}
+.frame{position:absolute;inset:48px 56px 44px;display:flex;flex-direction:column}
+.rule{height:1px;background:#111}
+.top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;padding:12px 0 14px;
+ font:11px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:1.6px}
+.top b{font-weight:800;letter-spacing:2px}
+.top div:nth-child(2){text-align:center}.top div:nth-child(3){text-align:right}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;margin-top:18px}
+h1{font:900 232px/.82 Arial Black,Impact,sans-serif;letter-spacing:-17px;margin-left:-8px}
+.circle{width:118px;height:118px;border-radius:50%;background:#e1251b;margin-bottom:16px;margin-right:6px}
+.redbar{height:14px;background:#e1251b;margin-top:14px}
+.kicker{display:grid;grid-template-columns:1.05fr .95fr;gap:0;margin-top:26px;border-bottom:1px solid #111}
+.kicker>div{padding:0 26px 24px 0}
+.kicker>div+div{border-left:1px solid #111;padding:0 0 24px 26px}
+.q{font-size:44px;font-weight:800;line-height:1.3;letter-spacing:1px}
+.q em{font-style:normal;color:#e1251b}
+.qsub{font-size:14px;line-height:1.9;margin-top:20px;color:#333;letter-spacing:.4px}
+.mini{font:11px/1.6 "Microsoft YaHei",sans-serif;letter-spacing:1.5px;color:#666;margin-bottom:14px}
+.bridge{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:10px;
+ border:1px solid #111;padding:16px 20px;margin-top:18px}
+.bridge .side{font:800 21px/1.3 Arial,sans-serif;letter-spacing:1px}
+.bridge .side span{display:block;font:11px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:1px;color:#666;margin-top:6px}
+.arrows{text-align:center;font:700 26px/1 Arial,sans-serif;color:#e1251b;letter-spacing:-2px}
+.arrows small{display:block;font-size:10px;color:#111;letter-spacing:1px;margin-top:6px}
+.rows{margin-top:26px;border-top:2px solid #111}
+.row{display:grid;grid-template-columns:62px 1fr 250px;align-items:center;gap:14px;
+ border-bottom:1px solid #b9b6ae;padding:13px 0}
+.row .n{font:800 15px/1 Arial,sans-serif;color:#e1251b;letter-spacing:1px}
+.row .t{font-size:19px;font-weight:800;letter-spacing:.5px}
+.row .d{font:11.5px/1.5 "Microsoft YaHei",sans-serif;color:#555;letter-spacing:.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:auto;border-top:2px solid #111;padding-top:18px}
+.stats>div{border-right:1px solid #b9b6ae;padding:0 18px}
+.stats>div:first-child{padding-left:0}.stats>div:last-child{border:0}
+.stats b{display:block;font:900 40px/1 Arial Black,sans-serif;letter-spacing:-1px}
+.stats span{display:block;font:11px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:1px;color:#555;margin-top:8px}
+.foot{display:flex;justify-content:space-between;margin-top:22px;
+ font:10.5px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:1px;color:#777}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="rule"></div>
+  <div class="top">
+    <div><b>LUNA</b> &nbsp;/&nbsp; STONEAGE SCRIPT ENGINE</div>
+    <div>IN-PROCESS LUA · v1.6.8</div>
+    <div>WIN 7 / 8 / 8.1 / 10 / 11</div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="hero"><h1>LUNA</h1><div class="circle"></div></div>
+  <div class="redbar"></div>
+
+  <div class="kicker">
+    <div>
+      <div class="q">在游戏进程里，<br><em>直接跑 Lua。</em></div>
+      <div class="qsub">一套嵌进《石器时代》客户端的脚本引擎。DLL 注入后，脚本与游戏同处一个进程：读内存、发封包、查角色与战场数据都在本地完成；脚本用 UTF-8 书写，中文直接写进代码。</div>
+    </div>
+    <div>
+      <div class="mini">QUICK START / 三步开始</div>
+      <div class="qsub" style="margin-top:0">
+        <b>01</b>　把 <b>.lua</b> 放进安装目录 <b>script\</b>（UTF-8）。<br><br>
+        <b>02</b>　打开 <b>Lite_XL\editer.exe</b>（脚本编辑器 1.1.5），文件树双击即运行；或在脚本面板勾选 <b>lua</b>。<br><br>
+        <b>03</b>　看游戏屏幕、控制台与 <b>luna_out.txt</b> 的输出；排障先看日志。<br><br>
+        <span style="color:#666">更新只需覆盖 3 个 DLL，脚本、边表与配置都不用删。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bridge">
+    <div class="side">LUA 5.5.1<span>script\ · UTF-8 · 复杂逻辑与数据计算</span></div>
+    <div class="arrows">⇄<small>四向互通</small></div>
+    <div class="side" style="text-align:right">ASC / ASSA<span>脚本\ · 界面与原生指令 · 老脚本不用改</span></div>
+  </div>
+
+  <div class="rows">
+    <div class="row"><span class="n">01</span><span class="t">双向互通</span><span class="d">/lua: · ASC 直写 · runasc() · doasc()</span></div>
+    <div class="row"><span class="n">02</span><span class="t">跨图寻路</span><span class="d">A* 最短路 · 自动过传点 · 按服学边表</span></div>
+    <div class="row"><span class="n">03</span><span class="t">战斗托管</span><span class="d">battle_char / battle_pet 逐回合决策</span></div>
+    <div class="row"><span class="n">04</span><span class="t">发包与内存</span><span class="d">send() · peek() / poke() · 中文自动转码</span></div>
+    <div class="row"><span class="n">05</span><span class="t">实时数据表</span><span class="d">char / pet / item / map / battle 等 14 类</span></div>
+    <div class="row"><span class="n">06</span><span class="t">编辑器与调试</span><span class="d">脚本编辑器 1.1.5 · 指令树 · 断点 · Dbg View</span></div>
+  </div>
+
+  <div class="stats">
+    <div><b>5.5.1</b><span>LUA ENGINE<br>静态编译进 luna_core.dll</span></div>
+    <div><b>14</b><span>类实时数据表<br>随游戏封包自动刷新</span></div>
+    <div><b>7–11</b><span>WINDOWS 全兼容<br>仅依赖 msvcrt.dll</span></div>
+  </div>
+  <div class="foot"><span>资料来源：随包 docs/ · luna_net_c 源码 · 实机界面截图</span><span>C 32-BIT DLL · 全异步网络 · 规则只驻内存</span></div>
+</div>
+</body>
+</html>

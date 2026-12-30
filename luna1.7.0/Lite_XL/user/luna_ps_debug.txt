@@ -1,0 +1,199 @@
+07:18:01 [list] START result='' cwd=E:\game\sa\tools\luna pid=12892
+07:18:01 [list] EMIT '2908' -> stdout
+07:18:18 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=13664
+07:18:18 [run] run: target='home.lua'
+07:18:18 [run] EMIT 'err connect' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:18:47 [list] START result='' cwd=E:\game\sa\tools\luna pid=10972
+07:18:47 [list] EMIT '2908' -> stdout
+07:18:55 [list] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna pid=13824
+07:18:55 [list] EMIT '2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:18:57 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=7092
+07:18:57 [run] run: target='home.lua'
+07:18:57 [run] EMIT 'err connect' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:19:17 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=15288
+07:19:17 [run] run: target='home.lua'
+07:19:17 [run] EMIT 'err connect' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:19:28 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=14580
+07:19:29 [run] run: target='home.lua'
+07:19:29 [run] EMIT 'err connect' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:20:17 [list] START result='' cwd=E:\game\sa\tools\luna pid=9556
+07:20:17 [list] EMIT '2908' -> stdout
+07:20:17 [run] START result='' cwd=E:\game\sa\tools\luna pid=12152
+07:20:17 [run] run: target='home.lua'
+07:20:17 [run] run: nofile
+07:20:17 [run] EMIT 'err nofile' -> stdout
+07:21:21 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=6956
+07:21:21 [run] run: target='home.lua'
+07:21:21 [run] EMIT 'err connect' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:23:18 [run] START result='' cwd=E:\game\sa\tools\luna pid=13412
+07:23:18 [run] run: target='E:\game\sa\tools\luna\script\home.lua'
+07:23:18 [run] EMIT 'ok 2908' -> stdout
+07:23:36 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=9888
+07:23:36 [run] run: target='home.lua'
+07:23:37 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:23:42 [stop] START result='' cwd=E:\game\sa\tools\luna pid=1888
+07:23:42 [stop] Write-Pipe OK bytes=13
+07:23:45 [stop] EMIT 'err timeout' -> stdout
+07:23:45 [status] START result='' cwd=E:\game\sa\tools\luna pid=13180
+07:23:45 [status] EMIT 'st 2908 1 1 2' -> stdout
+07:24:59 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=14936
+07:24:59 [run] run: target='home.lua'
+07:25:01 [run] EMIT 'err busy_or_timeout' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:40:04 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=15152
+07:40:04 [run] run: target='home.lua'
+07:40:06 [run] EMIT 'err connect' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:41:49 [status] START result='' cwd=E:\game\sa\tools\luna pid=3824
+07:41:49 [status] EMIT 'st 2908 1 0 2' -> stdout
+07:42:07 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=14932
+07:42:07 [run] run: target='home.lua'
+07:42:07 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:42:34 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=2952
+07:42:34 [run] run: target='home.lua'
+07:42:34 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:42:55 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=14428
+07:42:55 [run] run: target='home.lua'
+07:42:55 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:44:11 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=9696
+07:44:12 [run] run: target='home.lua'
+07:44:12 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:45:12 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=12248
+07:45:13 [run] run: target='clear.lua'
+07:45:13 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:45:50 [run] START result='' cwd=E:\game\sa\tools\luna pid=13408
+07:45:50 [run] run: target='clear.lua'
+07:45:50 [run] run: nofile
+07:45:50 [run] EMIT 'err nofile' -> stdout
+10:01:56 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=15148
+10:01:56 [run] run: target='clear.lua'
+10:01:56 [run] run: dofile mode, bytes=55
+10:01:56 [run] Write-Pipe OK bytes=55
+10:01:56 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+10:03:09 [list] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\StoneCat\Scripts pid=1868
+10:03:09 [list] EMIT '2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+10:03:15 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=14892
+10:03:15 [run] run: target='E:\game\sa\tools\luna\script\home.lua'
+10:03:15 [run] run: dofile mode, bytes=54
+10:03:15 [run] Write-Pipe OK bytes=54
+10:03:15 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+10:03:37 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=2952
+10:03:37 [run] run: target='E:\game\sa\tools\luna\script\home.lua'
+10:03:37 [run] run: dofile mode, bytes=54
+10:03:37 [run] Write-Pipe OK bytes=54
+10:03:37 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+10:03:39 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=13492
+10:03:39 [run] run: target='E:\game\sa\tools\luna\script\home.lua'
+10:03:39 [run] run: dofile mode, bytes=54
+10:03:40 [run] Write-Pipe OK bytes=54
+10:03:40 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+10:43:54 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=13204
+10:43:54 [run] run: target='E:\game\sa\tools\luna\script\home.lua'
+10:43:54 [run] run: dofile mode, bytes=54
+10:43:54 [run] Write-Pipe OK bytes=54
+10:43:54 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+10:43:58 [run] START result='E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt' cwd=E:\game\sa\tools\luna\script pid=14112
+10:43:58 [run] run: target='E:\game\sa\tools\luna\script\home.lua'
+10:43:58 [run] run: dofile mode, bytes=54
+10:43:58 [run] Write-Pipe OK bytes=54
+10:43:58 [run] EMIT 'ok 2908' -> E:\game\sa\tools\luna\Lite_XL\user\luna_result.txt
+07:34:20 [run] START result='' cwd=E:\game\sa\tools\luna pid=5024
+07:34:21 [run] run: target='E:\game\sa\tools\luna\script\test_授权分发2.lua'
+07:34:21 [run] run: dofile mode, bytes=64
+07:34:21 [run] Write-Pipe OK bytes=64
+07:34:21 [run] EMIT 'ok 3832' -> stdout
+07:35:49 [run] START result='' cwd=E:\game\sa\tools\luna pid=7552
+07:35:49 [run] run: target='E:\game\sa\tools\luna\script\test_授权分发2.lua'
+07:35:49 [run] run: dofile mode, bytes=64
+07:35:50 [run] Write-Pipe OK bytes=64
+07:35:50 [run] EMIT 'ok 3832' -> stdout
+08:32:51 [run] START result='' cwd=E:\game\sa\tools\luna pid=5264
+08:32:52 [run] run: target='E:\game\sa\tools\luna\script\eric_plain.lua'
+08:32:52 [run] run: dofile mode, bytes=60
+08:32:52 [run] Write-Pipe OK bytes=60
+08:32:52 [run] EMIT 'ok 3832' -> stdout
+05:12:53 [status] START result='C:\Users\Administrator\AppData\Local\Temp\opencode\ps_t.txt' cwd=E:\game\sa\tools\luna pid=13148
+05:12:53 [status] EMIT 'st 2956 1 0 1 0 0' -> C:\Users\Administrator\AppData\Local\Temp\opencode\ps_t.txt
+20:25:37 [run] START result='' cwd=C:\Users\Administrator\AppData\Local\Temp\opencode pid=15476
+20:25:38 [run] run: target='E:\game\sa\tools\luna\script\test.lua'
+20:25:38 [run] run: dofile mode, bytes=49
+20:25:38 [run] Write-Pipe OK bytes=49
+20:25:38 [run] EMIT 'ok 7764' -> stdout
+21:03:49 [run] START result='' cwd=C:\Users\Administrator\AppData\Local\Temp\opencode pid=7816
+21:03:49 [run] run: target='E:\game\sa\tools\luna\script\test.lua'
+21:03:49 [run] run: dofile mode, bytes=49
+21:03:49 [run] Write-Pipe OK bytes=49
+21:03:49 [run] EMIT 'ok 24084' -> stdout
+21:07:31 [run] START result='' cwd=C:\Users\Administrator\AppData\Local\Temp\opencode pid=16784
+21:07:31 [run] run: target='E:\game\sa\tools\luna\script\test.lua'
+21:07:31 [run] run: dofile mode, bytes=49
+21:07:31 [run] Write-Pipe OK bytes=49
+21:07:31 [run] EMIT 'ok 24084' -> stdout
+21:11:49 [run] START result='' cwd=E:\game\sa\tools\luna_c pid=19856
+21:11:49 [run] run: target='E:\game\sa\tools\luna\script\lua_test\log_test.lua'
+21:11:49 [run] run: dofile mode, bytes=62
+21:11:49 [run] Write-Pipe OK bytes=62
+21:11:49 [run] EMIT 'ok 24084' -> stdout
+11:45:00 [run] START result='' cwd=C:\Users\Administrator\AppData\Local\Temp\opencode pid=15956
+11:45:00 [run] run: target='E:\game\sa\tools\luna\script\lua_test\winfind_test.lua'
+11:45:00 [run] run: dofile mode, bytes=66
+11:45:00 [run] Write-Pipe OK bytes=66
+11:45:00 [run] EMIT 'ok 16808' -> stdout
+10:15:19 [status] START result='C:\Users\ADMINI~1\AppData\Local\Temp\luna_st.txt' cwd=E:\game\sa\tools\luna_c pid=11344
+10:15:19 [status] EMIT 'st 18916 1 0 12 0 0' -> C:\Users\ADMINI~1\AppData\Local\Temp\luna_st.txt
+10:15:25 [run] START result='C:\Users\ADMINI~1\AppData\Local\Temp\luna_run.txt' cwd=E:\game\sa\tools\luna_c pid=33204
+10:15:25 [run] run: target='E:\game\sa\tools\luna\script\cls.lua'
+10:15:25 [run] run: dofile mode, bytes=48
+10:15:25 [run] Write-Pipe OK bytes=48
+10:15:25 [run] EMIT 'ok 18916' -> C:\Users\ADMINI~1\AppData\Local\Temp\luna_run.txt
+10:16:20 [run] START result='C:\Users\ADMINI~1\AppData\Local\Temp\luna_run2.txt' cwd=E:\game\sa\tools\luna_c pid=22336
+10:16:20 [run] run: target='E:\game\sa\tools\luna\script\cls.lua'
+10:16:20 [run] run: dofile mode, bytes=48
+10:16:20 [run] Write-Pipe OK bytes=48
+10:16:20 [run] EMIT 'ok 18916' -> C:\Users\ADMINI~1\AppData\Local\Temp\luna_run2.txt
+10:53:27 [status] START result='C:\Users\ADMINI~1\AppData\Local\Temp\luna_st2.txt' cwd=E:\game\sa\tools\luna_c pid=20772
+10:53:27 [status] EMIT 'st 18916 1 0 21 0 0' -> C:\Users\ADMINI~1\AppData\Local\Temp\luna_st2.txt
+11:23:58 [status] START result='C:\Users\ADMINI~1\AppData\Local\Temp\luna_st3.txt' cwd=E:\game\sa\tools\luna_c pid=12232
+11:23:58 [status] EMIT 'st 18916 1 1 26 1 -1' -> C:\Users\ADMINI~1\AppData\Local\Temp\luna_st3.txt
+13:28:24 [list] START result='' cwd=E:\game\sa\tools\luna_c pid=42556
+13:28:24 [list] EMIT '39760' -> stdout
+13:28:24 [run] START result='' cwd=E:\game\sa\tools\luna_c pid=38308
+13:28:24 [run] run: target='E:\game\sa\tools\luna\script\test_pathmap.lua'
+13:28:24 [run] run: dofile mode, bytes=57
+13:28:24 [run] Write-Pipe OK bytes=57
+13:28:24 [run] EMIT 'ok 39760' -> stdout
+13:33:59 [run] START result='' cwd=E:\game\sa\tools\luna_c pid=50008
+13:33:59 [run] run: target='E:\game\sa\tools\luna\script\test_pathmap.lua'
+13:33:59 [run] run: dofile mode, bytes=57
+13:33:59 [run] Write-Pipe OK bytes=57
+13:33:59 [run] EMIT 'ok 46868' -> stdout
+13:34:47 [run] START result='' cwd=E:\game\sa\tools\luna_c pid=27592
+13:34:47 [run] run: target='E:\game\sa\tools\luna\script\test_pathmap2.lua'
+13:34:47 [run] run: dofile mode, bytes=58
+13:34:47 [run] Write-Pipe OK bytes=58
+13:34:47 [run] EMIT 'ok 46868' -> stdout
+13:49:25 [run] START result='' cwd=E:\game\sa\tools\luna_c pid=16408
+13:49:25 [run] run: target='E:\game\sa\tools\luna\script\test_screen.lua'
+13:49:25 [run] run: dofile mode, bytes=56
+13:49:25 [run] Write-Pipe OK bytes=56
+13:49:25 [run] EMIT 'ok 29440' -> stdout
+21:51:42 [run] START result='C:\Users\ADMINI~1\AppData\Local\Temp\luna_run_res.txt' cwd=E:\game\sa\tools\luna_net_c pid=10288
+21:51:42 [run] run: target='E:\game\sa\tools\luna_net_all\script\diag_path_test.lua'
+21:51:42 [run] run: dofile mode, bytes=67
+21:51:42 [run] Write-Pipe OK bytes=67
+21:51:42 [run] EMIT 'ok 9148' -> C:\Users\ADMINI~1\AppData\Local\Temp\luna_run_res.txt
+21:52:42 [run] START result='C:\Users\ADMINI~1\AppData\Local\Temp\luna_run_res2.txt' cwd=E:\game\sa\tools\luna_net_c pid=6736
+21:52:42 [run] run: target='E:\game\sa\tools\luna_net_all\script\diag_path_test.lua'
+21:52:42 [run] run: dofile mode, bytes=67
+21:52:42 [run] Write-Pipe OK bytes=67
+21:52:42 [run] EMIT 'ok 9148' -> C:\Users\ADMINI~1\AppData\Local\Temp\luna_run_res2.txt
+23:47:42 [run] START result='C:\Users\ADMINI~1\AppData\Local\Temp\t2.txt' cwd=E:\game\sa\tools\luna_net_c pid=7000
+23:47:42 [run] run: target='E:\game\sa\tools\luna_net_all\script\diag_path_test2.lua'
+23:47:42 [run] run: dofile mode, bytes=68
+23:47:42 [run] Write-Pipe OK bytes=68
+23:47:42 [run] EMIT 'ok 4612' -> C:\Users\ADMINI~1\AppData\Local\Temp\t2.txt
+23:47:52 [status] START result='C:\Users\ADMINI~1\AppData\Local\Temp\st.txt' cwd=E:\game\sa\tools\luna_net_c pid=3592
+23:47:52 [status] EMIT 'st 4612 1 0 1 0 0' -> C:\Users\ADMINI~1\AppData\Local\Temp\st.txt
+23:48:16 [run] START result='C:\Users\ADMINI~1\AppData\Local\Temp\t3.txt' cwd=E:\game\sa\tools\luna_net_c pid=6544
+23:48:17 [run] run: target='E:\game\sa\tools\luna_net_all\script\diag_down_test.lua'
+23:48:17 [run] run: dofile mode, bytes=67
+23:48:17 [run] Write-Pipe OK bytes=67
+23:48:17 [run] EMIT 'ok 4612' -> C:\Users\ADMINI~1\AppData\Local\Temp\t3.txt

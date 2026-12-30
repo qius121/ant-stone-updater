@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LUNA · 01 赛博霓虹</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:900px;height:1350px;overflow:hidden;position:relative;color:#dff6ff;
+ font-family:"Microsoft YaHei","Microsoft JhengHei",sans-serif;
+ background:radial-gradient(circle at 76% 20%,rgba(151,86,255,.28),transparent 45%),
+            radial-gradient(circle at 10% 82%,rgba(35,226,255,.15),transparent 48%),
+            linear-gradient(160deg,#050a13 0%,#08101e 55%,#04070e 100%)}
+.bg-grid{position:absolute;inset:0;opacity:.85;
+ background-image:linear-gradient(rgba(62,220,255,.055) 1px,transparent 1px),
+                  linear-gradient(90deg,rgba(62,220,255,.055) 1px,transparent 1px);
+ background-size:45px 45px}
+.scan{position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 4px);opacity:.5}
+.moon{position:absolute;right:66px;top:170px;width:270px;height:270px;border-radius:50%;
+ background:radial-gradient(circle at 38% 34%,rgba(106,240,255,.18),rgba(120,70,255,.05) 58%,transparent 70%);
+ border:1px solid rgba(94,232,255,.55);
+ box-shadow:0 0 55px rgba(74,210,255,.32),inset 0 0 60px rgba(150,90,255,.22),0 0 0 26px rgba(74,210,255,.035),0 0 0 52px rgba(74,210,255,.025)}
+.moon:after{content:"";position:absolute;inset:38px;border-radius:50%;border:1px dashed rgba(178,107,255,.45)}
+.wrap{position:relative;padding:52px 62px 0;height:100%}
+.top{display:flex;justify-content:space-between;align-items:center;font:12px/1.4 Consolas,"Courier New",monospace;
+ letter-spacing:2px;color:#6dd9ee;border-bottom:1px solid rgba(90,220,255,.28);padding-bottom:14px}
+.top b{color:#b98bff;font-weight:600}
+.tag{display:inline-block;margin-top:34px;padding:7px 16px;border:1px solid #3ee6ff;color:#3ee6ff;
+ font:12px/1 Consolas,monospace;letter-spacing:3px;box-shadow:0 0 18px rgba(62,230,255,.18)}
+h1{font:900 190px/1 Arial Black,Impact,sans-serif;letter-spacing:-12px;margin-top:14px;
+ background:linear-gradient(100deg,#7af4ff 0%,#8f9bff 45%,#e46dff 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 22px rgba(90,180,255,.45));position:relative;z-index:2}
+.sub{font-size:31px;font-weight:700;letter-spacing:5px;margin-top:2px;color:#eafcff;text-shadow:0 0 18px rgba(90,220,255,.55)}
+.sub2{font:13px/1.6 Consolas,monospace;letter-spacing:2.6px;color:#7b9fb6;margin-top:10px}
+.term{margin-top:30px;width:776px;height:362px;border:1px solid rgba(80,215,255,.45);
+ background:rgba(3,10,20,.86);box-shadow:0 0 40px rgba(40,150,220,.16),inset 0 0 50px rgba(10,40,70,.4);
+ font:15.5px/1.75 Consolas,"Courier New","Microsoft YaHei",monospace}
+.bar{height:34px;background:linear-gradient(90deg,rgba(48,120,160,.32),rgba(110,60,170,.28));
+ border-bottom:1px solid rgba(80,215,255,.32);display:flex;align-items:center;padding:0 14px;gap:8px;
+ font-size:12px;color:#8fc6d8;letter-spacing:1px}
+.dot{width:9px;height:9px;border-radius:50%;background:#ff5f8f;box-shadow:16px 0 0 #ffd15c,32px 0 0 #58e6a0;margin-right:38px}
+.code{padding:14px 20px;color:#c8e8f2}
+.code div{white-space:pre}
+.k{color:#54e8ff}.v{color:#b48bff}.g{color:#7de2a8}.y{color:#ffd479}.d{color:#5f8399}.m{color:#e46dff}
+.groups{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.grp-h{display:flex;align-items:center;gap:12px;font:13px/1 Consolas,monospace;letter-spacing:4px;color:#3ee6ff}
+.grp-h:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(62,230,255,.5),transparent)}
+.grp-h.violet{color:#b98bff}
+.grp-h.violet:after{background:linear-gradient(90deg,rgba(185,139,255,.5),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.card{position:relative;border:1px solid rgba(90,220,255,.28);padding:11px 16px 10px;
+ background:linear-gradient(150deg,rgba(9,24,42,.78),rgba(6,12,24,.55));
+ box-shadow:inset 0 0 30px rgba(40,150,220,.06)}
+.card:before{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(#3ee6ff,transparent)}
+.card.violet:before{background:linear-gradient(#b98bff,transparent)}
+.card i{font:12px Consolas,monospace;color:#e46dff;font-style:normal;letter-spacing:1px}
+.card b{display:block;font-size:19px;font-weight:700;color:#eafcff;letter-spacing:1px;margin-top:3px}
+.card span{display:block;font:11px/1.45 Consolas,monospace;color:#7fa4b8;letter-spacing:.4px;margin-top:3px;white-space:nowrap}
+.card code{display:block;margin-top:6px;font:12px/1.35 Consolas,"Courier New",monospace;color:#51d9f2;
+ white-space:nowrap;letter-spacing:.3px}
+.strip{position:absolute;left:62px;right:62px;bottom:86px;display:grid;grid-template-columns:repeat(3,1fr);
+ border-top:1px solid rgba(90,220,255,.3);border-bottom:1px solid rgba(90,220,255,.3);padding:18px 0}
+.strip div{padding-left:18px;border-left:1px solid rgba(90,220,255,.18)}
+.strip div:first-child{border:0;padding-left:0}
+.strip b{display:block;font:22px/1.2 Consolas,monospace;color:#7af4ff;letter-spacing:1px}
+.strip span{font-size:11.5px;color:#6f97ab;letter-spacing:1.5px}
+.foot{position:absolute;left:62px;right:62px;bottom:40px;display:flex;justify-content:space-between;
+ font:11px/1.5 Consolas,"Microsoft YaHei",monospace;color:#557a8f;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="scan"></div><div class="moon"></div>
+<div class="wrap">
+  <div class="top"><span><b>LUNA://NET</b> &nbsp;·&nbsp; IN-PROCESS LUA ENGINE</span><span>STONEAGE &nbsp;/&nbsp; v1.7.0</span></div>
+  <div class="tag">DLL INJECTED · PURE LUA · ASC × LUA MIXED</div>
+  <h1>LUNA</h1>
+  <div class="sub">把 Lua 装进石器时代</div>
+  <div class="sub2">PURE LUA &nbsp;·&nbsp; ASC × LUA MIXED &nbsp;·&nbsp; SHARED VARIABLES &nbsp;·&nbsp; Lua 5.5.1 &nbsp;·&nbsp; UTF-8</div>
+
+  <div class="term">
+    <div class="bar"><span class="dot"></span>luna_console — [数字石器-数字五线] &nbsp; LV:160 &nbsp; MP:100/100</div>
+    <div class="code">
+      <div><span class="g">[Luna]</span> <span class="k">Luna v1.7.0 decode 就绪</span></div>
+      <div><span class="y">&gt;</span> <span class="d">-- 1. 纯 Lua：标准语法直接写</span></div>
+      <div><span class="y">&gt;</span> <span class="k">local</span> t = { hp = 160, mp = 100 }</div>
+      <div><span class="y">&gt;</span> <span class="k">function</span> <span class="g">heal</span>(n) <span class="k">return</span> t.hp + n <span class="k">end</span></div>
+      <div><span class="y">&gt;</span> print(<span class="g">heal</span>(20)) &nbsp;<span class="d">-- 180</span></div>
+      <div><span class="y">&gt;</span> <span class="d">-- 2. 混编：ASC 行与 Lua 块同文件</span></div>
+      <div><span class="y">&gt;</span> <span class="v">walkpos 2002,11,12</span> &nbsp;<span class="d">-- ASC 原生命令</span></div>
+      <div><span class="y">&gt;</span> <span class="k">do</span></div>
+      <div><span class="y">&gt;</span> &nbsp;&nbsp;<span class="k">local</span> x = 59 &nbsp;<span class="d">-- Lua 代码块</span></div>
+      <div><span class="y">&gt;</span> &nbsp;&nbsp;print(<span class="m">'x = '</span> .. x)</div>
+      <div><span class="y">&gt;</span> <span class="k">end</span></div>
+      <div><span class="g">[ascdrain]</span> <span class="k">restore @x &lt;- 59</span> &nbsp;<span class="d">-- ASC / Lua 变量互通</span></div>
+    </div>
+  </div>
+
+  <div class="groups">
+    <div>
+      <div class="grp-h">LUNA · 脚本能力</div>
+      <div class="cards">
+        <div class="card"><i>01</i><b>纯 Lua 语法写脚本</b><span>Lua 5.5.1 · local / function / table 原样可用 · .lua 直接跑</span><code>print(('luna'):upper())  --&gt; LUNA</code></div>
+        <div class="card"><i>02</i><b>ASC 与 Lua 混编</b><span>同文件 ASC 行与 Lua 块交替 · do…end · 双向调用</span><code>walkpos 2002,11,12   +   do … end</code></div>
+      </div>
+    </div>
+    <div>
+      <div class="grp-h violet">ASC · 兼容改造</div>
+      <div class="cards">
+        <div class="card violet"><i>03</i><b>ASC 专有 API 改造</b><span>52 条原生命令 · if 家族 call 标签 · 补齐 select</span><code>if stone,==,0,call 挖矿</code></div>
+        <div class="card violet"><i>04</i><b>ASC 与 Lua 变量互通</b><span>dim / let 同名同值 · @[名称.下标] · 重建自动回填</span><code>dim @x   x = 59   print @x  --&gt; 59</code></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div><b>Lua 5.5.1</b><span>官方引擎 · 静态编译进 luna_core.dll</span></div>
+    <div><b>Win 7 → 11</b><span>全兼容补丁 · 仅依赖 msvcrt.dll</span></div>
+    <div><b>3 × DLL</b><span>覆盖即更新 · 脚本与配置都不用删</span></div>
+  </div>
+  <div class="foot"><span>资料来源：随包 docs/ · 界面与日志取自实机截图</span><span>内部技术资料 · 账号凭据不在本页</span></div>
+</div>
+</body>
+</html>

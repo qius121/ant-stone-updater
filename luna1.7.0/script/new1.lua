@@ -1,0 +1,53 @@
+-- 新建脚本（UTF-8 编码，直接写中文就行）
+-- 都不用先交互, 直接干
+send(67, map.x,map.y, 3, 25, 0, '6')
+-- con((dialog.data))
+-- con(dialog.btn)
+-- pos = 
+-- {
+--   {map.id, 59,55},{map.id, 59,86},{2009,16,34}
+-- }
+-- for k,v in pairs(pos) do
+--     cout(v)
+--       id = v[1]
+--       x = v[2]
+--       y = v[3]
+--     cout(id,x,y)
+--     walkpos @id,@x,@y
+-- end
+-- con('坐标13, 19是否可通行:')
+-- con(path.ispass(13, 19))
+-- con('坐标14, 16是否可通行:')
+-- say('hi')
+-- sleep(500)
+-- close()
+-- set('宠飞换宠',1)
+-- loadset('测试set.set')
+-- saveset('测试set.set')
+-- send(67,map.x,map.y,8,8116,1,'93sqtgyzm')
+-- send(67,map.x,map.y,4,8116,0,'1')
+-- send(67,map.x,map.y,0,8116,4,'')
+
+-- con(path.ispass(14, 19))
+-- con(path.ispass(14, 16))
+-- con(path.ispass(12, 18))
+-- con(path.ispass(12, 19))
+-- con(path.find(2000))
+-- path.map(2000)
+-- local last = nil
+-- while true do
+--     local p = recv_packet
+--     if p ~= last then
+--         last = p
+--         local id = tonumber(p:match("^(%d+);"))
+--         if id == 41 then
+--             con("收到41包")
+--             con('41包的内容: '..p)
+--         end
+--     end
+--     sleep(50)
+-- end
+-- path.stop()
+-- for i = 1, 20 do
+-- con(chat[i])
+-- end

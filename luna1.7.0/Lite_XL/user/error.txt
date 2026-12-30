@@ -1,0 +1,26 @@
+Error: ...me\sa\tools\luna_net_all\Lite_XL\data/core\tokenizer.lua:270: attempt to compare number with nil
+
+stack traceback:
+	...me\sa\tools\luna_net_all\Lite_XL\data/core\tokenizer.lua:270: in function 'core.tokenizer.tokenize'
+	...tools\luna_net_all\Lite_XL\data/core\doc\highlighter.lua:108: in upvalue 'orig_tokenize_line'
+	...\sa\tools\luna_net_all\Lite_XL\user/plugins\semantic.lua:496: in function 'core.doc.highlighter.tokenize_line'
+	...tools\luna_net_all\Lite_XL\data/core\doc\highlighter.lua:117: in function 'core.doc.highlighter.get_line'
+	E:\game\sa\tools\luna_net_all\Lite_XL\data/core\docview.lua:453: in function <E:\game\sa\tools\luna_net_all\Lite_XL\data/core\docview.lua:449>
+	(...tail calls...)
+	...sa\tools\luna_net_all\Lite_XL\user/plugins\code_fold.lua:628: in function 'core.docview.draw_line_body'
+	...sa\tools\luna_net_all\Lite_XL\user/plugins\code_fold.lua:665: in upvalue 'raw_dv_draw'
+	...sa\tools\luna_net_all\Lite_XL\user/plugins\assa_luna.lua:1117: in function 'core.docview.draw'
+	E:\game\sa\tools\luna_net_all\Lite_XL\data/core\node.lua:594: in function 'core.node.draw'
+	E:\game\sa\tools\luna_net_all\Lite_XL\data/core\node.lua:34: in function 'core.node.propagate'
+	...	(skipping 20 levels)
+	...\sa\tools\luna_net_all\Lite_XL\data/plugins\treeview.lua:659: in upvalue 'raw_rv_draw'
+	...\tools\luna_net_all\Lite_XL\user/plugins\assa_layout.lua:4016: in upvalue 'prev_draw'
+	...\tools\luna_net_all\Lite_XL\user/plugins\assa_layout.lua:4567: in upvalue 'prev_draw'
+	...\tools\luna_net_all\Lite_XL\user/plugins\assa_layout.lua:4788: in upvalue 'prev_draw'
+	...ools\luna_net_all\Lite_XL\user/plugins\assa_complete.lua:798: in function 'core.rootview.draw'
+	E:\game\sa\tools\luna_net_all\Lite_XL\data/core/init.lua:1356: in function 'core.step'
+	E:\game\sa\tools\luna_net_all\Lite_XL\data/core/init.lua:1416: in upvalue 'core_run'
+	...\sa\tools\luna_net_all\Lite_XL\data/plugins\settings.lua:1896: in function 'core.run'
+	[string "local core..."]:14: in function <[string "local core..."]:6>
+	[C]: in function 'xpcall'
+	[string "local core..."]:6: in main chunk

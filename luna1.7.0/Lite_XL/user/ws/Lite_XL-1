@@ -1,0 +1,1 @@
+return { path = "E:\\game\\sa\\tools\\luna\\Lite_XL", documents = {["b"]={["views"]={},["type"]="leaf"},["type"]="vsplit",["divider"]=0.74,["a"]={["views"]={[1]={["scroll"]={["to"]={["x"]=0,["y"]=0},["x"]=0,["y"]=0},["type"]="view",["active"]=false,["module"]="core.emptyview"}},["type"]="leaf",["active_view"]=1}}, directories = {} }

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LUNA · 02 8-bit 像素街机</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:900px;height:1350px;overflow:hidden;position:relative;color:#fff8dc;
+ font-family:"Microsoft YaHei","SimHei",sans-serif;
+ background:#111c42}
+.pxgrid{position:absolute;inset:0;
+ background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),
+                  linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);
+ background-size:30px 30px}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 27%,rgba(255,175,60,.22),transparent 46%)}
+.topbar{position:relative;height:52px;background:#ffb32c;color:#1b1636;display:flex;
+ align-items:center;justify-content:center;gap:26px;font:700 16px/1 "Microsoft YaHei",sans-serif;letter-spacing:4px;
+ border-bottom:6px solid #1b1636}
+.topbar i{font-style:normal;color:#d43a2c}
+.wrap{position:relative;padding:38px 56px 0;height:calc(100% - 52px)}
+.moonbox{position:absolute;top:36px;right:58px;width:258px;height:258px}
+.moonbox svg{width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 0 22px rgba(255,190,70,.5))}
+.stars span{position:absolute;background:#ffe89a;width:12px;height:12px;box-shadow:0 0 0 4px #111c42}
+h1{font:900 168px/1 Arial Black,Impact,sans-serif;letter-spacing:2px;color:#ffcf3f;
+ text-shadow:7px 7px 0 #1b1636,14px 14px 0 #d8442c,21px 21px 0 #1b1636;margin-top:78px}
+.stit{font-size:30px;font-weight:800;letter-spacing:6px;color:#fff8dc;text-shadow:4px 4px 0 #1b1636;margin-top:16px}
+.sten{font:13px/1.6 Consolas,monospace;letter-spacing:3px;color:#8fb8e8;margin-top:8px}
+.screen{margin-top:26px;background:#05070f;border:6px solid #1b1636;outline:4px solid #ffcf3f;
+ padding:14px 18px;font:17px/1.7 Consolas,"Microsoft YaHei",monospace}
+.screen .p{color:#e86bff;font-weight:700}
+.screen .o{color:#ffb32c}
+.screen .w{color:#f4f4e8}
+.screen .g{color:#69d97c}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:#1d2a5c;border:5px solid #0a1030;padding:16px 14px 14px;min-height:152px;
+ box-shadow:6px 6px 0 #0a1030;position:relative}
+.card:nth-child(2),.card:nth-child(5){background:#2a2352}
+.card:nth-child(3),.card:nth-child(6){background:#163b52}
+.card .n{font:700 15px/1 Consolas,monospace;color:#ffb32c;letter-spacing:2px}
+.card .t{font-size:20px;font-weight:800;margin-top:12px;letter-spacing:1px;color:#fff8dc;line-height:1.35}
+.card .d{font:11.5px/1.6 Consolas,"Microsoft YaHei",monospace;color:#9fb6dc;margin-top:9px}
+.card .bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:#ffb32c}
+.card:nth-child(even) .bar{background:#69d97c}
+.card:nth-child(3n) .bar{background:#e86bff}
+.ground{position:absolute;left:0;right:0;bottom:118px;height:26px;
+ background:repeating-linear-gradient(90deg,#3fa85a 0 30px,#358f4d 30px 60px);border-top:6px solid #1b1636}
+.ground:after{content:"";position:absolute;left:0;right:0;top:26px;height:10px;background:repeating-linear-gradient(90deg,#c98b4a 0 30px,#a9713c 30px 60px)}
+.cart{position:absolute;left:56px;right:56px;bottom:56px;background:#ffcf3f;border:5px solid #1b1636;
+ padding:13px 18px;display:flex;justify-content:space-between;align-items:center;color:#1b1636;
+ font:700 13px/1 Consolas,"Microsoft YaHei",monospace;letter-spacing:1px}
+.cart b{font-size:15px}
+.foot{position:absolute;left:56px;right:56px;bottom:24px;text-align:center;
+ font:11px/1.5 Consolas,"Microsoft YaHei",monospace;color:#8fb8e8;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="pxgrid"></div><div class="glow"></div>
+<div class="topbar"><span>★ PRESS START ★</span><span>LUNA <i>v1.6.8</i></span><span>★ 1 PLAYER ★</span></div>
+<div class="wrap">
+  <div class="moonbox">
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-label="像素月亮">
+      <g fill="#ffd45a">
+        <rect x="5" y="0" width="6" height="1"/><rect x="3" y="1" width="10" height="1"/>
+        <rect x="2" y="2" width="12" height="1"/><rect x="1" y="3" width="14" height="1"/>
+        <rect x="1" y="4" width="14" height="1"/><rect x="0" y="5" width="16" height="1"/>
+        <rect x="0" y="6" width="16" height="1"/><rect x="0" y="7" width="16" height="1"/>
+        <rect x="0" y="8" width="16" height="1"/><rect x="0" y="9" width="16" height="1"/>
+        <rect x="1" y="10" width="14" height="1"/><rect x="1" y="11" width="14" height="1"/>
+        <rect x="2" y="12" width="12" height="1"/><rect x="3" y="13" width="10" height="1"/>
+        <rect x="5" y="14" width="6" height="1"/>
+      </g>
+      <g fill="#e8a52e">
+        <rect x="4" y="4" width="2" height="2"/><rect x="10" y="6" width="3" height="2"/>
+        <rect x="6" y="9" width="2" height="2"/><rect x="11" y="11" width="2" height="1"/>
+      </g>
+      <g fill="#fff2b0">
+        <rect x="15" y="1" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/>
+        <rect x="1" y="1" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/>
+      </g>
+    </svg>
+  </div>
+  <h1>LUNA</h1>
+  <div class="stit">石器时代 · 游戏内脚本引擎</div>
+  <div class="sten">AN 8-BIT WAY TO SCRIPT STONE AGE &nbsp;/&nbsp; LUA 5.5.1</div>
+
+  <div class="screen">
+    <div class="p">跨图寻路: 路线规划完成 &nbsp;<span class="o">2000 → 2005</span></div>
+    <div class="w">[Luna] <span class="g">send @81:14</span> &nbsp;·&nbsp; 石币 / 组队 / 走路 状态正常</div>
+    <div class="w">print /lua:一键往返漆黑20.lua &nbsp;<span class="o">▶ RUN</span></div>
+    <div class="w">walkpos 2002,11,12 &nbsp;·&nbsp; <span class="g">lua / asc 双模式脚本面板</span></div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">01 / PATH</div><div class="t">跨图寻路</div><div class="d">A* 最短路 · 自动过传点<br>按服学习门边表</div><div class="bar"></div></div>
+    <div class="card"><div class="n">02 / BATTLE</div><div class="t">战斗托管</div><div class="d">逐回合接管人物与宠物<br>改完保存下一回合生效</div><div class="bar"></div></div>
+    <div class="card"><div class="n">03 / BRIDGE</div><div class="t">Lua ⇄ ASC</div><div class="d">四向互通 · 文件与片段<br>/lua: 直写 runasc doasc</div><div class="bar"></div></div>
+    <div class="card"><div class="n">04 / DATA</div><div class="t">实时数据表</div><div class="d">char / pet / item / map<br>battle 等 14 类随封包刷新</div><div class="bar"></div></div>
+    <div class="card"><div class="n">05 / PACKET</div><div class="t">发包与内存</div><div class="d">send() · peek() / poke()<br>中文 UTF-8 自动转 GBK</div><div class="bar"></div></div>
+    <div class="card"><div class="n">06 / EDIT</div><div class="t">editer 调试</div><div class="d">断点 · 单步 · 指令树<br>语义高亮 · 脚本加密</div><div class="bar"></div></div>
+  </div>
+
+  <div style="position:absolute;left:56px;right:56px;bottom:190px;background:#1d2a5c;border:5px solid #0a1030;outline:4px solid #1b1636;color:#ffcf3f;text-align:center;padding:12px;font:700 14px/1.6 Consolas,'Microsoft YaHei',monospace;letter-spacing:2px;box-shadow:6px 6px 0 #0a1030">★ HIGH SCORE ★ &nbsp; SCRIPT READY &nbsp;·&nbsp; PATH 2000 → 2005 &nbsp;·&nbsp; BATTLE AUTO ★</div>
+  <div class="ground"></div>
+  <div class="cart"><span><b>CARTRIDGE</b> &nbsp; LUNA-NET-ALL</span><span>C32 DLL &nbsp;·&nbsp; ASYNC NET &nbsp;·&nbsp; WIN 7–11 &nbsp;·&nbsp; 3-DLL UPDATE</span></div>
+  <div class="foot">画面与屏显取自实机截图 · 能力说明据随包 docs/ · 内部技术资料</div>
+</div>
+</body>
+</html>

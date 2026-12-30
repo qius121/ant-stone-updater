@@ -1,0 +1,1138 @@
+<!DOCTYPE html []>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Luna docs" />
+    <title>寻路 API 详解（path 表）</title>
+    <style type="text/css">
+
+/* Avoid page breaks inside the most common attributes, especially for exports (i.e. PDF) */
+td, h1, h2, h3, h4, h5, p, ul, ol, li {
+    page-break-inside: avoid;
+}
+
+        </style>
+  </head>
+  <body><h1>寻路 API 详解（path 表）</h1>
+<p>独立详细版。<code>Luna_API.md</code> §40 是速查版；<strong>参数、返回值、示例、报错全展开在本文档</strong>。</p>
+<h2>API 总表</h2>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path.find(tx, ty)</code></td>
+<td>规划一条路，返回路点表（不走路）</td>
+</tr>
+<tr>
+<td><code>path.walk(tx, ty [, steplen [, step_delay [, timeout [, cb]]]])</code></td>
+<td>自动走路到目标（跨图），后台推进</td>
+</tr>
+<tr>
+<td><code>path.map(mapid [, x, y] [, cb])</code></td>
+<td><strong>跨图长途</strong>：自动过多张图走到目标图（可带终点坐标），后台推进</td>
+</tr>
+<tr>
+<td><code>path.state()</code></td>
+<td>查当前走路状态</td>
+</tr>
+<tr>
+<td><code>path.stop()</code></td>
+<td>手动停掉当前寻路</td>
+</tr>
+<tr>
+<td><code>path.ispass(x, y)</code></td>
+<td>查某格能不能走（O(1)，不寻路）</td>
+</tr>
+<tr>
+<td><code>path.info()</code></td>
+<td>查当前图寻路信息（尺寸/路格/缓存来源）</td>
+</tr>
+<tr>
+<td><code>path.gen([floor])</code></td>
+<td>强制重生成某图缓存（改配置不重启）</td>
+</tr>
+<tr>
+<td><code>path.down(mapid [, cb])</code></td>
+<td>预生成缓存（单图同步 / 全量异步）</td>
+</tr>
+<tr>
+<td><code>path.team(name, dist)</code></td>
+<td>自动组队：按名字模糊找到对方，寻路站到紧贴对方</td>
+</tr>
+<tr>
+<td><code>path.npc(x, y, name [,mapid])</code></td>
+<td>寻路去 (x,y)，途中遍历 unit 只查 name+mapid，见到就停下并走到它面前触发对话</td>
+</tr>
+<tr>
+<td><code>goto_npc(name [,mapid] [,time])</code></td>
+<td>全局函数（不在 path 下）：查 unit 表找到目标就走到它面前并转向+查看(触发对话)</td>
+</tr>
+<tr>
+<td><code>path.say(tx, ty [,dir] [,text])</code></td>
+<td>寻路到 (x,y)，可选转向 dir(0-7) 并发 35 号包说话</td>
+</tr>
+</tbody>
+</table>
+<h2>0. 前置概念（先看这个）</h2>
+<ul>
+<li><strong>地图源</strong>：游戏目录 <code>map\&lt;图id&gt;.dat</code>（只读）。<code>.dat</code> 由<strong>正在运行的游戏 exe 目录</strong>决定（多开各算各的）。</li>
+<li><strong>缓存</strong>：<code>.dat</code> 按分类规则转成可走网格，存 <code>&lt;工具根&gt;\map\&lt;服名&gt;\&lt;图id&gt;.luna</code>。<strong>服名 = 客户端目录名</strong>（saso / sagy…），不同服互不覆盖。</li>
+<li><strong>分类配置</strong>：<code>lib\mapdata.lua</code>（地表 ID 表 + ROCKEX 大障碍组 + BRIDGE 桥表）。改完配置 crc 变化，所有缓存<strong>自动失效重算</strong>，不用手动清。</li>
+<li><strong>挡路 NPC</strong>：另记 <code>lib\npc_block.txt</code>，每行 <code>图号,x,y,model</code>（游戏里用 <code>unit</code> 表查 <code>u.x/u.y/u.model</code> 照填）。寻路绕开、<code>ispass</code> 同步判 <code>fail</code>，保存后下次寻路自动生效；NPC 走了删行即可。</li>
+<li><strong>边表来源（网络版，2026-11-03 起）</strong>：跨图传送边表<strong>优先用服务器下发的内存数据</strong>（拿不到/断网才回退磁盘 <code>map\&lt;服名&gt;\cross_warp.lua</code>，新服自动从 <code>lib\cross_warp.lua</code> 复制）。本机踩门实测的边自动写入 <code>map\&lt;服名&gt;\warp_learn.txt</code>，加载时<strong>覆盖</strong>服务器数据（服务器边表是通用模板，各服门位可能不同）。</li>
+<li><strong>当前图号怎么查</strong>：<code>path.info().floor</code>。</li>
+<li><strong>坐标</strong>：都指格子坐标（不是像素）。</li>
+</ul>
+<hr />
+<h2>1. <code>path.find(tx, ty)</code></h2>
+<p>从<strong>当前角色坐标</strong>同步规划到 <code>(tx, ty)</code>，返回路点表。不走路、不改状态。</p>
+<h3>参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tx, ty</code></td>
+<td>数字</td>
+<td>目标格坐标</td>
+</tr>
+</tbody>
+</table>
+<h3>返回值</h3>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p</code>（路点表）</td>
+<td>成功。数组元素是 <code>{x=..., y=...}</code>，<code>#p</code> = 点数；<strong>首点 = 当前位置</strong>，末点 = 实际落点，逐点相邻、斜走不切角</td>
+</tr>
+<tr>
+<td><code>nil, err</code></td>
+<td>失败，err 是中文说明（见下表）</td>
+</tr>
+</tbody>
+</table>
+<h3>路点表用法</h3>
+<pre><code class="language-lua">local p, err = path.find(635, 492)
+if not p then con('寻路失败:', err) return end
+con('点数:', #p)                       -- 例: 582
+con('终点:', p[#p].x, p[#p].y)         -- 实际落点
+for i = 1, #p, 50 do                   -- 遍历 (大表别一次全打, 分段)
+    con(i, p[i].x, p[i].y)
+end
+</code></pre>
+<h3>特殊语义</h3>
+<ul>
+<li><strong>目标是传点/楼梯格</strong>：以该格为<strong>终点</strong>（不会中途踩传点换图）</li>
+<li><strong>目标是障碍格</strong>：自动就近落点（半径 ≤10 格），返回的末点就是实际落点</li>
+<li><strong>目标在异岛 / 传点进不去</strong>：连通分量预检，秒回失败不空转</li>
+<li>耗时通常 &lt;1ms，上限 200ms</li>
+</ul>
+<h3>失败表（err）</h3>
+<table>
+<thead>
+<tr>
+<th>err</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>坐标不在地图范围内</code></td>
+<td>tx/ty 超出图边界</td>
+</tr>
+<tr>
+<td><code>角色坐标不在地图范围内(还没进图?)</code></td>
+<td>没进图 / 坐标异常</td>
+</tr>
+<tr>
+<td><code>当前位置与目标不连通</code></td>
+<td>异岛，或传点没有可达的道路邻格</td>
+</tr>
+<tr>
+<td><code>目标附近没有可达落点</code></td>
+<td>障碍目标 10 格内没有任何路</td>
+</tr>
+<tr>
+<td><code>地图数据源缺失: ...</code></td>
+<td>该图 <code>.dat</code> 和 <code>.luna</code> 缓存都没有</td>
+</tr>
+<tr>
+<td><code>地图配置加载失败: ...</code></td>
+<td><code>mapdata.lua</code> 语法错 / 缺 ROAD 表</td>
+</tr>
+<tr>
+<td><code>寻路超时(200ms上限)</code></td>
+<td>极端大图，正常遇不到</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. <code>path.walk(tx, ty [, steplen [, step_delay [, timeout [, cb]]]])</code></h2>
+<p>事件驱动的自动走路器：自动节奏、自动等战斗、自动避障重规划、自动过传点跨图。<strong>立即返回</strong>，走路在后台推进，走完触发 <code>cb</code>。</p>
+<h3>签名（后三参可省；跳过中间某个传 <code>nil</code> 即可）</h3>
+<pre><code class="language-lua">path.walk(tx, ty)                             -- 全默认
+path.walk(tx, ty, 3, 60)                      -- 指定步长/步延, timeout 仍默认
+path.walk(tx, ty, nil, nil, 120000)           -- 指定超时 2 分钟
+path.walk(tx, ty, nil, nil, function(ok, why) -- 末位函数 = cb, timeout 默认
+    con('结束:', ok, why)
+end)
+path.walk(tx, ty, 3, 60, 120000, cb)          -- 全参
+</code></pre>
+<h3>参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tx, ty</code></td>
+<td>数字</td>
+<td>—</td>
+<td>终点坐标（跨图时 = 最终目标，过图后重新规划）</td>
+</tr>
+<tr>
+<td><code>steplen</code></td>
+<td>数字 1-16</td>
+<td><strong>5</strong></td>
+<td>单次 move 沿直线段最多走几格（撞障自动缩小重规划）</td>
+</tr>
+<tr>
+<td><code>step_delay</code></td>
+<td>毫秒 0-60000</td>
+<td><strong>30</strong></td>
+<td>推进节奏（实际下限 10ms）</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>毫秒</td>
+<td><strong>60000</strong></td>
+<td>总超时，<strong>0 = 不限</strong>。战斗挂起时冻结计时，换图等待计入</td>
+</tr>
+<tr>
+<td><code>cb</code></td>
+<td>函数</td>
+<td>无</td>
+<td>完成回调 <code>cb(ok, why)</code></td>
+</tr>
+</tbody>
+</table>
+<h3>返回值（同步）</h3>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>已启动，走路在后台推进</td>
+</tr>
+<tr>
+<td><code>nil, err</code></td>
+<td>启动失败，<strong>不会触发 cb</strong></td>
+</tr>
+</tbody>
+</table>
+<p>启动失败 err：</p>
+<table>
+<thead>
+<tr>
+<th>err</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>步长须1-16</code></td>
+<td>steplen 越界</td>
+</tr>
+<tr>
+<td><code>步延迟须0-60000毫秒</code></td>
+<td>step_delay 越界</td>
+</tr>
+<tr>
+<td><code>已有寻路在进行</code></td>
+<td>上次 walk 没结束（用 <code>path.state()</code> 查；要强停先 <code>path.stop()</code>）</td>
+</tr>
+<tr>
+<td>其余</td>
+<td>同 find 的起点规划失败表</td>
+</tr>
+</tbody>
+</table>
+<h3>cb 回调 <code>cb(ok, why)</code></h3>
+<p><code>ok = true</code>（到达）：</p>
+<table>
+<thead>
+<tr>
+<th>why</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>到达</code></td>
+<td>站上目标格</td>
+</tr>
+<tr>
+<td><code>换图到达</code></td>
+<td>终点是传点：走到后成功换图，<strong>换图即完成</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>ok = false</code>（失败）：</p>
+<table>
+<thead>
+<tr>
+<th>why</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>超时</code></td>
+<td>活跃时间超过 timeout（战斗挂起期不计）</td>
+</tr>
+<tr>
+<td><code>卡住不动</code></td>
+<td>1.5 秒不动连续 8 次（被永久挡住）</td>
+</tr>
+<tr>
+<td><code>当前位置与目标不连通</code></td>
+<td>起点连通分量到不了目标，且无传点可中转（或已达 8 图上限）</td>
+</tr>
+<tr>
+<td><code>换图失败</code></td>
+<td>踩上传点 5 秒内没传送成功</td>
+</tr>
+<tr>
+<td><code>下线中断</code></td>
+<td>走路中退登 / 回登录界面</td>
+</tr>
+<tr>
+<td><code>手动停止</code></td>
+<td>调了 <code>path.stop()</code> 主动停止</td>
+</tr>
+</tbody>
+</table>
+<h3>自动行为（全自动，脚本不用管）</h3>
+<ul>
+<li><strong>无轮询</strong>：单拍定时器链推进，每拍持锁重读坐标、重新 A*、走一步，不和脚本互卡</li>
+<li><strong>自动等战斗</strong>：开打自动挂起（<code>state</code> 变 <code>paused</code>），战斗结束（EO 事件）快速恢复</li>
+<li>注意：开打到挂起生效<strong>最多隔一个 tick（约 100ms）</strong>，贴着开打瞬间查 <code>state</code> 可能还是 <code>walk</code>，随后转 <code>paused</code>——属正常延迟</li>
+<li><strong>僵死战斗保护</strong>：个别战斗会 EO 迟到/丢失（实测有僵 20s+ 的），战斗包静默 8 秒即自动恢复走路——战斗真还在打的话，下一个战斗包会再次自动挂起（自愈，不会走进战斗里）</li>
+<li><strong>自动避障</strong>：每轮重规划；卡死 1.5s×8 次判 <code>卡住不动</code></li>
+<li><strong>自动过传点</strong>：踩上传点等客户端换图，1s 没动静补发 EV 包（客户端没触发时兜底 event=3），最多 4 次；换图后同坐标续找目标，目标不通则找最近可达传点中转（最多 64 图，防绕环；<strong>长途跑图请用 <code>path.map</code></strong>，全局规划不迷路）。<strong>终点本身是传点：换图成功即 <code>换图到达</code>，踩上 5 秒没传成 = <code>换图失败</code></strong></li>
+</ul>
+<h3>典型用法</h3>
+<pre><code class="language-lua">path.walk(80, 80, nil, nil, function(ok, why)
+    if ok then
+        con('走到了:', why)              -- 到达 / 换图到达
+    else
+        con('没走到:', why)              -- 超时 / 卡住不动 / ...
+    end
+end)
+
+-- 走路期间可以干别的; 想中途停:
+-- path.stop()
+</code></pre>
+<hr />
+<h2>2b. <code>path.map(mapid [, x, y] [, cb])</code> —— 跨图长途</h2>
+<p><code>walk</code> 的主职是同图寻路（跨图只是附带）；要<strong>横跨多张图</strong>跑去目标图，用 <code>path.map</code>。
+它按<strong>传送边表</strong>做<strong>最少过图规划</strong>（网络版优先服务器下发的内存边表，兜底磁盘
+<code>map\&lt;服名&gt;\cross_warp.lua</code>；本机 <code>warp_learn.txt</code> 实测边覆盖，见 §0），然后逐段自动执行：
+走到本图传点格 → 等换图 → 核对落图 → 下一段。
+战斗挂起、卡死重试、EV 补发等 walk 的自动行为全部继承。</p>
+<p><strong>屏上输出</strong>（游戏画面 + 控制台日志双路）：</p>
+<ul>
+<li>规划成功：<code>跨图寻路,路线规划完成</code> + 图链，如 <code>2002 -&gt; 2000 -&gt; 100 -&gt; 1000 -&gt; 1013</code></li>
+<li>中途落到计划外的图就地重算：<code>跨图路线重算</code> + 新图链</li>
+<li>失败：红色一行 <code>[path.map] 原因 | 提示: ...</code>（原因 = <code>跨图不通: 图A 无传送链路到 图B</code> /
+  <code>跨图边表未加载</code> / <code>跨图段不可达</code> / <code>超时</code> / <code>卡住不动</code> / <code>换图失败</code> 等；
+  提示按原因给出，如不通 → "可能需过NPC/任务门, 或 cross_warp 缺边"）。普通 <code>path.walk</code> 失败不上屏。</li>
+</ul>
+<h3>签名</h3>
+<pre><code class="language-lua">path.map(1013)            -- 从当前位置跑到 1013 图（落到哪算哪）
+path.map(1013, 14, 18)    -- 跑到 1013 图的 (14,18)
+path.map(1013, nil, nil, cb)   -- 带回调
+</code></pre>
+<h3>参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mapid</code></td>
+<td>终点图号（必填）</td>
+</tr>
+<tr>
+<td><code>x, y</code></td>
+<td>终点坐标（可选，要么都给要么都不给；不带 = 到图即止）</td>
+</tr>
+<tr>
+<td><code>cb</code></td>
+<td>末位函数 = 回调 <code>cb(ok, why)</code>（可选）</td>
+</tr>
+</tbody>
+</table>
+<h3>返回值（同步）</h3>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>已启动（<code>state</code> 变 <code>route</code>）</td>
+</tr>
+<tr>
+<td><code>nil, err</code></td>
+<td>失败：<code>已在目标图 N</code> / <code>跨图不通: 图A 无传送链路到 图B</code> / <code>跨图边表未加载</code> / <code>已有寻路在进行</code> 等</td>
+</tr>
+</tbody>
+</table>
+<h3>cb 回调 <code>cb(ok, why)</code></h3>
+<table>
+<thead>
+<tr>
+<th>ok</th>
+<th>why</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td><code>到达图N</code></td>
+<td>跨完最后一段落图（未带坐标时这是正常终点）</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td><code>到达</code></td>
+<td>带了坐标且走到了</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><code>跨图不通: ...</code></td>
+<td>两图之间没有传送链路（NPC 任务门/道具门不算，见下）</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><code>跨图段不可达: 图N 传点(x,y)</code></td>
+<td>段内走不到传点格（地形/NPC 挡路）</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><code>换图失败</code> / <code>卡住不动</code> / <code>超时</code> / <code>下线中断</code> / <code>手动停止</code></td>
+<td>同 walk</td>
+</tr>
+</tbody>
+</table>
+<h3>行为细节</h3>
+<ul>
+<li><strong>规划</strong>：BFS 最少过图，优先只走「在玩服 mapwarp 验证过」的边（v=1）；不通才放宽到补充边</li>
+<li><strong>落点</strong>：不带坐标时落到最后一格即停（落点通常在传点格上，客户端不会再次触发传送，想离开直接下一段指令即可）</li>
+<li><strong>计划外落图</strong>：被传到没计划过的图（服务器行为异常）会<strong>就地重建路线</strong>继续走，不整体失败</li>
+<li><strong>超时</strong>：默认 5 分钟（战斗挂起冻结计时）；<code>path.state()</code> 期间返回 <code>'route'</code></li>
+<li><strong>限制</strong>：NPC 对话传送 / 任务门 / 道具门不在边表里，这类链路会报 <code>跨图不通</code>；
+  网络版边表由<strong>服务器直接下发</strong>（服务端从 mapwarp 维护），本机踩门实测会自动学边
+  补进 <code>warp_learn.txt</code> 覆盖层；服务器模板与本服门位对不上时，补一条实测边即可
+  （过渡期兜底也可按下面 2b.1 手改磁盘边表）</li>
+<li>目标图 == 当前图且不带坐标 → 报 <code>已在目标图</code>；<strong>带坐标</strong>则先洪泛校验：
+  目标与当前位置<strong>同连通区</strong> → 等价于 <code>path.walk(x, y)</code>（不绕路）；
+  <strong>不同区</strong>（如 300 这种被洞分成多块的地形）→ 自动走跨图链"出洞再回来"，
+  且落点区必须洪泛可达目标坐标才算到达</li>
+<li><strong>到达判定 = 末段落到终点图</strong>：路线中途可能多次路过终点图（如
+  <code>300→30703→30702→30701→300→30307→…→300</code>，300 是终点图但中途先到一站），
+  中途到站按计划推进下一段，不会被误判成"到达"后就地直奔目标坐标而报不连通</li>
+</ul>
+<h3>典型用法</h3>
+<pre><code class="language-lua">path.map(1013, nil, nil, function(ok, why)
+    con(ok and ('到了: ' .. why) or ('没到: ' .. why))
+end)
+</code></pre>
+<hr />
+<h3>2b.1 边表：门对不上时自己补（网络版以实测学边为主）</h3>
+<blockquote>
+<p><strong>网络版（2026-11-03 起）</strong>：边表主源是<strong>服务器下发</strong>的内存数据，本节的手改磁盘
+<code>cross_warp.lua</code> 流程降级为<strong>过渡期兜底</strong>（服务器没下发/断网时才用）。日常修门
+推荐直接踩一遍门让引擎自动学边（写 <code>warp_learn.txt</code>，加载时覆盖服务器数据），
+或者 lua 里调边表维护接口，不要再去改磁盘模板。</p>
+</blockquote>
+<p><strong>文件位置（兜底）</strong>：<code>luna\map\&lt;服名&gt;\cross_warp.lua</code>（服名 = 客户端目录名，和 <code>.luna</code> 缓存同目录）。
+新服第一次跑图会自动从 <code>lib\cross_warp.lua</code> 复制一份过去，之后各服独立、互不影响；
+服目录没有这个文件时仍回退 <code>lib\cross_warp.lua</code>（老布局照旧能用）。</p>
+<p><strong>为什么要手动改</strong>：<code>lib\</code> 那份模板是从别的服 mapwarp 生成的一套数据。不同服的 <code>.dat</code> 地图并不相同，
+同一格在别服是传点，在本服可能只是一格普通路甚至墙。走到这种格子客户端不会触发传送，
+<code>path.map</code> 会报 <code>换图失败(边表与本服地图不符)</code>。</p>
+<blockquote>
+<p>实例（saso 服 2000 图）：模板里 2005 的门写在 <code>(66,82)</code>，本服那格 <code>sL=0xC000</code>（普通路）；
+本服真正的门在 <code>(73,92)</code>（<code>sL=0xC003</code>）。改成 <code>(73,92)</code> 才通。</p>
+</blockquote>
+<p><strong>生成 <code>.luna</code> 缓存时会自动核验一遍</strong>，日志给一行结论，坏边当场标掉（第一轮规划不再选）：</p>
+<pre><code>[Luna][map] 边表核验 图2000: 本服传点34 边21 非传点边4 未覆盖传点8 (首条坏边(103,80))
+</code></pre>
+<p><strong>格式</strong>：每张源图一个段 <code>[图号]={</code> … <code>},</code>，每行一条边：</p>
+<pre><code class="language-lua">[2000]={
+{x=73,y=92,to=2005,tx=10,ty=16,v=1},
+{x=84,y=131,to=1999,tx=10,ty=15,v=1},
+},
+[1999]={
+{x=10,y=15,to=2000,tx=84,ty=130,v=1},
+},
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x, y</code></td>
+<td><strong>本服这张图上的传点格</strong>（必须真是传点，否则走过去也不会换图）</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>目标图号</td>
+</tr>
+<tr>
+<td><code>tx, ty</code></td>
+<td>换图后的落点。写错不影响走路（落图后按真实坐标重新规划），只影响带坐标 <code>path.map(N,x,y)</code> 时"落点能否走到终点"的判断</td>
+</tr>
+<tr>
+<td><code>v</code></td>
+<td><code>1</code> = 已验证边，<strong>第一轮规划只用 v=1</strong>；<code>0</code> = 备用边，第一轮不通才放宽用；<code>-1</code> = 核验判定的坏边，只能第二轮兜底</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎么确认某格是不是传点</strong>：读本服 <code>&lt;服目录&gt;\map\&lt;图号&gt;.dat</code>，结构是</p>
+<pre><code>4 字节宽 + 4 字节高 + 每格 3 层 × 2 字节（sG 地表 / sO 物件 / sL 标签），文件大小 = 8 + 6×宽×高
+</code></pre>
+<p><code>sL == 0xC003</code>（门）或 <code>sL == 0xC00A</code> / 低字节 10 且高字节 192（上下楼梯）= 传点；
+<code>0xC000</code> = 普通路，别当门。<code>sG</code> 是地表图素号，纯美术，不代表通往哪里。</p>
+<p><strong>加边的三条规矩</strong>：</p>
+<ol>
+<li>同一段里可以有多条指向同一目标的边（= 同一目标的几个不同门），但每个 <code>x,y</code> 在本服都必须真是传点。</li>
+<li><strong>回程要单独写</strong>在目标图那段里（<code>[1999]={…}</code>）；这一段不存在的话，在文件末尾整张表的收尾 <code>}</code> 之前加一段。</li>
+<li>改完<strong>不用重启游戏</strong>：luna 每拍比对文件 mtime，自动重载，日志会打
+   <code>[Luna][map] cross_warp 重载: N 边 源=...\map\&lt;服名&gt;\cross_warp.lua</code>。</li>
+</ol>
+<p><strong>两个容易踩的点</strong>：</p>
+<ul>
+<li><code>sG</code> 图素号只在<strong>同一张图内</strong>能当"门牌号"用（同图的同 sG 传点往往去同一个目标），
+  <strong>跨图不通用</strong>——2000 侧去 2005 的门是 <code>sG=430</code>，2005 侧的回程门却是 <code>5024/5013</code>。
+  所以回程门不能靠 sG 反推，只能实际走一次看落点。</li>
+<li>换图时会自动记一条 <code>map\&lt;服名&gt;\warp_learn.txt</code>（哪格 → 换了哪张图/落在哪），
+  加载边表时自动覆盖同格旧数据。现在默认走 <strong>EV 封包学边</strong>（下节），门的坐标来自客户端
+  自己发出的换图包，<strong>不受跑步/骑宠拍偏影响</strong>；只有拿不到封包时才退回按轮询坐标记。</li>
+</ul>
+<h3>2b.2 边表自己怎么长：EV 封包学边</h3>
+<p>踩门那一刻客户端会发一个换图请求（EV#3），服务端受理后回 C 段（S#46）。luna 把这两个
+对上，就知道"<strong>哪一格是门 → 通向哪张图 → 落在哪</strong>"，全程不用轮询拍坐标。</p>
+<p><strong>封包规律</strong>（实测 5 组换图，格式稳定）：</p>
+<pre><code>发送 EV#3   #3:  &lt;子类型&gt;;&lt;seq&gt;;&lt;x&gt;;&lt;y&gt;;-1;&lt;包长&gt;     ← x,y = 门格，本机坐标，精确
+接收 S#46   #46: C&lt;目标图&gt;|&lt;宽&gt;|&lt;高&gt;|&lt;tx&gt;|&lt;ty&gt;        ← 落点；只有这条算&quot;过门成功&quot;
+接收 S#46   #46: P1|...                              ← 自身属性，与换图无关
+接收 EV#4   #4:  &lt;seq&gt;;1;&lt;seq+1&gt;                     ← 只是受理回执，不代表成功
+</code></pre>
+<ul>
+<li><strong>子类型</strong>实测有 <code>3</code>（普通门/楼梯）和 <code>6</code>（另一类入口，如建筑门），不参与判定，只记日志。</li>
+<li><strong>seq</strong> 是客户端自增序号，<code>EV#4</code> 首字段会原样回显它 —— 这是"哪个回执对应哪次请求"的钩子。</li>
+<li><strong>不要拿 EV#4 判成败</strong>：门走不通时它照样会来，唯一凭据是之后有没有 <code>S#46</code> 的 C 段。</li>
+</ul>
+<p><strong>学边规则</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>门不在边表里</td>
+<td>新增一条 <code>v=1</code>，写进 <code>warp_learn.txt</code>，日志 <code>EV学边(门型3) 图2000(92,90) -&gt; 图2001(10,16)</code></td>
+</tr>
+<tr>
+<td>门在表里、目标图相同</td>
+<td>只刷内存里的参考落点，<strong>不写盘</strong>（同一道门反复踩不会重写文件）</td>
+</tr>
+<tr>
+<td>门在表里、目标图不同</td>
+<td>以实测为准改判，日志带 <code>纠正(旧边指向图N)</code></td>
+</tr>
+<tr>
+<td>发出 EV#3 后 8 秒没等到 C 段</td>
+<td>判这道门不通，日志提示一行；<strong>不会自动拉黑</strong>（怕网络抖动误伤）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>落点是不固定的</strong>：同一道 1999 的 <code>(10,15)</code>，两次实测分别落到 2000 的 <code>(84,130)</code> 和 <code>(73,92)</code>。
+所以边表里的 <code>tx,ty</code> 永远只是参考值——落图后一定按实测坐标重新规划，别指望它精确。</p>
+<p><strong>同一目标有多道门就写多条</strong>：2000→1999 就是 <code>(84,130)</code> 和 <code>(84,131)</code> 两格都是真传点，两条边都要写。
+判断某格是不是门只认地图缓存的传点标记（<code>.luna</code>/<code>.dat</code> 里 <code>cells==2</code> / <code>sL==0xC003</code>），
+<strong>不要拿"某格正好是另一道门的落点"去反推它不是门</strong>——落点本来就来去无常。</p>
+<p><strong>它怎么改文件</strong>：学到的边先进内存（等价于边表已更新），再写 <code>warp_learn.txt</code>。<code>cross_warp.lua</code>
+只动一个地方——<strong>把已经存在于边表里的那条边的 <code>v</code> 从 <code>0</code>/<code>-1</code> 改成 <code>1</code></strong>（只替换那个数字，
+其余字节一个不碰，文件大小不变）。边表里没有的新门<strong>不会</strong>自动往 lua 加行，只在 learn 里生效。</p>
+<p><strong>手动踩门也会学</strong>：学边前会先读一次边表（mtime 没变就直接返回），所以不用先跑 <code>path.map</code>。
+以前只在建路时读边表，手动踩门时内存里是空的 → 每次都被当成新门，<code>v=0</code> 永远升不上去。</p>
+<p><strong>开销</strong>：只有 <code>#3</code> / <code>#46</code> 两个协议号会进解析（别的包只是一次整数比较）；队列 32 槽环形
+（约 1.3 KB）；消费挂在既有的 200 ms 拍上，队列空时约 1 微秒/次；写盘只在"新门/改判"时发生。
+踩门频率下 CPU 开销可忽略。</p>
+<hr />
+<h2>3. <code>path.state()</code></h2>
+<p>查当前走路状态。只读，随时可调。</p>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'idle'</code></td>
+<td>空闲（没在走 / 已结束）</td>
+</tr>
+<tr>
+<td><code>'walk'</code></td>
+<td>走路进行中（<code>path.map</code> 跨图推进中返回 <code>'route'</code>）</td>
+</tr>
+<tr>
+<td><code>'paused'</code></td>
+<td>战斗挂起中（走路暂停，战斗完自动续）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">con(path.state())        -- 'walk'
+</code></pre>
+<p>与 <code>path.down</code> 的生成任务无关（生成任务进行中重复调 <code>down</code> 会报忙）。</p>
+<hr />
+<h2>4. <code>path.stop()</code></h2>
+<p>手动停止当前寻路：立即终态（<code>state</code> 变 <code>'idle'</code>），挂起的定时器回收，<code>cb</code> 收到 <code>false, '手动停止'</code>。<code>walk</code> 进行中 / <code>paused</code> 挂起中都能停。</p>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>已停止（终态已达成，cb 已触发）</td>
+</tr>
+<tr>
+<td><code>nil, '没有寻路在进行'</code></td>
+<td>空闲没得停（幂等保护；cb 里再 stop 也是这个）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">path.walk(536, 614, nil, nil, function(ok, why)
+    con('结束:', ok, why)          -- 主动停时: false 手动停止
+end)
+sleep(1000)
+path.stop()                        -- true = 已停, cb 已触发
+</code></pre>
+<p>注意：stop 停的是<strong>寻路执行器</strong>——若踩点换图的包已发出，角色仍会完成这次传送，只是不再继续规划。</p>
+<blockquote>
+<p><strong>要连脚本一起结束</strong>用全局 <code>exit()</code>（Luna_API §45）：寻路立即终止且<strong>不发回调</strong>，整个脚本线程无条件退出——<code>path.stop()</code> 是"只停路不停脚本"，<code>exit()</code> 是"路和脚本一起停"。</p>
+</blockquote>
+<hr />
+<h2>5. <code>path.ispass(x, y)</code></h2>
+<p>查当前图某格<strong>能不能走</strong>：读分类缓存 O(1)，不寻路、不改状态，随便调。</p>
+<h3>返回值（共三种情况，值的个数不一样）</h3>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>返回</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>界内格</td>
+<td><strong>3 个值</strong>：<code>r, sG, sO</code></td>
+<td><code>r</code> = <code>'pass'</code>（可走：路/传点，且不在 NPC 黑名单）或 <code>'fail'</code>（不可走）；<code>sG</code> = 地表号；<code>sO</code> = 物件号（这两个就是分类依据，排障用）</td>
+</tr>
+<tr>
+<td><strong>界外坐标</strong></td>
+<td><strong>1 个值</strong>：<code>'fail'</code></td>
+<td>没有 sG/sO——用返回值个数就能区分界内/界外</td>
+</tr>
+<tr>
+<td>图加载失败</td>
+<td><strong>2 个值</strong>：<code>nil, err</code></td>
+<td>err 同 §1 的数据源错误表</td>
+</tr>
+</tbody>
+</table>
+<h3>用法</h3>
+<pre><code class="language-lua">local r, sG, sO = path.ispass(80, 80)
+if r == 'pass' then
+    con('这格能走', sG, sO)
+elseif r == 'fail' then
+    con('不通 — 地表', sG, '物件', sO)   -- 界外时 sG/sO 是 nil
+else
+    con('图加载失败:', sG)               -- 此时 sG 是 err
+end
+</code></pre>
+<h3>排障闭环（<code>fail</code> 但游戏里实际能走 = <code>mapdata.lua</code> 表错了）</h3>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>path.ispass(x, y)</code> → 拿 <code>'fail', sG, sO</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>游戏里实测这格<strong>到底</strong>能不能走</td>
+</tr>
+<tr>
+<td>3</td>
+<td>能走 = 误判：<strong>物件号 sO</strong> 对照 <code>lib\mapdata.lua</code> 物件表（WALL/ROCK 判障碍、ROAD 判路）、<strong>地表号 sG</strong> 对照地表表（WATER 判水、GROUND 判地），按注释改表</td>
+</tr>
+<tr>
+<td>3b</td>
+<td><strong>sG/sO 与旁边可走格完全相同</strong>（同图块歧义，改表会误杀别格）→ 改用 <code>mapdata.lua</code> 末尾的 <code>MAPBLOCK</code> 段：<code>MAPBLOCK = { [图号] = { {x,y}, ... } }</code>，按图强制挡格，<code>path.down(图号)</code> 重算即生效</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>path.gen()</code> 当前图立即生效，重测</td>
+</tr>
+</tbody>
+</table>
+<p><strong>NPC 例外</strong>：NPC 不在 <code>.dat</code> 里，填表治不了——那是 <code>lib\npc_block.txt</code> 的活（加一行 <code>图号,x,y,model</code> 即绕行）。</p>
+<p>实测参考：<code>'pass' 116 0</code>（走过的路格）、<code>'fail' 186 12620</code>（物件 12620 挡着）、<code>'fail' 196 0</code>（地表 196 判不可走）。</p>
+<hr />
+<h2>6. <code>path.info()</code></h2>
+<p>当前图的寻路缓存信息。未加载则现算。<strong>返回一个表</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i</code>（信息表）</td>
+<td>见下</td>
+</tr>
+<tr>
+<td><code>nil, err</code></td>
+<td>图加载失败（同 §1 数据源错误表）</td>
+</tr>
+</tbody>
+</table>
+<h3>信息表字段</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>floor</code></td>
+<td>图 id（当前图号，就查它）</td>
+</tr>
+<tr>
+<td><code>w</code> / <code>h</code></td>
+<td>图宽高（格）</td>
+</tr>
+<tr>
+<td><code>road</code></td>
+<td>可走格数</td>
+</tr>
+<tr>
+<td><code>warp</code></td>
+<td>传点/楼梯格数（只作终点）</td>
+</tr>
+<tr>
+<td><code>comps</code></td>
+<td>连通分量是否有效（false = 图过大降级，异岛预检失效但寻路照常）</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td><code>'luna'</code> = 读缓存 / <code>'dat'</code> = 刚从 .dat 现算（含刚跑完 <code>gen()</code> 的情况）</td>
+</tr>
+<tr>
+<td><code>cfgcrc</code></td>
+<td><code>mapdata.lua</code> 内容 crc32（与缓存头一致 = 配置没变）</td>
+</tr>
+<tr>
+<td><code>rockex</code></td>
+<td>ROCKEX 大障碍组数</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">local i = path.info()
+if i then
+    con(i.floor, i.w .. 'x' .. i.h, 'road=' .. i.road, 'from=' .. i.from, i.cfgcrc)
+else
+    con('图加载失败:', i)        -- i 是 nil 时看第二个返回值
+end
+</code></pre>
+<hr />
+<h2>7. <code>path.gen([floor])</code></h2>
+<p>强制从 <code>.dat</code> 重新分类并重写 <code>.luna</code>。用于<strong>改完 <code>mapdata.lua</code> 不想重启</strong>，当前图立即生效。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>floor</code></td>
+<td>数字</td>
+<td>当前图</td>
+<td>要重生成的图号</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>成功（已重写 <code>.luna</code> 文件；内存里是现算数据，所以 info 显示 <code>from='dat'</code>，下次进图读文件变 <code>'luna'</code>）</td>
+</tr>
+<tr>
+<td><code>nil, err</code></td>
+<td>失败</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">if path.gen() then con('已重生成') end
+</code></pre>
+<ul>
+<li>只管传入的图（缺省当前图）；别的图进图时自然会处理</li>
+<li>其实多数情况不用手动——缓存头带配置 crc 和 <code>.dat</code> 的大小/时间戳，<strong>任一变化进图时自动重算</strong>（源或配置坏了会兜底用旧缓存，不致断路）。gen 是"等不及换图"时的立即生效开关</li>
+</ul>
+<hr />
+<h2>8. <code>path.down(mapid [, cb])</code></h2>
+<p>预生成寻路缓存 <code>.luna</code>（存 <code>map\&lt;服名&gt;\</code>，进图免现算）。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mapid</code></td>
+<td>数字</td>
+<td><code>&gt; 0</code> = 单图；<code>-1</code> = 全部</td>
+</tr>
+<tr>
+<td><code>cb</code></td>
+<td>函数</td>
+<td><strong>仅全量（-1）用</strong>：完成回调 <code>cb(ok, msg)</code></td>
+</tr>
+</tbody>
+</table>
+<h3>单图（<code>mapid &gt; 0</code>）</h3>
+<ul>
+<li><strong>同步完成</strong>，<strong>无条件重新生成</strong>：丢弃该图内存缓存 → 按 <code>.dat</code> 现算 → 覆盖写 <code>.luna</code>（不看缓存/旧文件新鲜度，手工修正会被重算覆盖，想保留请备份）</li>
+<li>失败 <code>nil, err</code></li>
+</ul>
+<h3>全量（<code>-1</code>）</h3>
+<ul>
+<li><strong>立即返回 <code>true</code></strong>，后台异步分片（每拍 1 张无条件重算，持锁亚毫秒不堵收包），1500 张几秒跑完</li>
+<li>完成后 <code>cb(ok, msg)</code>：<code>ok = (失败数 == 0)</code>；<code>msg = 'N 张生成, M 失败'</code></li>
+<li><strong>0 字节空占位图自动跳过</strong>，不计失败</li>
+</ul>
+<h3>报错</h3>
+<table>
+<thead>
+<tr>
+<th>返回</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nil, '已有生成任务在进行'</code></td>
+<td>全量进行中重复调</td>
+</tr>
+<tr>
+<td><code>nil, '图号须为正数, 或 -1 生成全部'</code></td>
+<td>mapid 非法</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">path.down(1000)                        -- 单图同步
+path.down(-1, function(ok, msg)        -- 全量异步
+    con('全量生成:', ok, msg)
+end)
+</code></pre>
+<hr />
+<h2>9. 实战组合模板</h2>
+<pre><code class="language-lua">-- ===== 走到目标格 =====
+local i, e = path.info()
+if not i then con('图没加载好:', e) return end
+
+local p, fe = path.find(80, 80)
+if not p then con('不通:', fe) return end
+con('路点:', #p)
+
+path.walk(80, 80, nil, nil, function(ok, why)
+    con('walk 结束:', ok, why)
+end)
+
+-- 走路期间: path.state() 监控 ('walk'/'paused'/'idle')
+-- 中途反悔:  path.stop()      -&gt; cb 收到 false '手动停止'
+
+-- ===== 走到传点过图 =====
+path.walk(传点x, 传点y, nil, nil, function(ok, why)
+    if why == '换图到达' then con('已过图') end   -- 换图即完成, 无需再等
+end)
+
+-- ===== 改了 mapdata.lua 立即生效 =====
+path.gen()        -- 当前图重算+写盘, 随后直接 find/walk 就是新规则
+</code></pre>
+<h2>11. <code>path.team(name, dist)</code> —— 自动组队</h2>
+<p>按名字模糊找到对方，寻路站到<strong>紧贴对方</strong>（距离 <code>dist</code> 格），然后发组队包等对方进队。</p>
+<pre><code class="language-lua">if path.team('老四', 8) then
+    con('组上了')
+else
+    con('组队失败')
+end
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>对方名字（模糊匹配，子串包含）</td>
+</tr>
+<tr>
+<td><code>dist</code></td>
+<td>站到对方多近（格）</td>
+</tr>
+</tbody>
+</table>
+<p>返回 <code>true</code> / <code>false, 原因</code>。</p>
+<hr />
+<h2>12. <code>path.npc(x, y, name [,mapid])</code> —— 寻路途中找 NPC</h2>
+<p>寻路去 <code>(x, y)</code>（<code>path.walk(x, y, 3, 50)</code>，步长3/步延迟50——走慢点留时间给 unit 表更新），<strong>途中脚本线程闲着就每 10ms 遍历一次
+unit 表</strong>：只查 <code>name</code> 模糊匹配（name/fname 子串）+ <code>mapid</code>（传了才查）。
+一旦命中：<code>path.stop()</code> 停寻路 → <code>goto_npc(name, mapid)</code> 完成"走到面前→面向→查看(触发对话)"。
+走到终点都没出现 → 返回 false。</p>
+<pre><code class="language-lua">-- 往快递屋方向走, 途中看到猛犸快递(2011图的)就停下对话
+path.npc(103, 80, '猛犸快递', 2011)
+-- 不传 mapid: 表里有同名单位就触发(注意同名多实例时建议带上)
+path.npc(90, 90, '询问')
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x</code>, <code>y</code></td>
+<td>是</td>
+<td>寻路终点坐标</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>是</td>
+<td>目标名（模糊匹配，<code>name</code>/<code>fname</code> 子串包含）</td>
+</tr>
+<tr>
+<td><code>mapid</code></td>
+<td>否</td>
+<td>只认盖章图号等于该值的单位（<code>unit.mapid</code> 为 46C 换图盖章）。不传就只按 name 查</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>path.stop()</code> 可随时中止它</strong>：停下后循环退出，返回 false。</li>
+<li>命中时屏显 <code>npc found on way: 名字</code>，随后自动走 <code>goto_npc</code> 流程。</li>
+<li>返回 <code>true</code> / <code>false, 原因</code>。</li>
+</ul>
+<h2>12.1 <code>goto_npc(name [,mapid] [,time])</code> —— 走到 NPC 面前触发对话（独立全局 API）</h2>
+<p><strong>不在 path 表下</strong>，与 <code>sleep</code>/<code>con</code> 同级的全局函数。检查 unit 表，有目标单位就：
+站到正对它的位置 → 面向（1 号包 W2 转向）→ 查看（34 号包 L，触发对话）。
+行为承接原 <code>path.npc(name)</code>。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>是</td>
+<td>目标名（模糊匹配，<strong>先找 NPC 再退而找玩家</strong>）</td>
+</tr>
+<tr>
+<td><code>mapid</code></td>
+<td>否</td>
+<td>只认该图的单位；省略=只认当前图</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>否</td>
+<td>走位超时秒数，缺省 10</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">goto_npc('渔村道具商')          -- 当前图找
+goto_npc('猛犸快递', 2011)      -- 只认 2011 图的猛犸快递(同名多实例时用)
+</code></pre>
+<ul>
+<li><strong>不受 <code>path.stop()</code> 影响</strong>：它不是寻路流程的一部分，独立完成"查表→走→面向→查看"。</li>
+<li>返回 <code>true</code> / <code>false, 原因</code>。</li>
+</ul>
+<hr />
+<h2>13. <code>path.say(tx, ty [,dir] [,text])</code> —— 寻路 + 说话</h2>
+<p>寻路到 <code>(x, y)</code>，可选先转向到 <code>dir</code>（绝对方向 0-7），再发 35 号包说话。</p>
+<pre><code class="language-lua">path.say(15, 13, 4, '你好!')
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tx</code></td>
+<td>是</td>
+<td>目标格 X</td>
+</tr>
+<tr>
+<td><code>ty</code></td>
+<td>是</td>
+<td>目标格 Y</td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td>否</td>
+<td>转向的绝对方向（0-7），缺省不转向</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>否</td>
+<td>说的话，缺省 <code>'buy'</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>10. 排障速查</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先查</th>
+<th>多半是</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>find 报 <code>坐标不在地图范围内</code></td>
+<td><code>info()</code> 看 w/h</td>
+<td>坐标打错 / 不在这张图</td>
+</tr>
+<tr>
+<td>find 报 <code>不连通</code></td>
+<td><code>info().comps</code>；ispass 目标格</td>
+<td>异岛 / 目标是进不去的传点</td>
+</tr>
+<tr>
+<td>ispass 说 fail 但能走</td>
+<td>排障四步（§5）</td>
+<td><code>mapdata.lua</code> 表错，gen 生效</td>
+</tr>
+<tr>
+<td>绕不开某个 NPC</td>
+<td><code>lib\npc_block.txt</code></td>
+<td>NPC 不在 .dat，要单独填行</td>
+</tr>
+<tr>
+<td>walk 卡 <code>换图失败</code></td>
+<td>传点格 ispass、5 秒内有没有换图</td>
+<td>终点传点被挡 / 服务端没放行</td>
+</tr>
+<tr>
+<td>walk 老 <code>卡住不动</code></td>
+<td>沿途 ispass 几格</td>
+<td>有动态障碍（其他玩家/NPC）</td>
+</tr>
+<tr>
+<td>缓存像不对</td>
+<td><code>path.gen()</code></td>
+<td>配置或 .dat 变过，重算最稳</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

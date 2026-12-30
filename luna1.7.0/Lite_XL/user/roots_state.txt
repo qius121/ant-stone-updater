@@ -1,0 +1,5 @@
+pass=40 all_done=false
+saved_list=1
+  E:\game\sa\tools\luna\script
+current_dirs=1
+  E:\game\sa\tools\luna_net_all\脚本
